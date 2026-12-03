@@ -1,0 +1,24 @@
+{
+  "name": "Feeder Daily Log",
+  "short_name": "Feeder Log",
+  "description": "Daily shift logging tool for feeder drivers",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#1a120e",
+  "theme_color": "#351C15",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
