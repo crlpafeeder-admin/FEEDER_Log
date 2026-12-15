@@ -154,6 +154,51 @@
     </div>
   </div>
 
+  <!-- ==================== VERSION 2.0: DEPART EQUIPMENT CONFIRMATION SPLASH ==================== -->
+  <div id="departConfirmOverlay" role="dialog" aria-modal="true" aria-labelledby="departConfirmTitle"
+    class="hidden fixed inset-0 z-[60] items-center justify-center bg-[#070400]/90 backdrop-blur-sm p-4">
+    <div class="premium-pop relative max-w-md w-full max-h-[92vh] overflow-y-auto rounded-3xl bg-gradient-to-br from-[#351C15] via-[#23120D] to-[#140A07] border-4 border-feeder-gold shadow-[0_0_80px_rgba(255,181,0,0.45)] px-5 py-6 sm:px-7 space-y-4">
+      <div class="text-center space-y-1">
+        <div class="text-[11px] font-mono font-bold tracking-[0.3em] text-amber-200/80 uppercase">Before You Depart</div>
+        <h2 id="departConfirmTitle" class="text-2xl sm:text-3xl font-black text-feeder-gold leading-tight tracking-tight">Confirm Current Equipment</h2>
+      </div>
+      <ul id="departConfirmList" class="space-y-2"></ul>
+
+      <div id="departConfirmActions" class="space-y-2.5">
+        <button type="button" onclick="confirmDepartFromSplash()"
+          class="w-full py-3.5 px-4 rounded-2xl bg-feeder-gold hover:bg-amber-400 active:scale-[0.98] text-feeder-darkbrown font-black text-base tracking-wide shadow-lg shadow-amber-500/25 transition">
+          YES, DEPART →
+        </button>
+        <button type="button" id="departDropBtn" onclick="showDepartDropPicker()"
+          class="w-full py-3 px-4 rounded-2xl bg-transparent border-2 border-feeder-gold/70 text-feeder-gold hover:bg-feeder-gold/10 font-extrabold text-sm transition">
+          No, drop equipment at hub
+        </button>
+        <button type="button" onclick="closeDepartConfirmSplash()"
+          class="w-full py-2 text-xs font-bold text-amber-100/70 hover:text-amber-50">
+          Cancel
+        </button>
+      </div>
+
+      <div id="departDropPicker" class="hidden space-y-3 rounded-2xl bg-black/35 border border-feeder-gold/40 p-4">
+        <div>
+          <h3 class="text-sm font-black text-feeder-gold">Drop at Hub</h3>
+          <p class="text-xs text-amber-100/80 mt-0.5">Check the equipment you are leaving at this hub.</p>
+        </div>
+        <div id="departDropChecks" class="space-y-2"></div>
+        <div class="flex gap-2">
+          <button type="button" onclick="hideDepartDropPicker()"
+            class="flex-1 py-2.5 rounded-xl text-xs font-bold bg-white/10 text-amber-50 border border-white/20">
+            Back
+          </button>
+          <button type="button" onclick="applyDepartDrops()"
+            class="flex-1 py-2.5 rounded-xl text-xs font-extrabold bg-feeder-gold text-feeder-darkbrown hover:bg-amber-400">
+            Drop &amp; Review
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- ==================== STICKY TOP HEADER (BROWN & GOLD THEME) ==================== -->
   <header class="sticky top-0 z-30 bg-feeder-brown text-amber-50 border-b-2 border-feeder-gold shadow-lg">
     <div class="max-w-3xl mx-auto px-4 py-3">
@@ -357,7 +402,7 @@
                 </span>
               </div>
               <p class="text-xs sm:text-sm text-amber-100/80 mt-1">
-                Paid hours × hourly rate, overtime at 1.5× after 8 hours &amp; +$0.50/hr doubles premium
+                Daily Pay &amp; Weekly Gross • 1.5× OT, 2× holidays &amp; 7th day, holiday pay &amp; doubles premium
               </p>
             </div>
             <span class="text-feeder-gold text-xl font-black group-hover:translate-x-1 transition shrink-0">→</span>
@@ -765,10 +810,16 @@
             <p class="text-xs text-stone-500 dark:text-stone-400 mt-0.5">Chronological vertical nodes, segment durations, mileage &amp; GPS trail</p>
           </div>
 
-          <button type="button" onclick="copyTimelineSummary()"
-            class="text-xs font-extrabold px-3.5 py-2 rounded-xl bg-feeder-gold text-feeder-darkbrown hover:bg-amber-400 transition shadow-sm">
-            📋 Copy Timeline Summary
-          </button>
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="copyTimelineSummary()"
+              class="text-xs font-extrabold px-3.5 py-2 rounded-xl bg-feeder-gold text-feeder-darkbrown hover:bg-amber-400 transition shadow-sm">
+              📋 Copy Timeline Summary
+            </button>
+            <button type="button" id="exportDayPdfBtn" onclick="exportDayPDF()"
+              class="text-xs font-extrabold px-3.5 py-2 rounded-xl bg-feeder-brown text-feeder-gold border border-feeder-gold/60 hover:bg-feeder-darkbrown transition shadow-sm">
+              📄 Export Day as PDF
+            </button>
+          </div>
         </div>
 
         <!-- Date Picker, Prev/Next Steppers & Quick-Tap Date Pills -->
@@ -805,9 +856,9 @@
               <span class="px-2 py-0.5 text-[10px] font-mono font-extrabold uppercase tracking-wider rounded bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border border-emerald-500/35">
                 Earnings
               </span>
-              <h2 class="text-base sm:text-lg font-black tracking-tight">Daily Pay Calculation</h2>
+              <h2 class="text-base sm:text-lg font-black tracking-tight">Pay — Daily &amp; Weekly</h2>
             </div>
-            <p class="text-xs text-stone-500 dark:text-stone-400 mt-0.5">Paid on-duty time × hourly rate, 1.5× overtime after 8 hours, +$0.50/hr when pulling doubles</p>
+            <p class="text-xs text-stone-500 dark:text-stone-400 mt-0.5">Paid on-duty time × hourly rate • 1.5× after 8 h (5×8) or 10 h (4×10) • 2× on holidays &amp; the 7th consecutive day • holiday pay • +$0.50/hr doubles</p>
           </div>
 
           <button type="button" onclick="openHourlyRatePrompt()"
@@ -890,7 +941,7 @@
         </span>
         <h3 class="text-base font-black mt-1">What is your current Hourly Rate?</h3>
         <p class="text-xs text-stone-500 dark:text-stone-400 mt-1">
-          Enter your base pay per hour. Overtime (1.5×) and the +$0.50/hr doubles premium are applied automatically.
+          Enter your base pay per hour. Overtime (1.5×), double time (2×), holiday pay and the +$0.50/hr doubles premium are applied automatically.
         </p>
       </div>
       <div>
@@ -915,28 +966,28 @@
   </div>
 
   <!-- ==================== EDIT LOG ENTRY MODAL ==================== -->
-  <div id="editEntryModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
-    <form onsubmit="saveEditedEntry(event)" class="bg-white dark:bg-cab-900 border border-stone-200 dark:border-cab-700 rounded-2xl max-w-lg w-full max-h-[90vh] flex flex-col shadow-2xl">
+  <div id="editEntryModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-0 sm:p-4">
+    <form onsubmit="saveEditedEntry(event)" class="bg-white dark:bg-cab-900 border border-stone-200 dark:border-cab-700 rounded-none sm:rounded-2xl w-full h-full sm:h-auto sm:max-w-3xl sm:max-h-[94vh] flex flex-col shadow-2xl">
       <div class="flex items-start justify-between gap-2 p-5 pb-3 border-b border-stone-200 dark:border-cab-700">
         <div>
           <span class="px-2 py-0.5 text-[10px] font-mono font-extrabold uppercase tracking-wider rounded bg-feeder-gold/20 text-feeder-brown dark:text-feeder-gold border border-feeder-gold/45">
             Edit Log Entry
           </span>
-          <h3 id="editEntryTitle" class="text-base font-black mt-1">Edit Entry</h3>
+          <h3 id="editEntryTitle" class="text-lg sm:text-xl font-black mt-1">Edit Entry</h3>
           <p id="editEntrySubtitle" class="text-[11px] font-mono text-stone-500 dark:text-stone-400 mt-0.5"></p>
         </div>
-        <button type="button" onclick="closeEditEntryModal()" class="text-stone-400 hover:text-stone-200 text-sm font-bold px-2 py-1">✕</button>
+        <button type="button" onclick="closeEditEntryModal()" aria-label="Close" class="text-stone-400 hover:text-stone-200 text-xl font-bold px-3 py-1">✕</button>
       </div>
 
-      <div id="editEntryFields" class="p-5 space-y-4 overflow-y-auto"></div>
+      <div id="editEntryFields" class="p-5 sm:p-6 space-y-5 overflow-y-auto flex-1"></div>
 
       <div class="flex justify-end gap-2 p-5 pt-3 border-t border-stone-200 dark:border-cab-700">
         <button type="button" onclick="closeEditEntryModal()"
-          class="px-4 py-2 rounded-xl text-xs font-bold bg-stone-200 dark:bg-cab-800 text-stone-700 dark:text-stone-300">
+          class="px-6 py-3 rounded-xl text-sm font-bold bg-stone-200 dark:bg-cab-800 text-stone-700 dark:text-stone-300">
           Cancel
         </button>
         <button type="submit"
-          class="px-4 py-2 rounded-xl text-xs font-extrabold bg-feeder-gold text-feeder-darkbrown hover:bg-amber-400 transition">
+          class="px-6 py-3 rounded-xl text-sm font-extrabold bg-feeder-gold text-feeder-darkbrown hover:bg-amber-400 transition">
           Save Changes
         </button>
       </div>
@@ -985,7 +1036,7 @@
       PRE_TRIP: {
         step: 2,
         title: 'Pre-Trip',
-        subtitle: 'Inspect & configure Tractor, Trailer(s), SLIC, and Dolly',
+        subtitle: 'Inspect & configure Tractor, Odometer, Trailer(s), SLIC, and Dolly',
         btnText: 'SAVE PRE-TRIP',
         badgeColor: 'bg-feeder-gold/20 text-feeder-brown dark:text-feeder-gold border-feeder-gold/45'
       },
@@ -1597,7 +1648,7 @@
     // =========================================================================
     function getLastArriveOdometerEntry() {
       const arrivals = (appState.logs || []).filter(l =>
-        l && l.actionType === 'ARRIVE' && l.odometer !== null && l.odometer !== undefined &&
+        l && (l.actionType === 'ARRIVE' || l.actionType === 'PRE_TRIP') && l.odometer !== null && l.odometer !== undefined &&
         l.odometer !== '' && Number.isFinite(Number(l.odometer)));
       if (!arrivals.length) return null;
       return arrivals.reduce((best, cur) => {
@@ -1620,7 +1671,7 @@
         if (box) {
           box.className = 'rounded-xl bg-emerald-500/10 border border-emerald-500/40 px-3.5 py-2.5 flex items-center justify-between gap-2';
           box.innerHTML = `
-            <span class="text-xs font-bold text-emerald-700 dark:text-emerald-400">✓ Using Arrive odometer <span class="font-mono">${escapeHtml(formatted)}</span></span>
+            <span class="text-xs font-bold text-emerald-700 dark:text-emerald-400">✓ Using last odometer <span class="font-mono">${escapeHtml(formatted)}</span></span>
             <button type="button" onclick="answerArriveOdoPrompt(false)" class="text-xs font-bold text-stone-500 dark:text-stone-400 hover:underline">Change</button>
           `;
         }
@@ -1674,7 +1725,10 @@
       updateStorageSyncUI();
     }
 
+    // Bumped on every save so cached derived data (shift dates) is rebuilt after edits.
+    let lastStateSaveStamp = 0;
     function saveState() {
+      lastStateSaveStamp++;
       try {
         if (window.localStorage) {
           localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
@@ -2013,7 +2067,17 @@
       PUNCH_OUT_EW: buildPunchOutForm
     };
 
-    function openActionForm(actionType) {
+    function openActionForm(actionType, opts = {}) {
+      // Version 2.0: tapping Depart first shows the current equipment for confirmation.
+      if (actionType === 'DEPART' && !opts.equipmentConfirmed) {
+        if (!isActionAllowedNow('DEPART')) {
+          showToast(getBlockedActionMessage('DEPART'), 'error');
+          applyOperationalStateUI();
+          return;
+        }
+        showDepartConfirmSplash();
+        return;
+      }
       const meta = ACTION_META[actionType];
       const builder = FORM_BUILDERS[actionType];
       if (!meta || !builder) {
@@ -2094,6 +2158,16 @@
             </div>
           </div>
           <div>
+            <span class="block text-xs font-bold text-stone-500 dark:text-stone-400 mb-1">Bid Schedule *</span>
+            <div class="grid grid-cols-2 gap-2" id="loginScheduleButtons">
+              ${Object.keys(SCHEDULES).map(key => `
+                <button type="button" data-schedule="${key}" onclick="setLoginSchedule('${key}')"
+                  class="py-2.5 rounded-xl border-2 font-mono text-sm font-black transition"></button>
+              `).join('')}
+            </div>
+            <p id="loginScheduleHint" class="text-[11px] mt-1.5 text-stone-500 dark:text-stone-400"></p>
+          </div>
+          <div>
             <label for="loginHomeDomicile" class="block text-xs font-bold text-stone-500 dark:text-stone-400 mb-1">Home Domicile SLIC *</label>
             <input type="text" id="loginHomeDomicile" required value="${escapeHtml(savedDomicile)}" placeholder="e.g. SUNPA" autocapitalize="characters" list="slicSuggestions" autocomplete="off"
               data-saved="${escapeHtml(savedDomicile)}" oninput="updateLoginPreview()" class="${fieldCls}" />
@@ -2113,7 +2187,27 @@
           </div>
         </div>
       `;
+      setLoginSchedule(loadScheduleDefault());
       updateLoginPreview();
+    }
+
+    let loginSelectedSchedule = '5x8';
+    function setLoginSchedule(key) {
+      loginSelectedSchedule = SCHEDULES[key] ? key : '5x8';
+      document.querySelectorAll('#loginScheduleButtons [data-schedule]').forEach(btn => {
+        const k = btn.dataset.schedule;
+        const on = k === loginSelectedSchedule;
+        btn.textContent = SCHEDULES[k].short;
+        btn.className = `py-2.5 rounded-xl border-2 font-mono text-sm font-black transition ${on
+          ? 'bg-feeder-gold text-feeder-darkbrown border-feeder-gold shadow-sm'
+          : 'bg-stone-50 dark:bg-cab-800 text-stone-600 dark:text-stone-300 border-stone-300 dark:border-cab-700 hover:border-feeder-gold'}`;
+        btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      const hint = document.getElementById('loginScheduleHint');
+      if (hint) {
+        const sc = SCHEDULES[loginSelectedSchedule];
+        hint.textContent = `${sc.label}: overtime (1.5×) after ${sc.otAfterSec / 3600} hours • ${sc.holidayPayHours} hrs holiday pay.`;
+      }
     }
 
     // --- PRE-TRIP (NO SEAL CONTROL, BAY, HAZ, OR ETA FIELDS) ---
@@ -2141,6 +2235,11 @@
             <label for="ptTractorId" class="block text-xs font-bold text-stone-500 dark:text-stone-400 mb-1">Tractor ID # *</label>
             <input type="text" id="ptTractorId" required value="${escapeHtml(prevEq.tractorId || '')}" placeholder="e.g. 284910" autocapitalize="characters"
               class="w-full rounded-xl bg-stone-50 dark:bg-cab-800 border border-stone-300 dark:border-cab-700 px-3.5 py-3 font-mono text-base font-extrabold uppercase focus:outline-none focus:border-feeder-gold" />
+          </div>
+          <div>
+            <label for="ptOdometer" class="block text-xs font-bold text-stone-500 dark:text-stone-400 mb-1">Tractor Odometer *</label>
+            <input type="number" inputmode="numeric" min="1" id="ptOdometer" required placeholder="e.g. 412850"
+              class="w-full rounded-xl bg-stone-50 dark:bg-cab-800 border border-stone-300 dark:border-cab-700 px-3.5 py-3 font-mono text-base font-extrabold focus:outline-none focus:border-feeder-gold" />
           </div>
         </div>
 
@@ -2394,7 +2493,7 @@
                 Is "<span class="font-mono">${escapeHtml(Number(lastArrive.odometer).toLocaleString())}</span>" Odometer Correct?
               </h4>
               <p class="text-xs text-stone-600 dark:text-stone-300 mt-0.5">
-                From your last Arrive${lastArrive.arrivalSlic ? ` at <strong>${escapeHtml(lastArrive.arrivalSlic)}</strong>` : ''}${lastArriveTractor ? ` • Tractor #${escapeHtml(lastArriveTractor)}` : ''} • ${escapeHtml(lastArrive.date)} ${escapeHtml(lastArrive.time)}
+                From your last ${lastArrive.actionType === 'PRE_TRIP' ? 'Pre-Trip' : 'Arrive'}${lastArrive.arrivalSlic ? ` at <strong>${escapeHtml(lastArrive.arrivalSlic)}</strong>` : ''}${lastArriveTractor ? ` • Tractor #${escapeHtml(lastArriveTractor)}` : ''} • ${escapeHtml(lastArrive.date)} ${escapeHtml(lastArrive.time)}
               </p>
               ${tractorMismatch ? `
                 <p class="text-xs font-bold text-amber-700 dark:text-amber-300 mt-1">
@@ -2500,6 +2599,108 @@
           </div>
         </div>
       `;
+    }
+
+    // ---------- Depart equipment confirmation splash ----------
+    // Equipment dropped from the splash is noted on the next saved Depart entry.
+    let departDropNotes = [];
+
+    function showDepartConfirmSplash() {
+      const overlay = document.getElementById('departConfirmOverlay');
+      if (!overlay) return;
+      const eq = appState.activeEquipment || { tractorId: '', trailers: [], dollyId: '' };
+      const trailers = (eq.trailers || []).filter(t => t && t.id);
+      const isBobtail = trailers.length === 0 && !eq.dollyId;
+      const row = (icon, label, value, extra = '') => `
+        <li class="flex items-center gap-3 rounded-xl bg-black/35 border border-feeder-gold/30 px-3.5 py-2.5">
+          <span class="text-xl shrink-0">${icon}</span>
+          <div class="min-w-0 flex-1">
+            <div class="text-[10px] font-mono font-bold uppercase tracking-wider text-amber-200/70">${label}</div>
+            <div class="font-mono text-base font-black text-white truncate">${value}</div>
+          </div>
+          ${extra}
+        </li>`;
+      const items = [
+        row('🚛', 'Tractor', eq.tractorId ? `#${escapeHtml(eq.tractorId)}` : '<span class="text-amber-200/70">Not entered</span>'),
+        ...trailers.map(t => row('📦', `Trailer • ${escapeHtml(t.position || 'Single')}`, `#${escapeHtml(t.id)}`,
+          (t.currentSlic || t.destSlic) ? `<span class="font-mono text-[11px] text-amber-100/80 text-right shrink-0">${escapeHtml(t.currentSlic || '—')}${t.destSlic ? ` → ${escapeHtml(t.destSlic)}` : ''}${t.vol ? `<br>${escapeHtml(t.vol)}%` : ''}</span>` : '')),
+        ...(eq.dollyId ? [row('🔗', 'Converter Dolly', `#${escapeHtml(eq.dollyId)}`)] : [])
+      ];
+      if (isBobtail) {
+        items.push(`
+          <li class="rounded-xl bg-feeder-gold/20 border-2 border-feeder-gold px-3.5 py-2.5 text-center">
+            <div class="font-black text-feeder-gold">BOBTAIL</div>
+            <div class="text-xs text-amber-100/85">No trailer or dolly attached</div>
+          </li>`);
+      }
+      if (departDropNotes.length) {
+        items.push(`<li class="text-xs font-mono text-amber-100/80 text-center">Dropped at hub: ${escapeHtml(departDropNotes.join(', '))}</li>`);
+      }
+      document.getElementById('departConfirmList').innerHTML = items.join('');
+      document.getElementById('departDropBtn').classList.toggle('hidden', isBobtail);
+      hideDepartDropPicker();
+      overlay.classList.remove('hidden');
+      overlay.classList.add('flex');
+    }
+
+    function closeDepartConfirmSplash() {
+      const overlay = document.getElementById('departConfirmOverlay');
+      if (!overlay) return;
+      overlay.classList.add('hidden');
+      overlay.classList.remove('flex');
+    }
+
+    function confirmDepartFromSplash() {   // "Yes, Depart"
+      closeDepartConfirmSplash();
+      openActionForm('DEPART', { equipmentConfirmed: true });
+      const eq = appState.activeEquipment || {};
+      const isBobtail = !(eq.trailers || []).some(t => t && t.id) && !eq.dollyId;
+      // The splash already showed "BOBTAIL", so that confirmation carries into the form.
+      if (isBobtail && document.getElementById('confirmBobtailBtn')) confirmBobtailDeparture();
+    }
+
+    function showDepartDropPicker() {      // "No, drop equipment at hub"
+      const eq = appState.activeEquipment || {};
+      const trailers = eq.trailers || [];
+      const chk = (attrs, label, sub) => `
+        <label class="flex items-center gap-3 rounded-xl bg-white/5 border border-white/15 px-3 py-2.5 cursor-pointer hover:border-feeder-gold/60">
+          <input type="checkbox" ${attrs} class="w-5 h-5 accent-amber-400 shrink-0" />
+          <span class="font-mono text-sm font-black text-white">${label}</span>
+          ${sub ? `<span class="ml-auto font-mono text-[11px] text-amber-100/70">${sub}</span>` : ''}
+        </label>`;
+      document.getElementById('departDropChecks').innerHTML = [
+        ...trailers.map((t, i) => t && t.id ? chk(`data-trl="${i}"`, `Trailer #${escapeHtml(t.id)}`, escapeHtml(t.position || 'Single')) : ''),
+        ...(eq.dollyId ? [chk('data-dolly="1"', `Dolly #${escapeHtml(eq.dollyId)}`, '')] : [])
+      ].join('');
+      document.getElementById('departConfirmActions').classList.add('hidden');
+      document.getElementById('departDropPicker').classList.remove('hidden');
+    }
+
+    function hideDepartDropPicker() {
+      const picker = document.getElementById('departDropPicker');
+      if (picker) picker.classList.add('hidden');
+      const actions = document.getElementById('departConfirmActions');
+      if (actions) actions.classList.remove('hidden');
+    }
+
+    function applyDepartDrops() {
+      const eq = appState.activeEquipment;
+      const box = document.getElementById('departDropChecks');
+      const dropIdx = [...box.querySelectorAll('[data-trl]:checked')].map(c => Number(c.dataset.trl));
+      const dropDolly = Boolean(box.querySelector('[data-dolly]:checked'));
+      if (!dropIdx.length && !dropDolly) {
+        showToast('Check the equipment to drop, or tap Back.', 'error');
+        return;
+      }
+      dropIdx.forEach(i => { if (eq.trailers[i]) departDropNotes.push(`#${eq.trailers[i].id}`); });
+      eq.trailers = eq.trailers.filter((_, i) => !dropIdx.includes(i));
+      if (dropDolly && eq.dollyId) {
+        departDropNotes.push(`Dolly #${eq.dollyId}`);
+        eq.dollyId = '';
+      }
+      saveState();
+      showToast(`Dropped at hub: ${departDropNotes.join(', ')}`, 'info');
+      showDepartConfirmSplash();             // review what is left (may now be Bobtail)
     }
 
     function confirmBobtailDeparture() {
@@ -3123,6 +3324,11 @@
           showToast('Please enter a Tractor ID #.', 'error');
           return;
         }
+        const ptOdometer = (document.getElementById('ptOdometer')?.value || '').trim();
+        if (!ptOdometer || !(Number(ptOdometer) > 0)) {
+          showToast('Tractor Odometer is required for Pre-Trip.', 'error');
+          return;
+        }
 
         const keptTrailers = formDraftCarryOver
           .filter(t => t.keep)
@@ -3155,6 +3361,7 @@
 
         entry.equipment = JSON.parse(JSON.stringify(appState.activeEquipment));
         entry.isBobtail = combinedTrailers.length === 0 && !dollyId;
+        entry.odometer = Number(ptOdometer);
         appState.latestPreTrip = entry;
         appState.shiftStatus = 'On Duty (Pre-Trip Complete)';
       } else if (actionType === 'DEPART') {
@@ -3182,6 +3389,10 @@
         rememberSlic('departDest', destSlic);
         entry.isBobtail = isBobtail;
         if (isBobtail) entry.notes = 'Departed Bobtail';
+        if (departDropNotes.length) {
+          entry.notes = [entry.notes, `Dropped at Hub before Depart: ${departDropNotes.join(', ')}`].filter(Boolean).join(' • ');
+          departDropNotes = [];
+        }
 
         appState.latestDepart = entry;
         appState.activeDelay = null;
@@ -3316,6 +3527,18 @@
       const v2Result = applyV2EntryContext(entry, actionType, v2Login, statusBeforeEntry);
 
       appState.logs.push(entry);
+
+      // Punch Out ends the workday: clear the tractor & equipment so the next
+      // workday starts clean (the Punch Out entry keeps its own equipment copy).
+      if (actionType === 'PUNCH_OUT_EW') {
+        appState.activeEquipment = { tractorId: '', trailers: [], dollyId: '' };
+        appState.latestPreTrip = null;
+        appState.latestDepart = null;
+        formDraftCarryOver = [];
+        formDraftTrailers = [];
+        arriveDraftTrailers = [];
+        departDropNotes = [];
+      }
       saveState();
 
       if (actionType === 'PUNCH_OUT_EW') {
@@ -3325,7 +3548,7 @@
         } else {
           showToast('Punch Out (EW) logged!', 'success');
         }
-        openDayTimeline(dateVal);
+        openDayTimeline(getEntryShiftDate(entry));
         window.scrollTo({ top: 0, behavior: 'smooth' });
       } else {
         if (TIMED_TASK_TYPES.includes(actionType)) {
@@ -3388,16 +3611,126 @@
 
     // A day's shift is "live" when it is today's date and no Punch Out (EW) has been
     // logged as the latest event — in that case totals run up to the current time.
+    // An overnight shift stays "live" past midnight while its workday session is still open.
     function isShiftLiveForDate(dayLogs, dateStr) {
       if (!dayLogs || dayLogs.length === 0) return false;
-      if (dateStr !== getLocalDateStr()) return false;
-      return dayLogs[dayLogs.length - 1].actionType !== 'PUNCH_OUT_EW';
+      if (dayLogs[dayLogs.length - 1].actionType === 'PUNCH_OUT_EW') return false;
+      const s = appState.session;
+      if (s && s.active && s.dailyId && dayLogs.some(l => l.dailyId === s.dailyId)) return true;
+      return dateStr === getLocalDateStr();
+    }
+
+    // -------------------------------------------------------------------------
+    // Shift date: an overnight shift counts entirely toward the date it began
+    // (its SW / begin-pay date, cutoff 23:59) and is never split at midnight.
+    // Entries are grouped by Daily ID; pre-2.0 entries (no Daily ID) keep their own date.
+    // -------------------------------------------------------------------------
+    function sortLogsChrono(list) {
+      return list.sort((a, b) => {
+        const d = entryTimestampMs(a) - entryTimestampMs(b);
+        if (Number.isFinite(d) && d !== 0) return d;
+        return `${a.date} ${a.time}`.localeCompare(`${b.date} ${b.time}`) || String(a.createdAt || '').localeCompare(String(b.createdAt || ''));
+      });
+    }
+
+    // Map of Daily ID -> shift (SW) date, rebuilt whenever the log changes.
+    let shiftDateCache = { logsRef: null, length: -1, stamp: -1, map: null };
+    function getShiftDateMap() {
+      const logs = appState.logs || [];
+      const stamp = lastStateSaveStamp;
+      if (shiftDateCache.map && shiftDateCache.logsRef === logs && shiftDateCache.length === logs.length && shiftDateCache.stamp === stamp) {
+        return shiftDateCache.map;
+      }
+      const byId = {};
+      logs.forEach(l => { if (l && l.dailyId) (byId[l.dailyId] = byId[l.dailyId] || []).push(l); });
+      const map = {};
+      Object.keys(byId).forEach(id => {
+        const shiftLogs = sortLogsChrono(byId[id]);
+        const start = getPayStartRef(shiftLogs);
+        const idDate = /^\d{4}-\d{2}-\d{2}/.test(id) ? id.slice(0, 10) : '';
+        map[id] = (start && start.date) || (appState.dailyRecords[id] && appState.dailyRecords[id].date) || idDate || shiftLogs[0].date;
+      });
+      shiftDateCache = { logsRef: logs, length: logs.length, stamp, map };
+      return map;
+    }
+
+    function getEntryShiftDate(entry) {
+      if (!entry) return '';
+      if (entry.dailyId) {
+        const d = getShiftDateMap()[entry.dailyId];
+        if (d) return d;
+      }
+      return entry.date;
+    }
+
+    // The shift to show by default: the open workday (even after midnight), else today
+    // if anything was logged on it, else the most recent shift.
+    function getDefaultShiftDate() {
+      const s = appState.session;
+      if (s && s.active && s.dailyId) {
+        const d = getShiftDateMap()[s.dailyId];
+        if (d) return d;
+      }
+      const todayStr = getLocalDateStr();
+      const dates = getShiftDates();
+      if (!dates.length || dates.includes(todayStr)) return todayStr;
+      const last = appState.logs[appState.logs.length - 1];
+      return last ? getEntryShiftDate(last) : dates[0];
+    }
+
+    function getShiftDates() {
+      return [...new Set((appState.logs || []).map(getEntryShiftDate).filter(Boolean))].sort().reverse();
     }
 
     function getDayLogsSorted(dateStr) {
-      return appState.logs
-        .filter(item => item.date === dateStr)
-        .sort((a, b) => a.time.localeCompare(b.time));
+      return sortLogsChrono(appState.logs.filter(item => getEntryShiftDate(item) === dateStr));
+    }
+
+    function getShiftLogs(dailyId) {
+      return sortLogsChrono(appState.logs.filter(l => l.dailyId === dailyId));
+    }
+
+    // "from xxx to xxx" for each Depart → Arrive leg of a day.
+    function buildLegRoutes(dayLogs) {
+      const login = dayLogs.find(l => l.actionType === 'LOGIN_SW');
+      let lastLoc = (login && login.homeDomicile) || '';
+      const legs = [];
+      let open = null;
+      dayLogs.forEach(l => {
+        if (l.actionType === 'DEPART') {
+          if (open) legs.push({ ...open, inProgress: true });
+          const trailerLoc = ((l.equipment && l.equipment.trailers) || []).find(t => t && t.currentSlic)?.currentSlic || '';
+          open = {
+            from: lastLoc || trailerLoc || l.homeDomicile || '—',
+            to: l.destSlic || '—',
+            depart: l,
+            arrive: null,
+            tripNumber: l.tripNumber || (legs.length + 1),
+            miles: null
+          };
+        } else if (l.actionType === 'ARRIVE') {
+          if (open) {
+            legs.push({ ...open, to: l.arrivalSlic || open.to, arrive: l, miles: l.legMiles !== null && l.legMiles !== undefined ? Number(l.legMiles) : null });
+            open = null;
+          }
+          if (l.arrivalSlic) lastLoc = l.arrivalSlic;
+        }
+      });
+      if (open) legs.push({ ...open, inProgress: true });
+      return legs;
+    }
+
+    function formatLegRoute(leg) {
+      return `from ${leg.from} to ${leg.to}`;
+    }
+
+    // Year-to-date miles through the end of the given shift date (by shift date).
+    function computeYtdMiles(dateStr) {
+      const yearStart = dateStr.slice(0, 4) + '-01-01';
+      return (appState.logs || []).reduce((sum, l) => {
+        const d = getEntryShiftDate(l);
+        return (d >= yearStart && d <= dateStr) ? sum + (Number(l.legMiles) || 0) : sum;
+      }, 0);
     }
 
     // Pay begins at the SW (Start Work) time entered at LOGIN, not at the moment the
@@ -3551,8 +3884,7 @@
       if (!chosenDate) {
         const filterDate = document.getElementById('logDateFilter')?.value;
         if (filterDate) chosenDate = filterDate;
-        else if (appState.logs.length > 0) chosenDate = appState.logs[appState.logs.length - 1].date;
-        else chosenDate = getLocalDateStr();
+        else chosenDate = getDefaultShiftDate();
       }
       switchView('timeline');
       renderDayTimeline(chosenDate);
@@ -3594,7 +3926,7 @@
       const dateInput = document.getElementById('timelineDateInput');
       if (dateInput) dateInput.value = currentTimelineDate;
 
-      const uniqueDates = [...new Set(appState.logs.map(l => l.date))].sort().reverse();
+      const uniqueDates = getShiftDates();
       const pillsContainer = document.getElementById('timelineAvailableDates');
       if (pillsContainer) {
         if (uniqueDates.length === 0) {
@@ -3685,8 +4017,15 @@
         ? [...equipmentSummarySet].join(' • ')
         : 'No equipment logged';
 
+      const legRoutes = buildLegRoutes(dayLogs);
+      const ytdMiles = computeYtdMiles(currentTimelineDate);
+      const legByDepartId = {};
+      legRoutes.forEach(leg => { legByDepartId[leg.depart.id] = leg; });
+
       latestTimelineReport = {
         date: currentTimelineDate,
+        legRoutes,
+        ytdMiles,
         swTime: (shiftTotals.payStartFromSW ? shiftTotals.payStartTime : swEvent.time),
         ewTime: ewEvent.time,
         hasEW: dayLogs.some(l => l.actionType === 'PUNCH_OUT_EW'),
@@ -3749,8 +4088,28 @@
             <div class="col-span-2 sm:col-span-1 rounded-xl bg-feeder-gold/15 p-2.5 border border-feeder-gold/40">
               <div class="text-[10px] font-bold uppercase text-feeder-brown dark:text-feeder-gold">Total Miles</div>
               <div class="font-mono text-sm font-black text-feeder-brown dark:text-feeder-gold mt-0.5">${totalMiles.toLocaleString()} mi</div>
+              <div class="mt-1 pt-1 border-t border-feeder-gold/30">
+                <div class="text-[9px] font-bold uppercase text-stone-500 dark:text-stone-400">YTD Miles (${escapeHtml(currentTimelineDate.slice(0, 4))})</div>
+                <div class="font-mono text-xs font-black text-feeder-brown dark:text-feeder-gold">${ytdMiles.toLocaleString()} mi</div>
+              </div>
             </div>
           </div>
+          ${legRoutes.length ? `
+            <div class="rounded-xl border border-stone-200 dark:border-cab-700 bg-stone-50 dark:bg-cab-800/80 p-3 space-y-1.5">
+              <div class="text-[10px] font-bold uppercase tracking-wider text-stone-400">Legs</div>
+              ${legRoutes.map(leg => `
+                <div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-0.5 font-mono text-xs">
+                  <span>
+                    <strong class="text-feeder-brown dark:text-feeder-gold">Leg ${escapeHtml(String(leg.tripNumber))}:</strong>
+                    from <strong>${escapeHtml(leg.from)}</strong> to <strong>${escapeHtml(leg.to)}</strong>
+                  </span>
+                  <span class="text-stone-500 dark:text-stone-400">
+                    ${escapeHtml(leg.depart.time.slice(0, 5))}–${leg.arrive ? escapeHtml(leg.arrive.time.slice(0, 5)) : '<span class="text-emerald-600 dark:text-emerald-400 font-bold">en route</span>'}${leg.miles !== null ? ` • <strong class="text-emerald-600 dark:text-emerald-400">${leg.miles.toLocaleString()} mi</strong>` : ''}
+                  </span>
+                </div>
+              `).join('')}
+            </div>
+          ` : ''}
           ${shiftTotals.isLive ? `
             <div class="text-[11px] font-mono text-emerald-700 dark:text-emerald-400">
               ● Shift in progress — totals run to the current time (no Punch Out (EW) yet).
@@ -3777,6 +4136,10 @@
           .filter(Boolean);
         if (item.destSlic) slicLocations.push(`Dest: ${item.destSlic}`);
         if (item.arrivalSlic) slicLocations.push(`Arrived: ${item.arrivalSlic}`);
+        const nodeLeg = item.actionType === 'DEPART' ? legByDepartId[item.id] : null;
+        const nextDayTag = item.date && item.date !== currentTimelineDate
+          ? `<span class="ml-1 px-1 py-0.5 rounded bg-stone-200 dark:bg-cab-700 text-[9px] font-bold text-stone-500 dark:text-stone-300" title="${escapeHtml(item.date)}">${escapeHtml(item.date.slice(5))}</span>`
+          : '';
 
         timelineHTML += `
           <div class="relative flex gap-3.5">
@@ -3800,7 +4163,7 @@
                   </div>
                   <div class="flex items-center gap-1.5">
                     <span class="font-mono text-xs sm:text-sm font-black text-stone-900 dark:text-white">
-                      ${escapeHtml(item.time)}
+                      ${escapeHtml(item.time)}${nextDayTag}
                     </span>
                     <button type="button" onclick="openEditEntry('${item.id}')" title="Edit Entry" aria-label="Edit Entry"
                       class="p-1 rounded-md text-stone-400 hover:text-feeder-gold hover:bg-feeder-gold/10 transition">
@@ -3819,6 +4182,11 @@
                   </div>
                 ` : ''}
 
+                ${nodeLeg ? `
+                  <div class="font-mono text-xs font-bold text-feeder-brown dark:text-feeder-gold">
+                    🛣 Leg ${escapeHtml(String(nodeLeg.tripNumber))}: ${escapeHtml(formatLegRoute(nodeLeg))}
+                  </div>
+                ` : ''}
                 ${slicLocations.length > 0 ? `
                   <div class="font-mono text-[11px] text-stone-500 dark:text-stone-400">
                     SLIC: <strong class="text-stone-700 dark:text-stone-200">${escapeHtml([...new Set(slicLocations)].join(' | '))}</strong>
@@ -3884,8 +4252,9 @@
         `FEEDER DAILY LOG — DAY TIMELINE (${r.date})`,
         `Start (SW): ${r.swTime} | ${r.isLive ? 'Now (live)' : (r.hasEW ? 'End (EW)' : 'Latest')}: ${r.isLive ? r.nowTime : r.ewTime}`,
         `Total Shift: ${r.totalElapsedText} | Paid On-Duty: ${r.paidOnDutyText} | Driving: ${r.drivingText}`,
-        `Unpaid Meal: ${r.unpaidText} | Delay: ${r.delayText} | Total Miles: ${r.totalMiles} mi`,
+        `Unpaid Meal: ${r.unpaidText} | Delay: ${r.delayText} | Total Miles: ${r.totalMiles} mi | YTD Miles: ${r.ytdMiles} mi`,
         `Equipment: ${r.eqSummaryText}`,
+        ...(r.legRoutes || []).map(leg => `Leg ${leg.tripNumber}: ${formatLegRoute(leg)} | ${leg.depart.time.slice(0, 5)}–${leg.arrive ? leg.arrive.time.slice(0, 5) : 'en route'}${leg.miles !== null ? ' | ' + leg.miles + ' mi' : ''}`),
         ...v2TimelineWorkdayTextLines(r.dayLogs),
         `==================================================`
       ];
@@ -3920,11 +4289,281 @@
     }
 
     // =========================================================================
-    // 3B. DAILY PAY CALCULATION
-    // Base pay = paid on-duty hours × hourly rate. Hours after the 8th are paid
-    // at 1.5× (overtime). Pulling doubles (two trailers, a trailer + dolly, or a
-    // bobtail with a dolly) adds $0.50/hr to the base rate for the entire shift,
-    // as soon as such a Depart is logged that day.
+    // 3A. SINGLE-DAY PDF EXPORT (timeline: Login, Depart, Arrivals, Delays,
+    // Unpaid time & Punch Out). jsPDF is bundled with the app (vendor/) and
+    // loaded only when an export is requested.
+    // =========================================================================
+    let jsPdfLoadPromise = null;
+    function loadJsPdf() {
+      if (window.jspdf && window.jspdf.jsPDF) return Promise.resolve(window.jspdf.jsPDF);
+      if (!jsPdfLoadPromise) {
+        jsPdfLoadPromise = new Promise((resolve, reject) => {
+          const el = document.createElement('script');
+          el.src = 'vendor/jspdf.umd.min.js';
+          el.onload = () => (window.jspdf && window.jspdf.jsPDF) ? resolve(window.jspdf.jsPDF) : reject(new Error('jsPDF missing'));
+          el.onerror = () => { jsPdfLoadPromise = null; reject(new Error('Could not load jsPDF')); };
+          document.head.appendChild(el);
+        });
+      }
+      return jsPdfLoadPromise;
+    }
+
+    // Standard PDF fonts only cover basic Latin characters.
+    function pdfSafe(text) {
+      return String(text === null || text === undefined ? '' : text)
+        .replace(/→/g, '->').replace(/[—–]/g, '-').replace(/[’‘]/g, "'").replace(/[“”]/g, '"')
+        .replace(/•/g, '|').replace(/×/g, 'x').replace(/±/g, '+/-')
+        .replace(/[^\x20-\x7E]/g, '');
+    }
+
+    const PDF_TIMELINE_TYPES = ['LOGIN_SW', 'DEPART', 'DELAY', 'PIT_STOP', 'RESUME_TRIP', 'ARRIVE', 'UNPAID_TIME', 'PUNCH_OUT_EW'];
+    const PDF_COLORS = {
+      LOGIN_SW: [16, 185, 129], DEPART: [255, 181, 0], ARRIVE: [5, 150, 105], DELAY: [225, 29, 72],
+      PIT_STOP: [225, 29, 72], RESUME_TRIP: [16, 185, 129], UNPAID_TIME: [234, 88, 12], PUNCH_OUT_EW: [53, 28, 21]
+    };
+
+    function pdfEntryLabel(item) {
+      const isEnd = item.taskPhase === 'End';
+      switch (item.actionType) {
+        case 'LOGIN_SW': return 'Login (SW)';
+        case 'DEPART': return `Depart${item.tripNumber ? ' - Leg ' + item.tripNumber : ''}${item.isBobtail ? ' (Bobtail)' : ''}`;
+        case 'ARRIVE': return `Arrive${item.tripNumber ? ' - Leg ' + item.tripNumber : ''}`;
+        case 'DELAY': return isEnd ? `Delay Ended${item.reason ? ' (' + item.reason.replace(/^End Delay\s*/, '').replace(/[()]/g, '') + ')' : ''}` : `Delay${item.reason ? ' - ' + item.reason : ''}`;
+        case 'PIT_STOP': return 'Delay - Pit Stop (Restroom)';
+        case 'RESUME_TRIP': return item.reason ? `${item.reason} / Resume Leg` : 'Resume Leg';
+        case 'UNPAID_TIME': return (isEnd || /\(End\)/.test(item.reason || '')) ? 'Unpaid Time Ended (Meal)' : 'Unpaid Time - Meal';
+        case 'PUNCH_OUT_EW': return 'Punch Out (EW)';
+        default: return item.stepLabel || item.actionType;
+      }
+    }
+
+    function pdfEntryDetails(item, dayLogs, legByDepartId) {
+      const parts = [];
+      const eq = item.equipment || {};
+      if (item.actionType === 'LOGIN_SW') {
+        if (item.swTime) parts.push(`SW ${item.swTime}`);
+        if (item.jobNumber) parts.push(`Job # ${item.jobNumber}`);
+        if (item.homeDomicile) parts.push(`Home ${item.homeDomicile}`);
+        parts.push(SCHEDULES[getEntrySchedule(item)].label);
+      }
+      if (item.actionType === 'DEPART') {
+        const leg = legByDepartId[item.id];
+        if (leg) parts.push(formatLegRoute(leg));
+        const trls = (eq.trailers || []).filter(t => t && t.id).map(t => `#${t.id}${t.position && t.position !== 'Single' ? ' ' + t.position : ''}`);
+        parts.push([eq.tractorId ? `Tractor #${eq.tractorId}` : '', trls.length ? `Trailers ${trls.join(', ')}` : '', eq.dollyId ? `Dolly #${eq.dollyId}` : ''].filter(Boolean).join(', '));
+      }
+      if (item.arrivalSlic) parts.push(`At ${item.arrivalSlic}`);
+      if (item.odometer !== null && item.odometer !== undefined && item.odometer !== '') parts.push(`Odo ${Number(item.odometer).toLocaleString()}`);
+      if (item.legMiles !== null && item.legMiles !== undefined) parts.push(`${Number(item.legMiles).toLocaleString()} mi`);
+      // Start of a timed task: show when it ended & how long it took
+      const end = dayLogs.find(l => l.taskStartEntryId === item.id);
+      if (end) parts.push(`ended ${end.time.slice(0, 5)} (${formatDurationHuman(computeDurationSeconds(item, end))})`);
+      if (item.taskPhase === 'End') parts.push(`duration ${formatDurationHuman(getTaskDurationSec(item))}`);
+      if (item.notes) parts.push(item.notes);
+      return parts.filter(Boolean).join('  |  ');
+    }
+
+    async function exportDayPDF(dateStr = currentTimelineDate) {
+      const date = dateStr || getDefaultShiftDate();
+      const dayLogs = getDayLogsSorted(date);
+      if (!dayLogs.length) {
+        showToast('No timeline events to export for this date.', 'error');
+        return;
+      }
+      const btn = document.getElementById('exportDayPdfBtn');
+      if (btn) { btn.disabled = true; btn.textContent = '⏳ Building PDF...'; }
+      try {
+        const JsPDF = await loadJsPdf();
+        const doc = new JsPDF({ unit: 'pt', format: 'letter' });
+        const W = doc.internal.pageSize.getWidth();
+        const H = doc.internal.pageSize.getHeight();
+        const M = 40;
+        const totals = computeShiftTotals(dayLogs, date);
+        const login = dayLogs.find(l => l.actionType === 'LOGIN_SW');
+        const ew = [...dayLogs].reverse().find(l => l.actionType === 'PUNCH_OUT_EW');
+        const legs = buildLegRoutes(dayLogs);
+        const legByDepartId = {};
+        legs.forEach(leg => { legByDepartId[leg.depart.id] = leg; });
+        const miles = dayLogs.reduce((t, l) => t + (Number(l.legMiles) || 0), 0);
+        const ytd = computeYtdMiles(date);
+        const rate = loadHourlyRate();
+        const pay = rate ? computeDailyPay(date, rate) : null;
+        const weekday = new Date(date + 'T12:00:00').toLocaleDateString(undefined, { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+        const dailyId = (login && login.dailyId) || '';
+
+        const header = (first) => {
+          doc.setFillColor(53, 28, 21);
+          doc.rect(0, 0, W, first ? 78 : 40, 'F');
+          doc.setFillColor(255, 181, 0);
+          doc.rect(0, first ? 78 : 40, W, 3, 'F');
+          doc.setTextColor(255, 181, 0);
+          doc.setFont('helvetica', 'bold');
+          doc.setFontSize(first ? 18 : 12);
+          doc.text(pdfSafe('Feeder Daily Log - Day Timeline'), M, first ? 32 : 25);
+          doc.setTextColor(255, 240, 220);
+          doc.setFont('helvetica', 'normal');
+          doc.setFontSize(first ? 10 : 9);
+          if (first) {
+            doc.text(pdfSafe(weekday), M, 50);
+            doc.text(pdfSafe([dailyId && `Daily ID ${dailyId}`, login && login.jobNumber && `Job # ${login.jobNumber}`, login && login.homeDomicile && `Home ${login.homeDomicile}`].filter(Boolean).join('   |   ')), M, 65);
+          } else {
+            doc.text(pdfSafe(`${date}${dailyId ? '  |  Daily ID ' + dailyId : ''}  (continued)`), W - M, 25, { align: 'right' });
+          }
+        };
+        header(true);
+
+        // Summary boxes
+        let y = 100;
+        const stats = [
+          ['Start (SW)', totals.payStartTime ? totals.payStartTime.slice(0, 5) : '-'],
+          [totals.isLive ? 'Now (live)' : 'End (EW)', totals.isLive ? totals.nowTime.slice(0, 5) : (ew ? ew.time.slice(0, 5) : '-')],
+          ['Total Shift', formatDurationHuman(totals.totalElapsedSec)],
+          ['Paid On-Duty', formatDurationHuman(totals.paidOnDutySec)],
+          ['Driving', formatDurationHuman(totals.drivingSec)],
+          ['Delay', formatDurationHuman(totals.delaySec)],
+          ['Unpaid', formatDurationHuman(totals.unpaidSec)],
+          ['Total Miles', `${miles.toLocaleString()} mi`],
+          ['YTD Miles', `${ytd.toLocaleString()} mi`],
+          ...(pay ? [['Daily Pay', formatMoney(pay.totalPay)]] : [])
+        ];
+        const perRow = 5;
+        const boxW = (W - M * 2 - (perRow - 1) * 6) / perRow;
+        stats.forEach(([label, value], i) => {
+          const col = i % perRow;
+          const row = Math.floor(i / perRow);
+          const x = M + col * (boxW + 6);
+          const by = y + row * 44;
+          doc.setDrawColor(255, 181, 0);
+          doc.setFillColor(255, 248, 230);
+          doc.roundedRect(x, by, boxW, 38, 4, 4, 'FD');
+          doc.setTextColor(120, 100, 80);
+          doc.setFont('helvetica', 'bold');
+          doc.setFontSize(7);
+          doc.text(pdfSafe(label.toUpperCase()), x + 6, by + 13);
+          doc.setTextColor(35, 18, 13);
+          doc.setFontSize(11);
+          doc.text(pdfSafe(value), x + 6, by + 29);
+        });
+        y += Math.ceil(stats.length / perRow) * 44 + 8;
+
+        if (pay && (pay.isDoubleTime || pay.holidays.length)) {
+          doc.setTextColor(190, 18, 60);
+          doc.setFont('helvetica', 'bold');
+          doc.setFontSize(9);
+          doc.text(pdfSafe([pay.holidays.length ? `Holiday: ${describeHolidays(pay.holidays)}` : '', pay.isDoubleTime ? `Double time (2x): ${pay.doubleTimeReason}` : ''].filter(Boolean).join('   |   ')), M, y + 4);
+          y += 16;
+        }
+
+        // Legs
+        if (legs.length) {
+          doc.setTextColor(53, 28, 21);
+          doc.setFont('helvetica', 'bold');
+          doc.setFontSize(10);
+          doc.text('LEGS', M, y + 8);
+          y += 22;
+          doc.setFont('helvetica', 'normal');
+          doc.setFontSize(9);
+          legs.forEach(leg => {
+            doc.setTextColor(35, 18, 13);
+            doc.text(pdfSafe(`Leg ${leg.tripNumber}: ${formatLegRoute(leg)}`), M, y);
+            doc.setTextColor(100, 90, 80);
+            doc.text(pdfSafe(`${leg.depart.time.slice(0, 5)} - ${leg.arrive ? leg.arrive.time.slice(0, 5) : 'en route'}${leg.miles !== null ? '   ' + leg.miles.toLocaleString() + ' mi' : ''}`), W - M, y, { align: 'right' });
+            y += 14;
+          });
+          y += 6;
+        }
+
+        // Timeline
+        doc.setDrawColor(220, 205, 185);
+        doc.line(M, y, W - M, y);
+        y += 20;
+        doc.setTextColor(53, 28, 21);
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(10);
+        doc.text('TIMELINE', M, y);
+        y += 20;
+
+        const events = dayLogs.filter(l => PDF_TIMELINE_TYPES.includes(l.actionType));
+        const lineX = M + 62;
+        const textX = lineX + 16;
+        const textW = W - M - textX;
+        events.forEach((item, i) => {
+          doc.setFont('helvetica', 'normal');
+          doc.setFontSize(8.5);
+          const detail = pdfSafe(pdfEntryDetails(item, dayLogs, legByDepartId));
+          const detailLines = detail ? doc.splitTextToSize(detail, textW) : [];
+          const blockH = 16 + detailLines.length * 11 + 12;
+          if (y + blockH > H - 50) {
+            doc.addPage();
+            header(false);
+            y = 70;
+          }
+          const color = PDF_COLORS[item.actionType] || [120, 113, 108];
+          if (i < events.length - 1) {
+            doc.setDrawColor(215, 200, 180);
+            doc.setLineWidth(1.5);
+            doc.line(lineX, y + 2, lineX, y + blockH - 4);
+            doc.setLineWidth(1);
+          }
+          doc.setFillColor(...color);
+          doc.circle(lineX, y - 3.5, 5, 'F');
+          doc.setTextColor(35, 18, 13);
+          doc.setFont('helvetica', 'bold');
+          doc.setFontSize(11);
+          doc.text(pdfSafe(item.time.slice(0, 5)), M, y);
+          if (item.date !== date) {
+            doc.setFont('helvetica', 'normal');
+            doc.setFontSize(7);
+            doc.setTextColor(120, 100, 80);
+            doc.text(pdfSafe(item.date.slice(5)), M, y + 10);
+          }
+          doc.setTextColor(...(item.actionType === 'DEPART' ? [160, 100, 0] : color));
+          doc.setFont('helvetica', 'bold');
+          doc.setFontSize(11);
+          doc.text(pdfSafe(pdfEntryLabel(item)), textX, y);
+          doc.setTextColor(90, 80, 70);
+          doc.setFont('helvetica', 'normal');
+          doc.setFontSize(8.5);
+          if (detailLines.length) doc.text(detailLines, textX, y + 13);
+          y += blockH;
+        });
+
+        // Footer on every page
+        const pages = doc.getNumberOfPages();
+        for (let p = 1; p <= pages; p++) {
+          doc.setPage(p);
+          doc.setDrawColor(255, 181, 0);
+          doc.line(M, H - 34, W - M, H - 34);
+          doc.setFont('helvetica', 'normal');
+          doc.setFontSize(7.5);
+          doc.setTextColor(130, 115, 100);
+          doc.text(pdfSafe(`Feeder Daily Log Version 2.0  |  Generated ${getLocalDateStr()} ${getLocalTimeStr().slice(0, 5)}${totals.isLive ? '  |  Shift in progress' : ''}`), M, H - 22);
+          doc.text(`Page ${p} of ${pages}`, W - M, H - 22, { align: 'right' });
+        }
+
+        doc.save(`FeederDailyLog_${(dailyId || date).replace(/[^A-Za-z0-9_-]/g, '')}.pdf`);
+        showToast(`PDF for ${date} downloaded!`, 'success');
+      } catch (err) {
+        console.warn('PDF export error:', err);
+        showToast('Unable to build the PDF. Check your connection and try again.', 'error');
+      } finally {
+        if (btn) { btn.disabled = false; btn.textContent = '📄 Export Day as PDF'; }
+      }
+    }
+
+    // =========================================================================
+    // 3B. DAILY PAY CALCULATION (Version 2.0 contract rules)
+    // - Straight time up to the schedule's daily threshold (5×8 → 8h, 4×10 → 10h),
+    //   then 1.5× overtime. Sundays are paid like any other day.
+    // - 2× for every paid hour on the 7th consecutive day worked (the count can
+    //   run back across the Sun–Sat work week) or on a shift whose SW falls on a
+    //   paid holiday. Double time replaces straight time & overtime (no pyramiding).
+    // - Holiday pay (Section 7): 8h (5×8) / 10h (4×10) at the straight-time rate
+    //   worked the most hours that work week, paid whether or not the holiday is
+    //   worked. Holidays on a Sunday move to Monday (Section 6). Paid once per date.
+    // - Pulling doubles (two trailers, a trailer + dolly, or a bobtail with a dolly)
+    //   adds $0.50/hr to the straight-time rate for the entire shift.
+    // - A shift counts toward its SW (begin pay) date and is never split at midnight.
     // Hourly rate lives under its own key so it survives a Daily Log reset.
     // =========================================================================
     const HOURLY_RATE_KEY = 'feeder_hourly_rate_v1';
@@ -3932,23 +4571,118 @@
     const DOUBLES_PREMIUM_PER_HOUR = 0.5;
     const OVERTIME_AFTER_SECONDS = 8 * 3600;
     const OVERTIME_MULTIPLIER = 1.5;
+    const DOUBLE_TIME_MULTIPLIER = 2;
+    const DOUBLE_TIME_CONSECUTIVE_DAY = 7;
 
-    function loadHourlyRate() {
+    const SCHEDULES = {
+      '5x8':  { label: '5 days × 8 hrs',  short: '5 × 8',  otAfterSec: 8 * 3600,  holidayPayHours: 8 },
+      '4x10': { label: '4 days × 10 hrs', short: '4 × 10', otAfterSec: 10 * 3600, holidayPayHours: 10 }
+    };
+    const SCHEDULE_DEFAULT_KEY = 'feeder_schedule_default_v1';
+
+    function loadScheduleDefault() {
       try {
-        const raw = window.localStorage ? migrateLegacyKey(LEGACY_HOURLY_RATE_KEY, HOURLY_RATE_KEY) : null;
-        const val = raw !== null ? Number(raw) : NaN;
-        return isFinite(val) && val > 0 ? val : null;
+        const v = window.localStorage ? localStorage.getItem(SCHEDULE_DEFAULT_KEY) : null;
+        return SCHEDULES[v] ? v : '5x8';
       } catch (err) {
-        return null;
+        return '5x8';
       }
     }
 
-    function saveHourlyRate(rate) {
+    function saveScheduleDefault(key) {
+      if (!SCHEDULES[key]) return;
       try {
-        if (window.localStorage) localStorage.setItem(HOURLY_RATE_KEY, String(rate));
+        if (window.localStorage) localStorage.setItem(SCHEDULE_DEFAULT_KEY, key);
       } catch (err) {
-        console.warn('Could not persist hourly rate:', err);
+        console.warn('Could not persist schedule default:', err);
       }
+    }
+
+    // The schedule a login entry was worked under (pre-2.0 data defaults to 5×8).
+    function getEntrySchedule(entry) {
+      if (entry && SCHEDULES[entry.schedule]) return entry.schedule;
+      const rec = entry && entry.dailyId ? appState.dailyRecords[entry.dailyId] : null;
+      return rec && SCHEDULES[rec.schedule] ? rec.schedule : '5x8';
+    }
+
+    function getDaySchedule(dayLogs) {
+      const login = (dayLogs || []).find(l => l.actionType === 'LOGIN_SW');
+      return login ? getEntrySchedule(login) : '5x8';
+    }
+
+    // ---------- Paid holidays ----------
+    function addDaysToDate(d, n) {
+      const x = new Date(d);
+      x.setDate(x.getDate() + n);
+      return x;
+    }
+    function nthWeekdayOfMonth(year, month, weekday, n) {
+      const first = new Date(year, month, 1);
+      return new Date(year, month, 1 + ((weekday - first.getDay() + 7) % 7) + (n - 1) * 7);
+    }
+    function lastWeekdayOfMonth(year, month, weekday) {
+      const last = new Date(year, month + 1, 0);
+      last.setDate(last.getDate() - ((last.getDay() - weekday + 7) % 7));
+      return last;
+    }
+
+    const paidHolidayCache = {};
+    function getPaidHolidays(year) {
+      if (paidHolidayCache[year]) return paidHolidayCache[year];
+      const thanksgiving = nthWeekdayOfMonth(year, 10, 4, 4);
+      const list = [
+        ['New Year’s Day', new Date(year, 0, 1)],
+        ['MLK Day', nthWeekdayOfMonth(year, 0, 1, 3)],
+        ['Memorial Day', lastWeekdayOfMonth(year, 4, 1)],
+        ['Independence Day', new Date(year, 6, 4)],
+        ['Labor Day', nthWeekdayOfMonth(year, 8, 1, 1)],
+        ['Thanksgiving', thanksgiving],
+        ['Day After Thanksgiving', addDaysToDate(thanksgiving, 1)],
+        ['Christmas Day', new Date(year, 11, 25)],
+        ['December 31st', new Date(year, 11, 31)]
+      ].map(([name, d]) => ({
+        name,
+        actual: getLocalDateStr(d),
+        // Section 6: a holiday falling on Sunday is observed the following Monday.
+        date: getLocalDateStr(d.getDay() === 0 ? addDaysToDate(d, 1) : d),
+        movedFromSunday: d.getDay() === 0
+      }));
+      paidHolidayCache[year] = list;
+      return list;
+    }
+
+    // All paid holidays observed on a date (Dec 31 of the prior year can land on Jan 1).
+    function getHolidaysForDate(dateStr) {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(dateStr || '')) return [];
+      const y = Number(dateStr.slice(0, 4));
+      return [...getPaidHolidays(y - 1), ...getPaidHolidays(y)].filter(h => h.date === dateStr);
+    }
+
+    function describeHolidays(holidays) {
+      return holidays.map(h => h.movedFromSunday ? `${h.name} (observed — ${h.actual} is a Sunday)` : h.name).join(' + ');
+    }
+
+    // ---------- Work week (Sunday 00:01 → Saturday 23:59) ----------
+    function getWorkWeekDates(dateStr) {
+      const d = new Date(dateStr + 'T12:00:00');
+      d.setDate(d.getDate() - d.getDay());
+      return Array.from({ length: 7 }, (_, i) => getLocalDateStr(addDaysToDate(d, i)));
+    }
+
+    // Dates with at least one Login (by shift date).
+    function getWorkedDates() {
+      return new Set((appState.logs || []).filter(l => l.actionType === 'LOGIN_SW').map(getEntryShiftDate).filter(Boolean));
+    }
+
+    // How many consecutive days in a row (ending on dateStr) were worked.
+    function consecutiveDayNumber(dateStr, worked) {
+      let n = 0;
+      const d = new Date(dateStr + 'T12:00:00');
+      while (worked.has(getLocalDateStr(d)) && n < 400) {
+        n++;
+        d.setDate(d.getDate() - 1);
+      }
+      return n;
     }
 
     function formatMoney(amount) {
@@ -3972,18 +4706,36 @@
       return dayLogs.find(l => l.actionType === 'DEPART' && isDoublesEquipment(l.equipment)) || null;
     }
 
-    function computeDailyPay(dateStr, hourlyRate) {
+    // Worked-time pay for one shift date (no holiday pay).
+    function computeDayWorkPay(dateStr, hourlyRate, worked) {
       const dayLogs = getDayLogsSorted(dateStr);
       const totals = computeShiftTotals(dayLogs, dateStr);
       const doublesDepart = findDoublesDepart(dayLogs);
       const rate = Number(hourlyRate) || 0;
       const baseRate = rate + (doublesDepart ? DOUBLES_PREMIUM_PER_HOUR : 0);
       const overtimeRate = baseRate * OVERTIME_MULTIPLIER;
+      const doubleTimeRate = baseRate * DOUBLE_TIME_MULTIPLIER;
+      const schedule = getDaySchedule(dayLogs);
+      const otAfterSec = SCHEDULES[schedule].otAfterSec;
 
-      const regularSec = Math.min(totals.paidOnDutySec, OVERTIME_AFTER_SECONDS);
-      const overtimeSec = Math.max(0, totals.paidOnDutySec - OVERTIME_AFTER_SECONDS);
+      const hasWork = dayLogs.length > 0;
+      const workedSet = worked || getWorkedDates();
+      const dayNumber = hasWork ? consecutiveDayNumber(dateStr, workedSet) : 0;
+      const holidays = getHolidaysForDate(dateStr);
+      const isSeventhDay = hasWork && dayNumber === DOUBLE_TIME_CONSECUTIVE_DAY;
+      const isHolidayWorked = hasWork && holidays.length > 0;
+      const isDoubleTime = isSeventhDay || isHolidayWorked;
+      const doubleTimeReason = isHolidayWorked
+        ? `Holiday worked — ${describeHolidays(holidays)}`
+        : (isSeventhDay ? '7th consecutive day worked' : '');
+
+      const paid = totals.paidOnDutySec;
+      const doubleTimeSec = isDoubleTime ? paid : 0;
+      const regularSec = isDoubleTime ? 0 : Math.min(paid, otAfterSec);
+      const overtimeSec = isDoubleTime ? 0 : Math.max(0, paid - otAfterSec);
       const regularPay = (regularSec / 3600) * baseRate;
       const overtimePay = (overtimeSec / 3600) * overtimeRate;
+      const doubleTimePay = (doubleTimeSec / 3600) * doubleTimeRate;
 
       return {
         date: dateStr,
@@ -3994,12 +4746,97 @@
         doublesDepart,
         baseRate,
         overtimeRate,
+        doubleTimeRate,
+        schedule,
+        otAfterSec,
+        dayNumber,
+        holidays,
+        isDoubleTime,
+        doubleTimeReason,
         regularSec,
         overtimeSec,
+        doubleTimeSec,
         regularPay,
         overtimePay,
-        totalPay: regularPay + overtimePay
+        doubleTimePay,
+        workPay: regularPay + overtimePay + doubleTimePay
       };
+    }
+
+    // Section 7 basis for a work week: the straight-time rate (and schedule) with the most paid hours.
+    function computeHolidayBasis(weekWorkDays, hourlyRate) {
+      const hrsByRate = {};
+      const hrsBySchedule = {};
+      weekWorkDays.forEach(d => {
+        if (!d.dayLogs.length) return;
+        const sec = d.totals.paidOnDutySec;
+        const rk = d.baseRate.toFixed(2);
+        hrsByRate[rk] = (hrsByRate[rk] || 0) + sec;
+        hrsBySchedule[d.schedule] = (hrsBySchedule[d.schedule] || 0) + sec;
+      });
+      const topRate = Object.entries(hrsByRate).sort((a, b) => b[1] - a[1])[0];
+      const topSchedule = Object.entries(hrsBySchedule).sort((a, b) => b[1] - a[1])[0];
+      const schedule = topSchedule ? topSchedule[0] : loadScheduleDefault();
+      return {
+        rate: topRate ? Number(topRate[0]) : (Number(hourlyRate) || 0),
+        schedule,
+        hours: SCHEDULES[schedule].holidayPayHours,
+        fromWork: Boolean(topRate)
+      };
+    }
+
+    function attachHolidayPay(day, basis) {
+      const holidayPay = day.holidays.length ? basis.hours * basis.rate : 0;   // once per date
+      return {
+        ...day,
+        holidayBasis: basis,
+        holidayPay,
+        holidayCollision: day.holidays.length > 1,
+        totalPay: day.workPay + holidayPay
+      };
+    }
+
+    // Sun–Sat work week: Daily Pay for each day plus Weekly Gross.
+    function computeWeeklyPay(dateStr, hourlyRate) {
+      const worked = getWorkedDates();
+      const dates = getWorkWeekDates(dateStr);
+      const workDays = dates.map(d => computeDayWorkPay(d, hourlyRate, worked));
+      const basis = computeHolidayBasis(workDays, hourlyRate);
+      const days = workDays.map(d => attachHolidayPay(d, basis));
+      return {
+        weekStart: dates[0],
+        weekEnd: dates[6],
+        days,
+        holidayBasis: basis,
+        paidSec: days.reduce((t, d) => t + d.totals.paidOnDutySec, 0),
+        holidayPay: days.reduce((t, d) => t + d.holidayPay, 0),
+        weeklyGross: days.reduce((t, d) => t + d.totalPay, 0),
+        isLive: days.some(d => d.isLive)
+      };
+    }
+
+    function computeDailyPay(dateStr, hourlyRate) {
+      const week = computeWeeklyPay(dateStr, hourlyRate);
+      const day = week.days.find(d => d.date === dateStr);
+      return { ...day, week };
+    }
+
+    function loadHourlyRate() {
+      try {
+        const raw = window.localStorage ? migrateLegacyKey(LEGACY_HOURLY_RATE_KEY, HOURLY_RATE_KEY) : null;
+        const val = raw !== null ? Number(raw) : NaN;
+        return isFinite(val) && val > 0 ? val : null;
+      } catch (err) {
+        return null;
+      }
+    }
+
+    function saveHourlyRate(rate) {
+      try {
+        if (window.localStorage) localStorage.setItem(HOURLY_RATE_KEY, String(rate));
+      } catch (err) {
+        console.warn('Could not persist hourly rate:', err);
+      }
     }
 
     function updateHomePayBadge() {
@@ -4010,21 +4847,16 @@
         badge.textContent = 'Set Hourly Rate';
         return;
       }
-      const pay = computeDailyPay(getLocalDateStr(), rate);
+      const shiftDate = getDefaultShiftDate();
+      const pay = computeDailyPay(shiftDate, rate);
       badge.textContent = pay.dayLogs.length > 0
-        ? `Today • ${formatMoney(pay.totalPay)}`
+        ? `${shiftDate === getLocalDateStr() ? 'Today' : shiftDate.slice(5)} • ${formatMoney(pay.totalPay)}`
         : `${formatMoney(rate)}/hr`;
     }
 
     function openDailyPay(targetDate = null) {
       let chosenDate = targetDate;
-      if (!chosenDate) {
-        const todayStr = getLocalDateStr();
-        const hasToday = appState.logs.some(l => l.date === todayStr);
-        chosenDate = hasToday || appState.logs.length === 0
-          ? todayStr
-          : appState.logs[appState.logs.length - 1].date;
-      }
+      if (!chosenDate) chosenDate = getDefaultShiftDate();
       switchView('pay');
       renderDailyPay(chosenDate);
       openHourlyRatePrompt();
@@ -4106,10 +4938,12 @@
         return;
       }
 
-      const r = computeDailyPay(currentPayDate, rate);
-      latestPayReport = r;
+      const week = computeWeeklyPay(currentPayDate, rate);
+      const r = { ...week.days.find(d => d.date === currentPayDate), week };
+      latestPayReport = { ...r, isLive: week.isLive };
+      const weekHTML = renderWorkWeekHTML(week);
 
-      if (r.dayLogs.length === 0) {
+      if (r.dayLogs.length === 0 && r.holidayPay <= 0) {
         container.innerHTML = `
           <div class="bg-white dark:bg-cab-900 rounded-2xl p-6 border border-stone-200 dark:border-cab-700 shadow-sm text-center space-y-2">
             <div class="text-3xl">🗓️</div>
@@ -4118,17 +4952,21 @@
               Hourly rate: <strong class="font-mono">${formatMoney(rate)}/hr</strong>. Log a shift or pick another date to calculate pay.
             </p>
           </div>
+          ${weekHTML}
         `;
         return;
       }
 
       const doubles = r.doublesDepart;
+      const sched = SCHEDULES[r.schedule];
+      const basis = r.holidayBasis;
+      const rowCls = 'flex items-center justify-between gap-3 py-2';
       container.innerHTML = `
         <div class="bg-gradient-to-br from-[#351C15] via-[#26140E] to-[#140A07] text-amber-50 rounded-2xl p-5 border-2 border-feeder-gold/65 shadow-xl space-y-3">
           <div class="flex flex-wrap items-start justify-between gap-2">
             <div>
               <div class="text-[11px] font-mono font-bold uppercase tracking-wider text-amber-200/70">
-                ${r.isLive ? 'Estimated Pay So Far' : 'Daily Pay'} • ${escapeHtml(currentPayDate)}
+                ${r.isLive ? 'Estimated Pay So Far' : 'Daily Pay'} • ${escapeHtml(currentPayDate)} (${escapeHtml(payDayName(currentPayDate))})
               </div>
               <div class="font-mono text-3xl sm:text-4xl font-black text-feeder-gold mt-1">${formatMoney(r.totalPay)}</div>
             </div>
@@ -4138,6 +4976,12 @@
               </span>
             ` : ''}
           </div>
+          ${(r.isDoubleTime || r.holidays.length) ? `
+            <div class="flex flex-wrap gap-1.5">
+              ${r.holidays.length ? `<span class="px-2 py-1 rounded-lg bg-feeder-gold text-feeder-darkbrown font-mono text-[11px] font-black">🎉 ${escapeHtml(describeHolidays(r.holidays))}</span>` : ''}
+              ${r.isDoubleTime ? `<span class="px-2 py-1 rounded-lg bg-rose-500/25 border border-rose-400/50 text-rose-100 font-mono text-[11px] font-black">2× DOUBLE TIME — ${escapeHtml(r.doubleTimeReason)}</span>` : ''}
+            </div>
+          ` : ''}
           <div class="grid grid-cols-3 gap-2 text-center font-mono">
             <div class="rounded-xl bg-black/35 border border-feeder-gold/30 p-2">
               <div class="text-[10px] uppercase text-amber-200/70">Paid Hours</div>
@@ -4148,64 +4992,172 @@
               <div class="text-sm font-black text-white">${formatMoney(r.baseRate)}</div>
             </div>
             <div class="rounded-xl bg-black/35 border border-feeder-gold/30 p-2">
-              <div class="text-[10px] uppercase text-amber-200/70">OT Rate</div>
-              <div class="text-sm font-black text-white">${formatMoney(r.overtimeRate)}</div>
+              <div class="text-[10px] uppercase text-amber-200/70">${r.isDoubleTime ? 'DT Rate' : 'OT Rate'}</div>
+              <div class="text-sm font-black text-white">${formatMoney(r.isDoubleTime ? r.doubleTimeRate : r.overtimeRate)}</div>
             </div>
           </div>
         </div>
 
         <div class="bg-white dark:bg-cab-900 rounded-2xl p-4 sm:p-5 border border-stone-200 dark:border-cab-700 shadow-sm space-y-3">
-          <h3 class="text-xs font-black uppercase tracking-wider text-feeder-brown dark:text-feeder-gold">Pay Breakdown</h3>
-
-          <div class="rounded-xl px-3 py-2.5 border text-xs ${doubles
-            ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-800 dark:text-emerald-300'
-            : 'bg-stone-50 dark:bg-cab-800 border-stone-200 dark:border-cab-700 text-stone-600 dark:text-stone-300'}">
-            ${doubles
-              ? `<strong>Doubles premium applied (+${formatMoney(DOUBLES_PREMIUM_PER_HOUR)}/hr, entire shift)</strong> — Depart at ${escapeHtml(doubles.time)}: ${escapeHtml(describeDoublesConfig(doubles.equipment))}.`
-              : `No doubles departure logged — base rate is your hourly rate. Departing with two trailers, a trailer + dolly, or bobtail with a dolly adds ${formatMoney(DOUBLES_PREMIUM_PER_HOUR)}/hr for the whole shift.`}
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-xs font-black uppercase tracking-wider text-feeder-brown dark:text-feeder-gold">Pay Breakdown</h3>
+            ${r.dayLogs.length ? `
+              <span class="px-2 py-0.5 rounded-md bg-stone-100 dark:bg-cab-800 border border-stone-200 dark:border-cab-700 font-mono text-[11px] font-bold">
+                ${escapeHtml(sched.short)} bid • Day ${r.dayNumber} in a row
+              </span>
+            ` : ''}
           </div>
 
-          <div class="divide-y divide-stone-200 dark:divide-cab-700 font-mono text-xs">
-            <div class="flex items-center justify-between py-2">
-              <span class="text-stone-500 dark:text-stone-400">Hourly rate</span>
-              <span class="font-bold">${formatMoney(r.hourlyRate)}/hr</span>
+          ${r.dayLogs.length ? `
+            <div class="rounded-xl px-3 py-2.5 border text-xs ${doubles
+              ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-800 dark:text-emerald-300'
+              : 'bg-stone-50 dark:bg-cab-800 border-stone-200 dark:border-cab-700 text-stone-600 dark:text-stone-300'}">
+              ${doubles
+                ? `<strong>Doubles premium applied (+${formatMoney(DOUBLES_PREMIUM_PER_HOUR)}/hr, entire shift)</strong> — Depart at ${escapeHtml(doubles.time)}: ${escapeHtml(describeDoublesConfig(doubles.equipment))}.`
+                : `No doubles departure logged — base rate is your hourly rate. Departing with two trailers, a trailer + dolly, or bobtail with a dolly adds ${formatMoney(DOUBLES_PREMIUM_PER_HOUR)}/hr for the whole shift.`}
             </div>
-            ${doubles ? `
-              <div class="flex items-center justify-between py-2">
-                <span class="text-stone-500 dark:text-stone-400">+ Doubles premium</span>
-                <span class="font-bold text-emerald-600 dark:text-emerald-400">+${formatMoney(DOUBLES_PREMIUM_PER_HOUR)}/hr</span>
+          ` : `
+            <div class="rounded-xl px-3 py-2.5 border text-xs bg-feeder-gold/10 border-feeder-gold/40 text-stone-700 dark:text-amber-100">
+              <strong>Holiday not worked</strong> — holiday pay is paid even though you were not required to work.
+            </div>
+          `}
+
+          <div class="divide-y divide-stone-200 dark:divide-cab-700 font-mono text-xs">
+            ${r.dayLogs.length ? `
+              <div class="${rowCls}">
+                <span class="text-stone-500 dark:text-stone-400">Hourly rate</span>
+                <span class="font-bold">${formatMoney(r.hourlyRate)}/hr</span>
+              </div>
+              ${doubles ? `
+                <div class="${rowCls}">
+                  <span class="text-stone-500 dark:text-stone-400">+ Doubles premium</span>
+                  <span class="font-bold text-emerald-600 dark:text-emerald-400">+${formatMoney(DOUBLES_PREMIUM_PER_HOUR)}/hr</span>
+                </div>
+              ` : ''}
+              <div class="${rowCls}">
+                <span class="text-stone-500 dark:text-stone-400">Base (straight-time) rate</span>
+                <span class="font-bold">${formatMoney(r.baseRate)}/hr</span>
+              </div>
+              ${r.isDoubleTime ? `
+                <div class="${rowCls}">
+                  <span class="text-stone-500 dark:text-stone-400">Double time (2×): ${formatHoursDecimal(r.doubleTimeSec)} h × ${formatMoney(r.doubleTimeRate)}</span>
+                  <span class="font-black text-rose-600 dark:text-rose-400">${formatMoney(r.doubleTimePay)}</span>
+                </div>
+              ` : `
+                <div class="${rowCls}">
+                  <span class="text-stone-500 dark:text-stone-400">Regular: ${formatHoursDecimal(r.regularSec)} h × ${formatMoney(r.baseRate)}</span>
+                  <span class="font-black">${formatMoney(r.regularPay)}</span>
+                </div>
+                <div class="${rowCls}">
+                  <span class="text-stone-500 dark:text-stone-400">Overtime (after ${r.otAfterSec / 3600}h): ${formatHoursDecimal(r.overtimeSec)} h × ${formatMoney(r.overtimeRate)}</span>
+                  <span class="font-black ${r.overtimeSec > 0 ? 'text-feeder-brown dark:text-feeder-gold' : ''}">${formatMoney(r.overtimePay)}</span>
+                </div>
+              `}
+            ` : ''}
+            ${r.holidayPay > 0 ? `
+              <div class="${rowCls}">
+                <span class="text-stone-500 dark:text-stone-400">Holiday pay: ${basis.hours} h × ${formatMoney(basis.rate)} (${escapeHtml(SCHEDULES[basis.schedule].short)})</span>
+                <span class="font-black text-feeder-brown dark:text-feeder-gold">${formatMoney(r.holidayPay)}</span>
               </div>
             ` : ''}
-            <div class="flex items-center justify-between py-2">
-              <span class="text-stone-500 dark:text-stone-400">Base rate</span>
-              <span class="font-bold">${formatMoney(r.baseRate)}/hr</span>
-            </div>
-            <div class="flex items-center justify-between py-2">
-              <span class="text-stone-500 dark:text-stone-400">Regular: ${formatHoursDecimal(r.regularSec)} h × ${formatMoney(r.baseRate)}</span>
-              <span class="font-black">${formatMoney(r.regularPay)}</span>
-            </div>
-            <div class="flex items-center justify-between py-2">
-              <span class="text-stone-500 dark:text-stone-400">Overtime (after 8h): ${formatHoursDecimal(r.overtimeSec)} h × ${formatMoney(r.overtimeRate)}</span>
-              <span class="font-black ${r.overtimeSec > 0 ? 'text-feeder-brown dark:text-feeder-gold' : ''}">${formatMoney(r.overtimePay)}</span>
-            </div>
             <div class="flex items-center justify-between py-2.5 text-sm">
-              <span class="font-black">Total ${r.isLive ? '(so far)' : ''}</span>
+              <span class="font-black">Daily Pay ${r.isLive ? '(so far)' : ''}</span>
               <span class="font-black text-emerald-600 dark:text-emerald-400">${formatMoney(r.totalPay)}</span>
             </div>
           </div>
 
-          <div class="text-[11px] font-mono text-stone-500 dark:text-stone-400">
-            Paid on-duty ${escapeHtml(formatDurationHuman(r.totals.paidOnDutySec))}
-            (shift ${escapeHtml(formatDurationHuman(r.totals.totalElapsedSec))} − unpaid meal ${escapeHtml(formatDurationHuman(r.totals.unpaidSec))})${r.isLive ? ', running to the current time' : ''}.
-            <br />${r.totals.payStartFromSW
-              ? `Pay starts at SW (Start Work) <strong>${escapeHtml(r.totals.payStartTime.slice(0, 5))}</strong>, not the login time.`
-              : `No SW time recorded for this day — pay starts at the first logged entry (${escapeHtml(r.totals.payStartTime)}).`}
+          <div class="text-[11px] font-mono text-stone-500 dark:text-stone-400 space-y-1">
+            ${r.dayLogs.length ? `
+              <div>
+                Paid on-duty ${escapeHtml(formatDurationHuman(r.totals.paidOnDutySec))}
+                (shift ${escapeHtml(formatDurationHuman(r.totals.totalElapsedSec))} − unpaid meal ${escapeHtml(formatDurationHuman(r.totals.unpaidSec))})${r.isLive ? ', running to the current time' : ''}.
+                ${r.totals.payStartFromSW
+                  ? `Pay starts at SW (Start Work) <strong>${escapeHtml(r.totals.payStartTime.slice(0, 5))}</strong>, not the login time.`
+                  : `No SW time recorded for this day — pay starts at the first logged entry (${escapeHtml(r.totals.payStartTime)}).`}
+                An overnight shift counts entirely toward the date it began.
+              </div>
+              <div>
+                ${r.isDoubleTime
+                  ? `Double time applies to every paid hour (it replaces regular &amp; overtime).`
+                  : (new Date(currentPayDate + 'T12:00:00').getDay() === 0
+                    ? `Sunday is paid at straight time — double time applies only on a 7th consecutive day worked or a holiday.`
+                    : `Straight time up to ${r.otAfterSec / 3600} hours (${escapeHtml(sched.label)}), then 1.5×.`)}
+              </div>
+            ` : ''}
+            ${r.holidayPay > 0 ? `
+              <div>
+                Holiday pay is ${basis.hours} hours for a ${escapeHtml(SCHEDULES[basis.schedule].label)} bid, at the straight-time rate you worked the most hours at this work week${basis.fromWork ? '' : ' (no hours logged yet this week — using your hourly rate)'}.
+                ${r.holidayCollision ? `<br /><strong class="text-amber-700 dark:text-amber-300">⚠️ Two holidays fall on this date — holiday pay is counted once.</strong>` : ''}
+              </div>
+            ` : ''}
           </div>
 
-          <button type="button" onclick="openDayTimeline('${escapeHtml(currentPayDate)}')"
-            class="text-xs font-bold text-feeder-brown dark:text-feeder-gold hover:underline">
-            View Day Timeline →
+          ${r.dayLogs.length ? `
+            <button type="button" onclick="openDayTimeline('${escapeHtml(currentPayDate)}')"
+              class="text-xs font-bold text-feeder-brown dark:text-feeder-gold hover:underline">
+              View Day Timeline →
+            </button>
+          ` : ''}
+        </div>
+
+        ${weekHTML}
+      `;
+    }
+
+    function payDayName(dateStr) {
+      return new Date(dateStr + 'T12:00:00').toLocaleDateString(undefined, { weekday: 'short' });
+    }
+
+    function formatShortDate(dateStr) {
+      const d = new Date(dateStr + 'T12:00:00');
+      return `${d.getMonth() + 1}/${d.getDate()}`;
+    }
+
+    // Sun–Sat work week card: Daily Pay per day and Weekly Gross.
+    function renderWorkWeekHTML(week) {
+      const rows = week.days.map(d => {
+        const isSel = d.date === currentPayDate;
+        const worked = d.dayLogs.length > 0;
+        const tags = [];
+        if (d.holidays.length) tags.push(`<span class="px-1.5 py-0.5 rounded bg-feeder-gold/25 text-feeder-brown dark:text-feeder-gold text-[10px] font-black">🎉 ${escapeHtml(d.holidays.map(h => h.name).join(' + '))}</span>`);
+        if (d.isDoubleTime) tags.push(`<span class="px-1.5 py-0.5 rounded bg-rose-500/15 text-rose-700 dark:text-rose-300 text-[10px] font-black">2× ${d.holidays.length ? 'HOLIDAY' : '7TH DAY'}</span>`);
+        if (worked && d.overtimeSec > 0) tags.push(`<span class="px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-700 dark:text-amber-300 text-[10px] font-black">OT ${formatHoursDecimal(d.overtimeSec)}h</span>`);
+        if (d.isLive) tags.push(`<span class="px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 text-[10px] font-black">LIVE</span>`);
+        return `
+          <button type="button" onclick="renderDailyPay('${d.date}')"
+            class="w-full text-left flex items-center justify-between gap-2 px-3 py-2.5 transition ${isSel ? 'bg-feeder-gold/15' : 'hover:bg-stone-50 dark:hover:bg-cab-800'}">
+            <div class="min-w-0">
+              <div class="font-mono text-xs font-black ${isSel ? 'text-feeder-brown dark:text-feeder-gold' : ''}">
+                ${escapeHtml(payDayName(d.date))} ${escapeHtml(formatShortDate(d.date))}
+                <span class="font-bold text-stone-400 ml-1">${worked ? `${formatHoursDecimal(d.totals.paidOnDutySec)} h • ${escapeHtml(SCHEDULES[d.schedule].short)}` : (d.holidayPay > 0 ? 'Holiday pay' : 'Off')}</span>
+              </div>
+              ${tags.length ? `<div class="flex flex-wrap gap-1 mt-1">${tags.join('')}</div>` : ''}
+            </div>
+            <span class="font-mono text-sm font-black shrink-0 ${d.totalPay > 0 ? 'text-stone-900 dark:text-white' : 'text-stone-400'}">${formatMoney(d.totalPay)}</span>
           </button>
+        `;
+      }).join('');
+
+      return `
+        <div class="bg-white dark:bg-cab-900 rounded-2xl border border-stone-200 dark:border-cab-700 shadow-sm overflow-hidden">
+          <div class="flex flex-wrap items-center justify-between gap-2 px-4 py-3 border-b border-stone-200 dark:border-cab-700">
+            <div>
+              <h3 class="text-xs font-black uppercase tracking-wider text-feeder-brown dark:text-feeder-gold">Work Week</h3>
+              <div class="font-mono text-[11px] text-stone-500 dark:text-stone-400">Sun ${escapeHtml(formatShortDate(week.weekStart))} 00:01 – Sat ${escapeHtml(formatShortDate(week.weekEnd))} 23:59</div>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="shiftPayDate(-7)" class="px-2.5 py-1.5 rounded-lg bg-stone-100 dark:bg-cab-800 border border-stone-300 dark:border-cab-700 text-[11px] font-black hover:border-feeder-gold">◀ Week</button>
+              <button type="button" onclick="shiftPayDate(7)" class="px-2.5 py-1.5 rounded-lg bg-stone-100 dark:bg-cab-800 border border-stone-300 dark:border-cab-700 text-[11px] font-black hover:border-feeder-gold">Week ▶</button>
+            </div>
+          </div>
+          <div class="divide-y divide-stone-200 dark:divide-cab-700">${rows}</div>
+          <div class="flex items-center justify-between gap-2 px-4 py-3.5 bg-gradient-to-r from-[#351C15] to-[#23120D] text-amber-50">
+            <div>
+              <div class="text-[11px] font-mono font-bold uppercase tracking-wider text-amber-200/80">Weekly Gross${week.isLive ? ' (so far)' : ''}</div>
+              <div class="font-mono text-[11px] text-amber-100/70">${formatHoursDecimal(week.paidSec)} paid h${week.holidayPay > 0 ? ` • incl. ${formatMoney(week.holidayPay)} holiday pay` : ''}</div>
+            </div>
+            <div class="font-mono text-2xl font-black text-feeder-gold">${formatMoney(week.weeklyGross)}</div>
+          </div>
         </div>
       `;
     }
@@ -4669,7 +5621,9 @@
       UNPAID_TIME: ['Meal (Start)', 'Meal (End)'],
       TRACTOR_POST_TRIP: ['No Defects', 'Defects Noted']
     };
-    const EDIT_ODOMETER_ACTIONS = ['DEPART', 'ARRIVE', 'TRACTOR_POST_TRIP'];
+    const EDIT_ODOMETER_ACTIONS = ['PRE_TRIP', 'DEPART', 'ARRIVE', 'TRACTOR_POST_TRIP'];
+    // Odometer may be blank on these (Post Trip is optional; pre-2.0 Pre-Trip entries had none).
+    const EDIT_ODOMETER_OPTIONAL = ['PRE_TRIP', 'TRACTOR_POST_TRIP'];
     const EDIT_TRAILER_POSITIONS = ['Lead', 'Tail', 'Single'];
 
     let editingEntryId = null;
@@ -4728,7 +5682,7 @@
     }
 
     function editInputClass(extra = '') {
-      return `w-full rounded-xl bg-stone-50 dark:bg-cab-800 border border-stone-300 dark:border-cab-700 px-3 py-2 text-sm focus:outline-none focus:border-feeder-gold ${extra}`;
+      return `w-full rounded-xl bg-stone-50 dark:bg-cab-800 border border-stone-300 dark:border-cab-700 px-3.5 py-3 text-base focus:outline-none focus:border-feeder-gold ${extra}`;
     }
 
     function editLabel(forId, text) {
@@ -4772,6 +5726,12 @@
           <div>
             ${editLabel('editSwTime', 'SW — Start Work Time (pay starts here)')}
             <input type="time" id="editSwTime" value="${escapeHtml(item.swTime || '')}" class="${editInputClass('font-mono font-bold')}" />
+          </div>
+          <div>
+            ${editLabel('editSchedule', 'Bid Schedule (sets overtime & holiday hours)')}
+            <select id="editSchedule" class="${editInputClass('font-bold')}">
+              ${Object.keys(SCHEDULES).map(k => `<option value="${k}" ${k === getEntrySchedule(item) ? 'selected' : ''}>${escapeHtml(SCHEDULES[k].label)}</option>`).join('')}
+            </select>
           </div>
         ` : ''}
 
@@ -4819,7 +5779,7 @@
             ${EDIT_ODOMETER_ACTIONS.includes(type) ? `
               <div>
                 ${editLabel('editOdometer', 'Odometer')}
-                <input type="number" inputmode="numeric" min="0" id="editOdometer" ${type === 'TRACTOR_POST_TRIP' ? '' : 'required'}
+                <input type="number" inputmode="numeric" min="0" id="editOdometer" ${EDIT_ODOMETER_OPTIONAL.includes(type) ? '' : 'required'}
                   value="${item.odometer !== null && item.odometer !== undefined ? escapeHtml(String(item.odometer)) : ''}" class="${editInputClass('font-mono font-bold')}" />
               </div>
             ` : ''}
@@ -4933,7 +5893,7 @@
       let newOdo = item.odometer;
       if (EDIT_ODOMETER_ACTIONS.includes(type)) {
         const raw = val('editOdometer');
-        if (!raw && type !== 'TRACTOR_POST_TRIP') {
+        if (!raw && !EDIT_ODOMETER_OPTIONAL.includes(type)) {
           showToast('Odometer is required for this entry.', 'error');
           return;
         }
@@ -4951,6 +5911,14 @@
           const swNorm = newSw.slice(0, 5);
           track('SW', item.swTime, swNorm);
           item.swTime = swNorm;
+        }
+        const newSchedule = val('editSchedule');
+        if (newSchedule && SCHEDULES[newSchedule]) {
+          track('Schedule', getEntrySchedule(item), newSchedule);
+          item.schedule = newSchedule;
+          const rec = item.dailyId ? appState.dailyRecords[item.dailyId] : null;
+          if (rec) rec.schedule = newSchedule;
+          if (appState.session && appState.session.active && appState.session.dailyId === item.dailyId) appState.session.schedule = newSchedule;
         }
       }
 
@@ -5127,6 +6095,7 @@
         loginAt: '',
         phase: 'LOGGED_IN',
         tripCounter: 0,
+        schedule: '5x8',
         endedAt: ''
       };
     }
@@ -5146,6 +6115,7 @@
           loginAt: typeof rs.loginAt === 'string' ? rs.loginAt : '',
           phase: SESSION_PHASES.includes(rs.phase) ? rs.phase : def.phase,
           tripCounter: Number.isFinite(Number(rs.tripCounter)) ? Math.max(0, Math.floor(Number(rs.tripCounter))) : 0,
+          schedule: SCHEDULES[rs.schedule] ? rs.schedule : '5x8',
           endedAt: typeof rs.endedAt === 'string' ? rs.endedAt : ''
         };
         if (!base.session.dailyId) base.session.active = false;
@@ -5399,6 +6369,7 @@
         jobNumber,
         swTime,
         typedDomicile: homeDomicile,
+        schedule: SCHEDULES[loginSelectedSchedule] ? loginSelectedSchedule : '5x8',
         homeDomicile: existing && existing.homeDomicile ? existing.homeDomicile : homeDomicile,
         reopen: Boolean(existing)
       };
@@ -5430,6 +6401,8 @@
         };
         appState.dailyRecords[info.dailyId] = rec;
       }
+      rec.schedule = info.schedule || rec.schedule || '5x8';
+      saveScheduleDefault(rec.schedule);
 
       appState.session = {
         active: true,
@@ -5442,6 +6415,7 @@
         loginAt: entry.createdAt,
         phase: 'LOGGED_IN',
         tripCounter: Number(rec.tripCount) || 0,
+        schedule: rec.schedule,
         endedAt: ''
       };
       appState.activeTask = null;
@@ -5453,6 +6427,7 @@
       rememberSlic(null, info.typedDomicile);
 
       entry.swTime = info.swTime;
+      entry.schedule = rec.schedule;
       entry.reason = info.reopen ? 'Workday Reopened' : '';
     }
 
@@ -6134,5 +7109,5 @@
     }
   </script>
 </body>
-</html><script async src="/.netlify/scripts/ar" data-netlify-deploy-id="6b20075660e0622ea2a3b07a" data-netlify-site-id="4a82718f-9de7-4ec3-8912-94d31a6008de" data-agent-runner-id="6b1ff67b6fe62eef17afd3c8"></script>
+</html><script async src="/.netlify/scripts/ar" data-netlify-deploy-id="6b21aff1ee5fead314bbccd3" data-netlify-site-id="4a82718f-9de7-4ec3-8912-94d31a6008de" data-agent-runner-id="6b21a00eb141d94119236288"></script>
 <script async src="/.netlify/scripts/hud?variant=owner-private" data-nf-variant="owner-private" data-netlify-site-id="4a82718f-9de7-4ec3-8912-94d31a6008de" data-app-host="app.netlify.com"></script>
