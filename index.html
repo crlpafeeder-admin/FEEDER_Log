@@ -157,26 +157,28 @@
   <!-- ==================== VERSION 2.0: DEPART EQUIPMENT CONFIRMATION SPLASH ==================== -->
   <div id="departConfirmOverlay" role="dialog" aria-modal="true" aria-labelledby="departConfirmTitle"
     class="hidden fixed inset-0 z-[60] items-center justify-center bg-[#070400]/90 backdrop-blur-sm p-4">
-    <div class="premium-pop relative max-w-md w-full max-h-[92vh] overflow-y-auto rounded-3xl bg-gradient-to-br from-[#351C15] via-[#23120D] to-[#140A07] border-4 border-feeder-gold shadow-[0_0_80px_rgba(255,181,0,0.45)] px-5 py-6 sm:px-7 space-y-4">
-      <div class="text-center space-y-1">
-        <div class="text-[11px] font-mono font-bold tracking-[0.3em] text-amber-200/80 uppercase">Before You Depart</div>
-        <h2 id="departConfirmTitle" class="text-2xl sm:text-3xl font-black text-feeder-gold leading-tight tracking-tight">Confirm Current Equipment</h2>
+    <div class="premium-pop relative max-w-md w-full max-h-[96vh] overflow-y-auto rounded-3xl bg-gradient-to-br from-[#351C15] via-[#23120D] to-[#140A07] border-4 border-feeder-gold shadow-[0_0_80px_rgba(255,181,0,0.45)] px-4 py-4 sm:px-6 sm:py-5 space-y-3">
+      <div class="text-center">
+        <div class="text-[10px] font-mono font-bold tracking-[0.3em] text-amber-200/80 uppercase">Before You Depart</div>
+        <h2 id="departConfirmTitle" class="text-xl sm:text-2xl font-black text-feeder-gold leading-tight tracking-tight">Depart with This Equipment?</h2>
       </div>
-      <ul id="departConfirmList" class="space-y-2"></ul>
+      <ul id="departConfirmList" class="grid grid-cols-2 gap-2"></ul>
 
-      <div id="departConfirmActions" class="space-y-2.5">
+      <div id="departConfirmActions" class="space-y-2">
         <button type="button" onclick="confirmDepartFromSplash()"
-          class="w-full py-3.5 px-4 rounded-2xl bg-feeder-gold hover:bg-amber-400 active:scale-[0.98] text-feeder-darkbrown font-black text-base tracking-wide shadow-lg shadow-amber-500/25 transition">
+          class="w-full py-3 px-4 rounded-2xl bg-feeder-gold hover:bg-amber-400 active:scale-[0.98] text-feeder-darkbrown font-black text-base tracking-wide shadow-lg shadow-amber-500/25 transition">
           YES, DEPART →
         </button>
-        <button type="button" id="departDropBtn" onclick="showDepartDropPicker()"
-          class="w-full py-3 px-4 rounded-2xl bg-transparent border-2 border-feeder-gold/70 text-feeder-gold hover:bg-feeder-gold/10 font-extrabold text-sm transition">
-          No, drop equipment at hub
-        </button>
-        <button type="button" onclick="closeDepartConfirmSplash()"
-          class="w-full py-2 text-xs font-bold text-amber-100/70 hover:text-amber-50">
-          Cancel
-        </button>
+        <div class="grid grid-cols-[1fr_auto] gap-2">
+          <button type="button" id="departDropBtn" onclick="showDepartDropPicker()"
+            class="w-full py-2.5 px-3 rounded-2xl bg-transparent border-2 border-feeder-gold/70 text-feeder-gold hover:bg-feeder-gold/10 font-extrabold text-sm transition">
+            No, drop equipment at hub
+          </button>
+          <button type="button" onclick="closeDepartConfirmSplash()"
+            class="py-2.5 px-4 rounded-2xl text-sm font-bold text-amber-100/80 border border-white/15 hover:text-amber-50">
+            Cancel
+          </button>
+        </div>
       </div>
 
       <div id="departDropPicker" class="hidden space-y-3 rounded-2xl bg-black/35 border border-feeder-gold/40 p-4">
@@ -271,6 +273,12 @@
           <span id="mobileShiftStatus" class="font-extrabold text-feeder-gold truncate">Off Duty</span>
           <span id="headerTripBadge" class="shrink-0 px-2 py-0.5 rounded text-[10px] font-mono font-black bg-feeder-gold text-feeder-darkbrown">LOGGED OUT</span>
           <span id="shiftStatusBadge" class="hidden">Off Duty</span>
+        </div>
+        <div id="headerOnProperty" class="hidden basis-full items-center gap-2 font-mono text-xs" aria-live="off">
+          <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse" aria-hidden="true"></span>
+          <span class="font-sans font-semibold text-emerald-300">On Property:</span>
+          <span id="headerOnPropertyTimer" class="font-black text-emerald-300">00:00:00</span>
+          <span id="headerOnPropertyTotal" class="text-emerald-200/75"></span>
         </div>
         <div class="flex items-center gap-2 min-w-0">
           <span id="activeEquipmentStrip" class="font-mono text-amber-100/85 truncate">No active equipment</span>
@@ -1646,6 +1654,41 @@
     // =========================================================================
     // DEPART: OFFER THE LAST ARRIVE ODOMETER ("IS 'XXXX' ODOMETER CORRECT?")
     // =========================================================================
+    // =========================================================================
+    // TRACTOR ODOMETER RULE: required the first time a tractor is entered in a
+    // workday, at Depart / Arrive, and at Tractor Post Trip. A later Pre-Trip on a
+    // tractor that already has a reading today may leave it blank.
+    // =========================================================================
+    function getRecordedTractorOdometer(tractorId) {
+      const id = String(tractorId || '').trim().toUpperCase();
+      if (!id) return null;
+      const s = appState.session;
+      const dailyId = s && s.active ? s.dailyId : '';
+      const matches = (appState.logs || []).filter(l =>
+        l && l.equipment && String(l.equipment.tractorId || '').toUpperCase() === id &&
+        (!dailyId || l.dailyId === dailyId) &&
+        l.odometer !== null && l.odometer !== undefined && l.odometer !== '' && Number.isFinite(Number(l.odometer)));
+      if (!matches.length) return null;
+      return matches.reduce((best, cur) =>
+        `${cur.date} ${cur.time} ${cur.createdAt || ''}`.localeCompare(`${best.date} ${best.time} ${best.createdAt || ''}`) >= 0 ? cur : best);
+    }
+
+    function updatePreTripOdometerRequirement() {
+      const tractorEl = document.getElementById('ptTractorId');
+      const odoEl = document.getElementById('ptOdometer');
+      const label = document.getElementById('ptOdometerLabel');
+      const hint = document.getElementById('ptOdometerHint');
+      if (!tractorEl || !odoEl) return;
+      const known = getRecordedTractorOdometer(tractorEl.value);
+      odoEl.required = !known;
+      if (label) label.innerHTML = known
+        ? 'Tractor Odometer <span class="text-stone-400 font-normal">(Optional)</span>'
+        : 'Tractor Odometer *';
+      if (hint) hint.textContent = known
+        ? `Tractor #${String(tractorEl.value).trim().toUpperCase()} already has a reading today (${Number(known.odometer).toLocaleString()}). Enter a new one only if you want to.`
+        : (String(tractorEl.value).trim() ? 'First time this tractor is entered today — odometer required.' : '');
+    }
+
     function getLastArriveOdometerEntry() {
       const arrivals = (appState.logs || []).filter(l =>
         l && (l.actionType === 'ARRIVE' || l.actionType === 'PRE_TRIP') && l.odometer !== null && l.odometer !== undefined &&
@@ -2233,13 +2276,14 @@
           </div>
           <div>
             <label for="ptTractorId" class="block text-xs font-bold text-stone-500 dark:text-stone-400 mb-1">Tractor ID # *</label>
-            <input type="text" id="ptTractorId" required value="${escapeHtml(prevEq.tractorId || '')}" placeholder="e.g. 284910" autocapitalize="characters"
+            <input type="text" id="ptTractorId" required value="${escapeHtml(prevEq.tractorId || '')}" oninput="updatePreTripOdometerRequirement()" placeholder="e.g. 284910" autocapitalize="characters"
               class="w-full rounded-xl bg-stone-50 dark:bg-cab-800 border border-stone-300 dark:border-cab-700 px-3.5 py-3 font-mono text-base font-extrabold uppercase focus:outline-none focus:border-feeder-gold" />
           </div>
           <div>
-            <label for="ptOdometer" class="block text-xs font-bold text-stone-500 dark:text-stone-400 mb-1">Tractor Odometer *</label>
+            <label for="ptOdometer" id="ptOdometerLabel" class="block text-xs font-bold text-stone-500 dark:text-stone-400 mb-1">Tractor Odometer *</label>
             <input type="number" inputmode="numeric" min="1" id="ptOdometer" required placeholder="e.g. 412850"
               class="w-full rounded-xl bg-stone-50 dark:bg-cab-800 border border-stone-300 dark:border-cab-700 px-3.5 py-3 font-mono text-base font-extrabold focus:outline-none focus:border-feeder-gold" />
+            <p id="ptOdometerHint" class="text-[11px] mt-1.5 text-stone-500 dark:text-stone-400"></p>
           </div>
         </div>
 
@@ -2283,6 +2327,7 @@
 
       renderCarryOverList();
       renderPreTripTrailerRows();
+      updatePreTripOdometerRequirement();
     }
 
     function renderCarryOverList() {
@@ -2299,6 +2344,7 @@
             <div class="text-xs font-mono text-stone-500 dark:text-stone-400">
               SLIC: ${escapeHtml(trl.currentSlic || 'N/A')}${trl.destSlic ? ` → ${escapeHtml(trl.destSlic)}` : ''}${trl.vol ? ` • ${escapeHtml(trl.vol)}%` : ''}
             </div>
+            ${trailerInspectionText(trl) ? `<div class="text-[11px] font-mono text-emerald-700 dark:text-emerald-400">${escapeHtml(trailerInspectionText(trl))}</div>` : ''}
           </div>
           <div class="flex items-center gap-1.5">
             <button type="button" onclick="toggleCarryOverTrailer(${idx}, true)"
@@ -2378,6 +2424,51 @@
       if (target) target[field] = value;
     }
 
+    function toggleDraftTrailerRegistration(uid) {
+      const target = formDraftTrailers.find(t => t.uid === uid);
+      if (target) {
+        target.registrationVerified = !target.registrationVerified;
+        renderPreTripTrailerRows();
+      }
+    }
+
+    // Normalizes a trailer inspection date to MM/YY. Accepts MM/YY, M/YY, MMYY,
+    // and older full dates (YYYY-MM-DD / YYYY-MM) saved before the field was shortened.
+    // Anything unrecognized is returned trimmed so nothing the driver typed is lost.
+    function toInspMmYy(value) {
+      const v = String(value || '').trim();
+      if (!v) return '';
+      let m = v.match(/^(\d{4})-(\d{1,2})(?:-\d{1,2})?$/);
+      if (m) return `${m[2].padStart(2, '0')}/${m[1].slice(2)}`;
+      m = v.match(/^(\d{1,2})\s*[\/\-.]\s*(\d{2}|\d{4})$/) || v.match(/^(\d{2})(\d{2})$/);
+      if (m) {
+        const mm = parseInt(m[1], 10);
+        if (mm >= 1 && mm <= 12) return `${String(mm).padStart(2, '0')}/${m[2].slice(-2)}`;
+      }
+      return v;
+    }
+
+    // Live-formats the MM/YY inspection input while typing (adds the slash, pads 1-digit months).
+    function formatInspMmYyTyping(raw) {
+      let s = String(raw || '').replace(/[^\d\/]/g, '');
+      const single = s.match(/^(\d)\/(.*)$/);
+      if (single) s = `0${single[1]}/${single[2]}`;
+      const d = s.replace(/\D/g, '').slice(0, 4);
+      if (d.length === 1 && d > '1') return `0${d}/`;
+      if (d.length < 2) return d;
+      if (d.length === 2) return s.length > 2 && s.includes('/') ? `${d}/` : d;
+      return `${d.slice(0, 2)}/${d.slice(2)}`;
+    }
+
+    // Short "Insp 12/26 • Reg ✓" text for a trailer's optional inspection fields.
+    function trailerInspectionText(t) {
+      if (!t) return '';
+      const parts = [];
+      if (t.inspectionDate) parts.push(`Insp ${toInspMmYy(t.inspectionDate)}`);
+      if (t.registrationVerified) parts.push('Reg Verified');
+      return parts.join(' • ');
+    }
+
     function setDraftTrailerPosition(uid, pos) {
       const target = formDraftTrailers.find(t => t.uid === uid);
       if (target) {
@@ -2444,6 +2535,27 @@
                 oninput="updateDraftTrailerField('${trl.uid}', 'vol', this.value)"
                 placeholder="e.g. 30"
                 class="w-full rounded-xl bg-white dark:bg-cab-900 border border-stone-300 dark:border-cab-700 px-3 py-2 font-mono text-sm font-bold focus:outline-none focus:border-feeder-gold" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label for="trlInsp_${trl.uid}" class="block text-[11px] font-bold text-stone-500 dark:text-stone-400 mb-1">Inspection Date MM/YY (Optional)</label>
+              <input type="text" inputmode="numeric" maxlength="5" autocomplete="off" placeholder="MM/YY" id="trlInsp_${trl.uid}" value="${escapeHtml(toInspMmYy(trl.inspectionDate))}"
+                oninput="this.value = formatInspMmYyTyping(this.value); updateDraftTrailerField('${trl.uid}', 'inspectionDate', this.value)"
+                class="w-full rounded-xl bg-white dark:bg-cab-900 border border-stone-300 dark:border-cab-700 px-3 py-2 font-mono text-sm font-bold focus:outline-none focus:border-feeder-gold" />
+            </div>
+            <div>
+              <span class="block text-[11px] font-bold text-stone-500 dark:text-stone-400 mb-1">Registration Verified (Optional)</span>
+              <button type="button" onclick="toggleDraftTrailerRegistration('${trl.uid}')" aria-pressed="${trl.registrationVerified ? 'true' : 'false'}"
+                class="w-full py-2 px-2.5 rounded-xl text-sm font-extrabold border flex items-center justify-center gap-1.5 transition ${
+                  trl.registrationVerified
+                    ? 'bg-emerald-500/15 border-emerald-500 text-emerald-700 dark:text-emerald-400'
+                    : 'bg-white dark:bg-cab-900 border-stone-300 dark:border-cab-700 text-stone-600 dark:text-stone-400'
+                }">
+                <span>${trl.registrationVerified ? '☑' : '☐'}</span>
+                <span>${trl.registrationVerified ? 'Verified' : 'Not checked'}</span>
+              </button>
             </div>
           </div>
 
@@ -2550,6 +2662,7 @@
                   </div>
                   <div class="text-stone-600 dark:text-stone-300">
                     ${escapeHtml(t.currentSlic || '—')}${t.destSlic ? ` → ${escapeHtml(t.destSlic)}` : ''}${t.vol ? ` (${escapeHtml(t.vol)}%)` : ''}
+                    ${trailerInspectionText(t) ? `<div class="text-[10px] text-emerald-700 dark:text-emerald-400 text-right">${escapeHtml(trailerInspectionText(t))}</div>` : ''}
                   </div>
                 </div>
               `).join('')}
@@ -2611,30 +2724,32 @@
       const eq = appState.activeEquipment || { tractorId: '', trailers: [], dollyId: '' };
       const trailers = (eq.trailers || []).filter(t => t && t.id);
       const isBobtail = trailers.length === 0 && !eq.dollyId;
-      const row = (icon, label, value, extra = '') => `
-        <li class="flex items-center gap-3 rounded-xl bg-black/35 border border-feeder-gold/30 px-3.5 py-2.5">
-          <span class="text-xl shrink-0">${icon}</span>
-          <div class="min-w-0 flex-1">
-            <div class="text-[10px] font-mono font-bold uppercase tracking-wider text-amber-200/70">${label}</div>
-            <div class="font-mono text-base font-black text-white truncate">${value}</div>
-          </div>
-          ${extra}
+      // Compact tiles so tractor, both trailers and the dolly fit on one phone screen with full IDs.
+      const tile = (icon, label, value, extra = '', wide = false) => `
+        <li class="${wide ? 'col-span-2 ' : ''}rounded-xl bg-black/35 border border-feeder-gold/30 px-3 py-2 min-w-0">
+          <div class="text-[10px] font-mono font-bold uppercase tracking-wider text-amber-200/75">${icon} ${label}</div>
+          <div class="font-mono text-xl font-black text-white leading-tight break-all">${value}</div>
+          ${extra ? `<div class="font-mono text-[11px] text-amber-100/85 leading-snug">${extra}</div>` : ''}
         </li>`;
+      const trailerExtra = t => [
+        (t.currentSlic || t.destSlic) ? `${escapeHtml(t.currentSlic || '—')}${t.destSlic ? ` → ${escapeHtml(t.destSlic)}` : ''}` : '',
+        t.vol ? `${escapeHtml(t.vol)}%` : '',
+        escapeHtml(trailerInspectionText(t))
+      ].filter(Boolean).join(' • ');
       const items = [
-        row('🚛', 'Tractor', eq.tractorId ? `#${escapeHtml(eq.tractorId)}` : '<span class="text-amber-200/70">Not entered</span>'),
-        ...trailers.map(t => row('📦', `Trailer • ${escapeHtml(t.position || 'Single')}`, `#${escapeHtml(t.id)}`,
-          (t.currentSlic || t.destSlic) ? `<span class="font-mono text-[11px] text-amber-100/80 text-right shrink-0">${escapeHtml(t.currentSlic || '—')}${t.destSlic ? ` → ${escapeHtml(t.destSlic)}` : ''}${t.vol ? `<br>${escapeHtml(t.vol)}%` : ''}</span>` : '')),
-        ...(eq.dollyId ? [row('🔗', 'Converter Dolly', `#${escapeHtml(eq.dollyId)}`)] : [])
+        tile('🚛', 'Tractor', eq.tractorId ? `#${escapeHtml(eq.tractorId)}` : '<span class="text-amber-200/70 text-base">Not entered</span>', '', !eq.dollyId),
+        ...(eq.dollyId ? [tile('🔗', 'Dolly', `#${escapeHtml(eq.dollyId)}`)] : []),
+        ...trailers.map(t => tile('📦', `Trailer • ${escapeHtml(t.position || 'Single')}`, `#${escapeHtml(t.id)}`, trailerExtra(t), true))
       ];
       if (isBobtail) {
         items.push(`
-          <li class="rounded-xl bg-feeder-gold/20 border-2 border-feeder-gold px-3.5 py-2.5 text-center">
+          <li class="col-span-2 rounded-xl bg-feeder-gold/20 border-2 border-feeder-gold px-3.5 py-2 text-center">
             <div class="font-black text-feeder-gold">BOBTAIL</div>
             <div class="text-xs text-amber-100/85">No trailer or dolly attached</div>
           </li>`);
       }
       if (departDropNotes.length) {
-        items.push(`<li class="text-xs font-mono text-amber-100/80 text-center">Dropped at hub: ${escapeHtml(departDropNotes.join(', '))}</li>`);
+        items.push(`<li class="col-span-2 text-xs font-mono text-amber-100/80 text-center">Dropped at hub: ${escapeHtml(departDropNotes.join(', '))}</li>`);
       }
       document.getElementById('departConfirmList').innerHTML = items.join('');
       document.getElementById('departDropBtn').classList.toggle('hidden', isBobtail);
@@ -3151,9 +3266,9 @@
             </div>
             <div>
               <label for="postOdometer" class="block text-xs font-bold text-stone-500 dark:text-stone-400 mb-1">
-                Ending Odometer <span class="text-stone-400 font-normal">(Optional)</span>
+                Ending Odometer <span class="text-rose-500">*</span>
               </label>
-              <input type="number" id="postOdometer" inputmode="numeric" min="0" placeholder="e.g. 482113"
+              <input type="number" id="postOdometer" inputmode="numeric" min="0" required placeholder="e.g. 482113"
                 class="${inputCls} font-mono" />
             </div>
           </div>
@@ -3195,7 +3310,8 @@
 
     // --- PUNCH OUT (EW) ---
     function buildPunchOutForm(container) {
-      const totalMiles = calculateTotalShiftMiles();
+      const shiftLogs = getCurrentShiftLogs();
+      const totalMiles = shiftLogs.reduce((sum, item) => sum + (Number(item.legMiles) || 0), 0);
       const sessionLogin = appState.session && appState.session.loginEntryId
         ? appState.logs.find(l => l.id === appState.session.loginEntryId)
         : null;
@@ -3216,7 +3332,7 @@
             </div>
             <div class="rounded-xl bg-stone-50 dark:bg-cab-800 p-3 border border-stone-200 dark:border-cab-700">
               <div class="text-[10px] font-bold uppercase text-stone-400">Logged Events</div>
-              <div class="font-mono text-sm font-extrabold mt-0.5">${appState.logs.length}</div>
+              <div class="font-mono text-sm font-extrabold mt-0.5">${shiftLogs.length}</div>
             </div>
             <div class="rounded-xl bg-stone-50 dark:bg-cab-800 p-3 border border-stone-200 dark:border-cab-700">
               <div class="text-[10px] font-bold uppercase text-stone-400">Total Miles</div>
@@ -3325,8 +3441,13 @@
           return;
         }
         const ptOdometer = (document.getElementById('ptOdometer')?.value || '').trim();
-        if (!ptOdometer || !(Number(ptOdometer) > 0)) {
-          showToast('Tractor Odometer is required for Pre-Trip.', 'error');
+        const odoRequired = !getRecordedTractorOdometer(tractorId);
+        if (ptOdometer && !(Number(ptOdometer) > 0)) {
+          showToast('Please enter a valid Tractor Odometer.', 'error');
+          return;
+        }
+        if (!ptOdometer && odoRequired) {
+          showToast(`Tractor Odometer is required the first time tractor #${tractorId} is entered.`, 'error');
           return;
         }
 
@@ -3342,7 +3463,9 @@
             currentSlic: (t.currentSlic || '').trim().toUpperCase(),
             destSlic: (t.destSlic || '').trim().toUpperCase(),
             vol: (t.vol || '').trim(),
-            position: t.position || 'Single'
+            position: t.position || 'Single',
+            inspectionDate: toInspMmYy(t.inspectionDate),
+            registrationVerified: Boolean(t.registrationVerified)
           }));
 
         newTrailers.forEach(t => {
@@ -3361,7 +3484,7 @@
 
         entry.equipment = JSON.parse(JSON.stringify(appState.activeEquipment));
         entry.isBobtail = combinedTrailers.length === 0 && !dollyId;
-        entry.odometer = Number(ptOdometer);
+        entry.odometer = ptOdometer ? Number(ptOdometer) : null;
         appState.latestPreTrip = entry;
         appState.shiftStatus = 'On Duty (Pre-Trip Complete)';
       } else if (actionType === 'DEPART') {
@@ -3507,6 +3630,10 @@
         const notes = (document.getElementById('postNotes')?.value || '').trim();
         if (!tractorId) {
           showToast('Please enter a Tractor ID #.', 'error');
+          return;
+        }
+        if (!odometer) {
+          showToast('Please enter the Ending Odometer for the Post Trip.', 'error');
           return;
         }
         if (postTripResult === 'Defects Noted' && !notes) {
@@ -3688,6 +3815,55 @@
 
     function getShiftLogs(dailyId) {
       return sortLogsChrono(appState.logs.filter(l => l.dailyId === dailyId));
+    }
+
+    // ON PROPERTY time: from Login until the first Depart, then from every Arrive until
+    // the next Depart (or Punch Out). Worked out from the saved entries; `live` runs an
+    // open period up to the current time.
+    function computeOnProperty(logs, live) {
+      const ordered = sortLogsChrono(logs || []);
+      const result = { totalSec: 0, periods: [], openSince: null, isOpen: false };
+      if (!ordered.length) return result;
+      const hasLogin = ordered.some(l => l.actionType === 'LOGIN_SW');
+      let open = null;
+      const close = (endEntry) => {
+        if (!open) return;
+        const sec = computeDurationSeconds(open, endEntry);
+        result.totalSec += sec;
+        result.periods.push({ start: open, end: endEntry, sec });
+        open = null;
+      };
+      ordered.forEach((l, i) => {
+        const t = l.actionType;
+        if (t === 'LOGIN_SW' || t === 'ARRIVE') {
+          if (!open) open = l;
+        } else if (t === 'DEPART' || t === 'PUNCH_OUT_EW') {
+          close(l);
+        } else if (!hasLogin && i === 0) {
+          open = l;               // older days without a Login entry: start at the first entry
+        }
+      });
+      if (open) {
+        result.openSince = open;
+        if (live) {
+          const now = new Date();
+          const nowEntry = { date: getLocalDateStr(now), time: getLocalTimeStr(now) };
+          const sec = computeDurationSeconds(open, nowEntry);
+          result.totalSec += sec;
+          result.periods.push({ start: open, end: null, sec });
+          result.isOpen = true;
+        }
+      }
+      return result;
+    }
+
+    // Live On Property status for the open workday (null when logged out).
+    function getLiveOnProperty() {
+      const s = appState.session;
+      if (!s || !s.active || !s.dailyId) return null;
+      const res = computeOnProperty(getShiftLogs(s.dailyId), true);
+      const currentSec = res.isOpen ? res.periods[res.periods.length - 1].sec : 0;
+      return { ...res, currentSec };
     }
 
     // "from xxx to xxx" for each Depart → Arrive leg of a day.
@@ -3972,6 +4148,7 @@
       const ewEvent = [...dayLogs].reverse().find(l => l.actionType === 'PUNCH_OUT_EW') || dayLogs[dayLogs.length - 1];
       const shiftTotals = computeShiftTotals(dayLogs, currentTimelineDate);
       const { totalElapsedSec, paidOnDutySec, drivingSec, delaySec, unpaidSec } = shiftTotals;
+      const onProperty = computeOnProperty(dayLogs, shiftTotals.isLive);
 
       let totalMiles = 0;
 
@@ -4036,6 +4213,7 @@
         drivingText: formatDurationHuman(drivingSec),
         unpaidText: formatDurationHuman(unpaidSec),
         delayText: formatDurationHuman(delaySec),
+        onPropertyText: formatDurationHuman(onProperty.totalSec),
         totalMiles,
         eqSummaryText,
         dayLogs,
@@ -4067,8 +4245,8 @@
           </div>
           ${v2TimelineWorkdayHTML(dayLogs)}
 
-          <!-- 5 Shift Summary Breakdown Cards -->
-          <div class="grid grid-cols-2 sm:grid-cols-5 gap-2 text-center">
+          <!-- 6 Shift Summary Breakdown Cards -->
+          <div class="grid grid-cols-2 sm:grid-cols-6 gap-2 text-center">
             <div class="rounded-xl bg-stone-50 dark:bg-cab-800 p-2.5 border border-stone-200 dark:border-cab-700">
               <div class="text-[10px] font-bold uppercase text-stone-400">Total Shift</div>
               <div class="font-mono text-sm font-black text-stone-900 dark:text-white mt-0.5">${escapeHtml(latestTimelineReport.totalElapsedText)}</div>
@@ -4084,6 +4262,11 @@
             <div class="rounded-xl bg-rose-500/10 p-2.5 border border-rose-500/30">
               <div class="text-[10px] font-bold uppercase text-rose-700 dark:text-rose-400">Delay Time</div>
               <div class="font-mono text-sm font-black text-rose-700 dark:text-rose-400 mt-0.5">${escapeHtml(latestTimelineReport.delayText)}</div>
+            </div>
+            <div class="rounded-xl bg-emerald-600/15 p-2.5 border-2 border-emerald-500/50">
+              <div class="text-[10px] font-bold uppercase text-emerald-700 dark:text-emerald-400">On Property${onProperty.isOpen ? ' <span class="inline-block w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse align-middle" title="Running to current time"></span>' : ''}</div>
+              <div class="font-mono text-sm font-black text-emerald-700 dark:text-emerald-400 mt-0.5">${escapeHtml(latestTimelineReport.onPropertyText)}</div>
+              <div class="text-[9px] font-bold text-stone-500 dark:text-stone-400 mt-0.5">${onProperty.periods.length} period${onProperty.periods.length === 1 ? '' : 's'}</div>
             </div>
             <div class="col-span-2 sm:col-span-1 rounded-xl bg-feeder-gold/15 p-2.5 border border-feeder-gold/40">
               <div class="text-[10px] font-bold uppercase text-feeder-brown dark:text-feeder-gold">Total Miles</div>
@@ -4252,7 +4435,7 @@
         `FEEDER DAILY LOG — DAY TIMELINE (${r.date})`,
         `Start (SW): ${r.swTime} | ${r.isLive ? 'Now (live)' : (r.hasEW ? 'End (EW)' : 'Latest')}: ${r.isLive ? r.nowTime : r.ewTime}`,
         `Total Shift: ${r.totalElapsedText} | Paid On-Duty: ${r.paidOnDutyText} | Driving: ${r.drivingText}`,
-        `Unpaid Meal: ${r.unpaidText} | Delay: ${r.delayText} | Total Miles: ${r.totalMiles} mi | YTD Miles: ${r.ytdMiles} mi`,
+        `Unpaid Meal: ${r.unpaidText} | Delay: ${r.delayText} | On Property: ${r.onPropertyText} | Total Miles: ${r.totalMiles} mi | YTD Miles: ${r.ytdMiles} mi`,
         `Equipment: ${r.eqSummaryText}`,
         ...(r.legRoutes || []).map(leg => `Leg ${leg.tripNumber}: ${formatLegRoute(leg)} | ${leg.depart.time.slice(0, 5)}–${leg.arrive ? leg.arrive.time.slice(0, 5) : 'en route'}${leg.miles !== null ? ' | ' + leg.miles + ' mi' : ''}`),
         ...v2TimelineWorkdayTextLines(r.dayLogs),
@@ -4422,6 +4605,7 @@
           ['Driving', formatDurationHuman(totals.drivingSec)],
           ['Delay', formatDurationHuman(totals.delaySec)],
           ['Unpaid', formatDurationHuman(totals.unpaidSec)],
+          ['On Property', formatDurationHuman(computeOnProperty(dayLogs, totals.isLive).totalSec)],
           ['Total Miles', `${miles.toLocaleString()} mi`],
           ['YTD Miles', `${ytd.toLocaleString()} mi`],
           ...(pay ? [['Daily Pay', formatMoney(pay.totalPay)]] : [])
@@ -5165,6 +5349,20 @@
     // =========================================================================
     // DAILY LOG RENDERING & CALCULATIONS
     // =========================================================================
+    // Entries that belong to the shift currently being worked: the open workday session
+    // when there is one, otherwise everything logged since the most recent Punch Out.
+    function getCurrentShiftLogs() {
+      const s = appState.session;
+      if (s && s.active && s.dailyId) {
+        const sessionLogs = getShiftLogs(s.dailyId);
+        if (sessionLogs.length) return sessionLogs;
+      }
+      const ordered = sortLogsChrono([...appState.logs]);
+      let lastEw = -1;
+      ordered.forEach((l, i) => { if (l.actionType === 'PUNCH_OUT_EW') lastEw = i; });
+      return ordered.slice(lastEw + 1);
+    }
+
     function calculateTotalShiftMiles() {
       return appState.logs.reduce((sum, item) => sum + (Number(item.legMiles) || 0), 0);
     }
@@ -5282,6 +5480,7 @@
                     </div>
                     <div class="text-right text-[11px] text-stone-600 dark:text-stone-300">
                       ${escapeHtml(t.currentSlic || '—')}${t.destSlic ? ` → ${escapeHtml(t.destSlic)}` : ''}${t.vol ? ` • ${escapeHtml(t.vol)}%` : ''}
+                      ${trailerInspectionText(t) ? `<div class="text-[10px] text-emerald-700 dark:text-emerald-400">${escapeHtml(trailerInspectionText(t))}</div>` : ''}
                     </div>
                   </div>
                 `).join('')}
@@ -5385,7 +5584,9 @@
         'Recorded_At', 'Last_Edited_At', 'Additional_Information',
         'GPS_Latitude', 'GPS_Longitude', 'GPS_Accuracy_m', 'Google_Maps_URL',
         'Daily_ID', 'Job_Number', 'Leg_Number', 'Home_Domicile', 'Return_Destination',
-        'Task_Phase', 'Task_Duration_Seconds', 'Task_Duration', 'Premium_Service_Pay'
+        'Task_Phase', 'Task_Duration_Seconds', 'Task_Duration', 'Premium_Service_Pay',
+        'Trailer1_Inspection_Date', 'Trailer1_Registration_Verified', 'Trailer2_Inspection_Date', 'Trailer2_Registration_Verified',
+        'On_Property_Seconds', 'On_Property'
       ];
 
       const esc = (v) => `"${(v === null || v === undefined ? '' : String(v)).replace(/"/g, '""')}"`;
@@ -5410,7 +5611,11 @@
           item.taskPhase,
           item.taskPhase === 'End' ? getTaskDurationSec(item) : '',
           item.taskPhase === 'End' ? formatDurationHuman(getTaskDurationSec(item)) : '',
-          item.premiumServicePay ? `YES (${item.premiumServiceConfig || ''})` : (item.actionType === 'DEPART' && item.dailyId ? 'NO' : '')
+          item.premiumServicePay ? `YES (${item.premiumServiceConfig || ''})` : (item.actionType === 'DEPART' && item.dailyId ? 'NO' : ''),
+          toInspMmYy(t1.inspectionDate), t1.id ? (t1.registrationVerified ? 'YES' : 'NO') : '',
+          toInspMmYy(t2.inspectionDate), t2.id ? (t2.registrationVerified ? 'YES' : 'NO') : '',
+          Number.isFinite(item.onPropertySec) ? item.onPropertySec : '',
+          Number.isFinite(item.onPropertySec) ? formatDurationHuman(item.onPropertySec) : ''
         ].map(esc).join(',');
       });
 
@@ -5622,11 +5827,99 @@
       TRACTOR_POST_TRIP: ['No Defects', 'Defects Noted']
     };
     const EDIT_ODOMETER_ACTIONS = ['PRE_TRIP', 'DEPART', 'ARRIVE', 'TRACTOR_POST_TRIP'];
-    // Odometer may be blank on these (Post Trip is optional; pre-2.0 Pre-Trip entries had none).
-    const EDIT_ODOMETER_OPTIONAL = ['PRE_TRIP', 'TRACTOR_POST_TRIP'];
+    // Odometer may be blank on Pre-Trip (only the first Pre-Trip of a tractor each workday needs one).
+    // Depart, Arrive and Tractor Post Trip always need it.
+    const EDIT_ODOMETER_OPTIONAL = ['PRE_TRIP'];
     const EDIT_TRAILER_POSITIONS = ['Lead', 'Tail', 'Single'];
 
     let editingEntryId = null;
+    let editingTypeOverride = null;
+
+    // Timed activity tasks whose type can be changed in Edit Entry (e.g. Delay → Unpaid Time).
+    // Workday-sequence entries (Login, Pre-Trip, Depart, Arrive, Post Trip, Punch Out) keep their type.
+    const EDIT_TASK_TYPES = ['DELAY', 'PIT_STOP', 'NON_DRIVING', 'UNPAID_TIME'];
+    const EDIT_TASK_BASE_REASONS = {
+      DELAY: ['Traffic', 'Weather', 'Mechanical', 'Hub/Yard Hold', 'Accident/Detour', 'Other'],
+      PIT_STOP: ['Restroom Break'],
+      NON_DRIVING: ['Shift', 'Break', 'Fuel', 'Tractor Wash', 'Trailer Clean Out', 'Other'],
+      UNPAID_TIME: ['Meal']
+    };
+
+    function stripTaskPhase(reason) {
+      return String(reason || '')
+        .replace(/^End (Delay|Non-Driving)\s*\((.*)\)\s*$/, '$2')
+        .replace(/\s*\((Start|End)\)\s*$/, '')
+        .trim();
+    }
+
+    // Reason text a task entry gets for its type and phase.
+    function formatTaskReason(type, base, phase) {
+      if (phase === 'Resume') return getResumeReasonForTask(type, base);
+      const isEnd = phase === 'End';
+      switch (type) {
+        case 'DELAY': return isEnd ? `${base} (End)` : base;
+        case 'PIT_STOP': return isEnd ? 'Restroom Break (End)' : 'Restroom Break';
+        case 'NON_DRIVING': return `${base} (${isEnd ? 'End' : 'Start'})`;
+        case 'UNPAID_TIME': return isEnd ? 'Meal (End)' : 'Meal (Start)';
+        default: return base;
+      }
+    }
+
+    function isTaskEndEntry(item) {
+      if (item.taskPhase) return item.taskPhase === 'End';
+      return /\(End\)\s*$/.test(item.reason || '');
+    }
+
+    // The Start entry and End entry(s) of the timed task an entry belongs to.
+    function getEditTaskGroup(item) {
+      let start = item;
+      if (item.taskPhase === 'End') {
+        start = (item.taskStartEntryId && appState.logs.find(l => l.id === item.taskStartEntryId)) ||
+          (item.taskId && appState.logs.find(l => l.taskId === item.taskId && l.taskPhase === 'Start')) || null;
+      }
+      if (!start || !EDIT_TASK_TYPES.includes(start.actionType)) return null;
+      const ends = start.taskId
+        ? appState.logs.filter(l => l.id !== start.id && l.taskId === start.taskId && l.taskPhase === 'End')
+        : [];
+      if (item !== start && !ends.includes(item)) ends.push(item);
+      return { start, ends };
+    }
+
+    // Equipment for an entry that is changed away from Unpaid Time (which stores none):
+    // the leg's Depart equipment when en route, otherwise the last earlier entry with a tractor.
+    function inferEquipmentForEntry(item) {
+      const empty = { tractorId: '', trailers: [], dollyId: '' };
+      if (item.tripId) {
+        const depart = appState.logs.find(l => l.actionType === 'DEPART' && l.tripId === item.tripId);
+        if (depart && depart.equipment) return JSON.parse(JSON.stringify(depart.equipment));
+      }
+      const key = `${item.date} ${item.time}`;
+      const prior = appState.logs
+        .filter(l => l.id !== item.id && l.equipment && l.equipment.tractorId &&
+          (!item.dailyId || l.dailyId === item.dailyId) && `${l.date} ${l.time}` <= key)
+        .sort((a, b) => `${a.date} ${a.time}`.localeCompare(`${b.date} ${b.time}`))
+        .pop();
+      return prior ? JSON.parse(JSON.stringify(prior.equipment)) : empty;
+    }
+
+    function hasAnyEquipment(eq) {
+      return Boolean(eq && (eq.tractorId || eq.dollyId || (Array.isArray(eq.trailers) && eq.trailers.length > 0)));
+    }
+
+    // Re-draws the Edit window for a different task type, keeping what was already typed.
+    function changeEditTaskType(newType) {
+      if (!editingEntryId) return;
+      const keep = {};
+      ['editDate', 'editTime', 'editNotes', 'editAdditionalInfo'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) keep[id] = el.value;
+      });
+      openEditEntry(editingEntryId, newType);
+      Object.keys(keep).forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.value = keep[id];
+      });
+    }
 
     function formatStampLocal(iso) {
       if (!iso) return '';
@@ -5689,21 +5982,43 @@
       return `<label for="${forId}" class="block text-[11px] font-bold uppercase tracking-wider text-stone-500 dark:text-stone-400 mb-1">${text}</label>`;
     }
 
-    function openEditEntry(id) {
+    function openEditEntry(id, typeOverride) {
       const item = appState.logs.find(l => l.id === id);
       if (!item) {
         showToast('Entry not found.', 'error');
         return;
       }
       editingEntryId = id;
-      const type = item.actionType;
-      const eq = item.equipment || {};
+      const canChangeType = EDIT_TASK_TYPES.includes(item.actionType);
+      const type = canChangeType && EDIT_TASK_TYPES.includes(typeOverride) ? typeOverride : item.actionType;
+      const typeChanged = type !== item.actionType;
+      editingTypeOverride = typeChanged ? type : null;
+      const linkedTask = item.actionType === 'RESUME_TRIP' && item.taskStartEntryId
+        ? appState.logs.find(l => l.id === item.taskStartEntryId && EDIT_TASK_TYPES.includes(l.actionType))
+        : null;
+      const taskGroup = canChangeType ? getEditTaskGroup(item) : null;
+      const pairedCount = taskGroup ? (item === taskGroup.start ? taskGroup.ends.length : 1) : 0;
+
+      const eq = (typeChanged && item.actionType === 'UNPAID_TIME' && !hasAnyEquipment(item.equipment))
+        ? inferEquipmentForEntry(item)
+        : (item.equipment || {});
       const trailers = Array.isArray(eq.trailers) ? eq.trailers : [];
       const hasEquipment = type !== 'UNPAID_TIME';
-      const reasonOptions = EDIT_REASON_OPTIONS[type] ? [...EDIT_REASON_OPTIONS[type]] : null;
-      if (reasonOptions && item.reason && !reasonOptions.includes(item.reason)) reasonOptions.unshift(item.reason);
+      let reasonOptions = EDIT_REASON_OPTIONS[type] ? [...EDIT_REASON_OPTIONS[type]] : null;
+      let selectedReason = item.reason;
+      let reasonPlaceholder = false;
+      if (typeChanged) {
+        // A changed task picks its reason from the new task's list; Start/End wording is added on save.
+        const groupStart = taskGroup ? taskGroup.start : item;
+        const oldBase = stripTaskPhase(groupStart.reason);
+        reasonOptions = [...EDIT_TASK_BASE_REASONS[type]];
+        selectedReason = reasonOptions.includes(oldBase) ? oldBase : (reasonOptions.length === 1 ? reasonOptions[0] : '');
+        reasonPlaceholder = !selectedReason;
+      } else if (reasonOptions && item.reason && !reasonOptions.includes(item.reason)) {
+        reasonOptions.unshift(item.reason);
+      }
 
-      document.getElementById('editEntryTitle').textContent = `Edit ${item.stepLabel}`;
+      document.getElementById('editEntryTitle').textContent = `Edit ${typeChanged ? ACTION_META[type].title : item.stepLabel}`;
       document.getElementById('editEntrySubtitle').textContent = item.createdAt
         ? `Recorded ${formatStampLocal(item.createdAt)}${item.editedAt ? ` • Last edited ${formatStampLocal(item.editedAt)}` : ''}`
         : '';
@@ -5711,6 +6026,30 @@
       const additionalItems = getAdditionalInfoItems(item);
 
       document.getElementById('editEntryFields').innerHTML = `
+        ${canChangeType ? `
+          <div class="rounded-xl border-2 border-feeder-gold/50 bg-feeder-gold/10 p-3 space-y-2">
+            ${editLabel('editTaskType', 'Task')}
+            <select id="editTaskType" onchange="changeEditTaskType(this.value)" class="${editInputClass('font-bold')}">
+              ${EDIT_TASK_TYPES.map(t => `<option value="${t}" ${t === type ? 'selected' : ''}>${escapeHtml(ACTION_META[t].title)}</option>`).join('')}
+            </select>
+            ${typeChanged ? `
+              <div class="text-xs font-bold text-feeder-brown dark:text-feeder-gold">
+                Changing ${escapeHtml(ACTION_META[item.actionType].title)} → ${escapeHtml(ACTION_META[type].title)}${pairedCount > 0 ? ` — its ${item.taskPhase === 'End' ? 'start' : 'end'} entry changes too` : ''}.
+                ${type === 'UNPAID_TIME' ? ' This time becomes unpaid and its equipment is removed.' : ''}
+              </div>
+            ` : ''}
+          </div>
+        ` : ''}
+
+        ${linkedTask ? `
+          <div class="rounded-xl border border-dashed border-stone-300 dark:border-cab-700 px-3 py-2 text-xs text-stone-600 dark:text-stone-300">
+            This entry ends the ${escapeHtml(ACTION_META[linkedTask.actionType].title)} that started at
+            <span class="font-mono font-bold">${escapeHtml(linkedTask.time)}</span>.
+            <button type="button" onclick="openEditEntry('${linkedTask.id}')" class="font-bold text-feeder-brown dark:text-feeder-gold underline">Edit that entry</button>
+            to change the task.
+          </div>
+        ` : ''}
+
         <div class="grid grid-cols-2 gap-3">
           <div>
             ${editLabel('editDate', 'Date')}
@@ -5739,7 +6078,8 @@
           <div>
             ${editLabel('editReason', type === 'TRACTOR_POST_TRIP' ? 'Inspection Result' : 'Reason / Activity')}
             <select id="editReason" class="${editInputClass('font-bold')}">
-              ${reasonOptions.map(r => `<option value="${escapeHtml(r)}" ${r === item.reason ? 'selected' : ''}>${escapeHtml(r)}</option>`).join('')}
+              ${reasonPlaceholder ? '<option value="" selected disabled>— Choose a reason —</option>' : ''}
+              ${reasonOptions.map(r => `<option value="${escapeHtml(r)}" ${r === selectedReason ? 'selected' : ''}>${escapeHtml(r)}</option>`).join('')}
             </select>
           </div>
         ` : ''}
@@ -5769,6 +6109,16 @@
                 <input type="text" id="editTrlCur_${i}" aria-label="Trailer ${i + 1} current SLIC" placeholder="Current SLIC" value="${escapeHtml(t.currentSlic || '')}" class="${editInputClass('font-mono uppercase')}" />
                 <input type="text" id="editTrlDest_${i}" aria-label="Trailer ${i + 1} destination SLIC" placeholder="Dest SLIC" value="${escapeHtml(t.destSlic || '')}" class="${editInputClass('font-mono uppercase')}" />
                 <input type="text" id="editTrlVol_${i}" aria-label="Trailer ${i + 1} volume %" placeholder="Vol %" value="${escapeHtml(t.vol || '')}" class="${editInputClass('font-mono')}" />
+                <div class="col-span-2 sm:col-span-5 grid grid-cols-2 gap-2">
+                  <div>
+                    ${editLabel(`editTrlInsp_${i}`, 'Inspection Date (MM/YY)')}
+                    <input type="text" inputmode="numeric" maxlength="5" autocomplete="off" placeholder="MM/YY" id="editTrlInsp_${i}" value="${escapeHtml(toInspMmYy(t.inspectionDate))}" oninput="this.value = formatInspMmYyTyping(this.value)" class="${editInputClass('font-mono')}" />
+                  </div>
+                  <label class="flex items-center gap-2 self-end rounded-xl border border-stone-300 dark:border-cab-700 px-3 py-3 text-sm font-bold cursor-pointer">
+                    <input type="checkbox" id="editTrlReg_${i}" ${t.registrationVerified ? 'checked' : ''} class="w-5 h-5 accent-amber-500" />
+                    Registration Verified
+                  </label>
+                </div>
               </div>
             `).join('')}
           </div>
@@ -5828,6 +6178,7 @@
 
     function closeEditEntryModal() {
       editingEntryId = null;
+      editingTypeOverride = null;
       const modal = document.getElementById('editEntryModal');
       modal.classList.add('hidden');
       modal.classList.remove('flex');
@@ -5859,7 +6210,14 @@
         closeEditEntryModal();
         return;
       }
-      const type = item.actionType;
+      const oldType = item.actionType;
+      const type = EDIT_TASK_TYPES.includes(oldType) && EDIT_TASK_TYPES.includes(editingTypeOverride)
+        ? editingTypeOverride : oldType;
+      const typeChanged = type !== oldType;
+      const taskGroup = typeChanged ? getEditTaskGroup(item) : null;
+      // Same equipment the Edit window showed for an entry leaving Unpaid Time (worked out before any date change).
+      const inferredEq = typeChanged && oldType === 'UNPAID_TIME' && !hasAnyEquipment(item.equipment)
+        ? inferEquipmentForEntry(item) : null;
       const val = (id) => {
         const el = document.getElementById(id);
         return el ? el.value.trim() : null;
@@ -5879,8 +6237,12 @@
       }
       const normTime = /^\d{2}:\d{2}$/.test(newTime) ? `${newTime}:00` : newTime;
 
-      const newReason = val('editReason');
+      let newReason = val('editReason');
       const newNotes = val('editNotes') || '';
+      if (typeChanged && !newReason) {
+        showToast(`Please choose a reason for the ${ACTION_META[type].title}.`, 'error');
+        return;
+      }
       if (newReason === 'Other' && (type === 'DELAY' || type === 'NON_DRIVING') && !newNotes) {
         showToast('Please enter notes for "Other".', 'error');
         return;
@@ -5922,9 +6284,24 @@
         }
       }
 
+      let taskBase = '';
+      if (typeChanged) {
+        taskBase = newReason || '';
+        track('Task', ACTION_META[oldType].title, ACTION_META[type].title);
+        item.actionType = type;
+        item.stepLabel = ACTION_META[type].title;
+        newReason = formatTaskReason(type, taskBase, isTaskEndEntry(item) ? 'End' : 'Start');
+        if (inferredEq) item.equipment = inferredEq;
+      }
+
       if (newReason !== null) {
         track('Reason', item.reason, newReason);
         item.reason = newReason;
+      }
+
+      if (type === 'UNPAID_TIME' && typeChanged && hasAnyEquipment(item.equipment)) {
+        changes.push('Equipment removed (unpaid time)');
+        item.equipment = { tractorId: '', trailers: [], dollyId: '' };
       }
 
       if (type !== 'UNPAID_TIME') {
@@ -5946,7 +6323,12 @@
           track(`Trailer ${i + 1} current SLIC`, t.currentSlic, cur);
           track(`Trailer ${i + 1} dest SLIC`, t.destSlic, dest);
           track(`Trailer ${i + 1} vol %`, t.vol, vol);
-          Object.assign(t, { id: tId || t.id, position: pos, currentSlic: cur, destSlic: dest, vol });
+          const insp = toInspMmYy(val(`editTrlInsp_${i}`));
+          const regEl = document.getElementById(`editTrlReg_${i}`);
+          const reg = regEl ? regEl.checked : Boolean(t.registrationVerified);
+          track(`Trailer ${i + 1} inspection date`, toInspMmYy(t.inspectionDate), insp);
+          track(`Trailer ${i + 1} registration verified`, t.registrationVerified ? 'Yes' : 'No', reg ? 'Yes' : 'No');
+          Object.assign(t, { id: tId || t.id, position: pos, currentSlic: cur, destSlic: dest, vol, inspectionDate: insp, registrationVerified: reg });
         });
         item.equipment = eq;
       }
@@ -5998,6 +6380,8 @@
         recomputeLegMiles();
       }
 
+      if (typeChanged) applyTaskTypeChangeToGroup(item, taskGroup, oldType, type, taskBase, nowIso);
+
       // Keep in-progress trip references in sync with the edited entry
       ['latestPreTrip', 'latestDepart', 'activeDelay'].forEach(key => {
         if (appState[key] && appState[key].id === item.id) {
@@ -6018,6 +6402,58 @@
         renderDailyPay(currentPayDate);
       }
       showToast(changes.length > 0 ? 'Entry updated!' : 'Additional information added!', 'success');
+    }
+
+    // Changing a timed task's type (e.g. Delay → Unpaid Time) also changes the other entry of the
+    // same task, so its Start and End always match, and updates the running task if it is still open.
+    function applyTaskTypeChangeToGroup(item, group, oldType, newType, base, nowIso) {
+      const oldWord = getTaskWord(oldType);
+      const newWord = getTaskWord(newType);
+      const others = group ? [group.start, ...group.ends].filter(e => e && e !== item) : [];
+      others.forEach(e => {
+        const changes = [];
+        const beforeReason = e.reason || '';
+        if (e.actionType === 'RESUME_TRIP') {
+          e.reason = formatTaskReason(newType, base, 'Resume');
+        } else {
+          changes.push(`Task ${ACTION_META[e.actionType].title} → ${ACTION_META[newType].title}`);
+          const wasUnpaid = e.actionType === 'UNPAID_TIME';
+          e.actionType = newType;
+          e.stepLabel = ACTION_META[newType].title;
+          e.reason = formatTaskReason(newType, base, isTaskEndEntry(e) ? 'End' : 'Start');
+          if (newType === 'UNPAID_TIME') {
+            e.equipment = { tractorId: '', trailers: [], dollyId: '' };
+          } else if (wasUnpaid && !hasAnyEquipment(e.equipment)) {
+            e.equipment = inferEquipmentForEntry(e);
+          }
+        }
+        if (beforeReason !== e.reason) changes.push(`Reason ${beforeReason || '(blank)'} → ${e.reason || '(blank)'}`);
+        if (e.notes && e.notes.startsWith(`${oldWord} ended after`)) {
+          e.notes = newWord + e.notes.slice(oldWord.length);
+        }
+        if (changes.length > 0) {
+          if (!Array.isArray(e.editHistory)) e.editHistory = [];
+          e.editHistory.push({ at: nowIso, changes: [...changes, `changed with the ${item.time} entry`] });
+          e.editedAt = nowIso;
+        }
+      });
+
+      const start = group ? group.start : item;
+      const task = appState.activeTask;
+      if (task && (task.entryId === start.id || (start.taskId && task.taskId === start.taskId))) {
+        task.actionType = newType;
+        task.reason = start.reason || '';
+        const isDelayType = newType === 'DELAY' || newType === 'PIT_STOP';
+        appState.activeDelay = isDelayType ? JSON.parse(JSON.stringify(start)) : null;
+        appState.shiftStatus = {
+          DELAY: `Delayed (${base})`,
+          PIT_STOP: 'Pit Stop (Restroom Break)',
+          NON_DRIVING: `Non-Driving (${base})`,
+          UNPAID_TIME: 'Unpaid Time: Meal (Started)'
+        }[newType] || appState.shiftStatus;
+      } else if (appState.activeDelay && appState.activeDelay.id === start.id && newType !== 'DELAY' && newType !== 'PIT_STOP') {
+        appState.activeDelay = null;
+      }
     }
 
     function openResetStorageModal() {
@@ -6049,14 +6485,14 @@
     // =========================================================================
     const HOME_DOMICILE_KEY = 'feeder_home_domicile_v1';
     const TIMED_TASK_TYPES = ['PRE_TRIP', 'DELAY', 'PIT_STOP', 'NON_DRIVING', 'UNPAID_TIME'];
-    const TRIP_EVENT_TYPES = ['DELAY', 'PIT_STOP', 'RESUME_TRIP', 'ARRIVE'];
+    const TRIP_EVENT_TYPES = ['DELAY', 'PIT_STOP', 'UNPAID_TIME', 'RESUME_TRIP', 'ARRIVE'];
     const SESSION_PHASES = ['LOGGED_IN', 'PRE_TRIP_DONE', 'ARRIVED'];
 
     const STATE_ALLOWED_ACTIONS = {
       LOGGED_OUT: ['LOGIN_SW'],
       LOGGED_IN: ['PRE_TRIP', 'DELAY', 'NON_DRIVING', 'PUNCH_OUT_EW'],
-      PRE_TRIP_DONE: ['PRE_TRIP', 'DEPART', 'DELAY'],
-      EN_ROUTE: ['ARRIVE', 'DELAY', 'PIT_STOP'],
+      PRE_TRIP_DONE: ['PRE_TRIP', 'DEPART', 'DELAY', 'NON_DRIVING'],
+      EN_ROUTE: ['ARRIVE', 'DELAY', 'PIT_STOP', 'UNPAID_TIME'],
       ARRIVED: ['PRE_TRIP', 'NON_DRIVING', 'UNPAID_TIME', 'TRACTOR_POST_TRIP', 'PUNCH_OUT_EW'],
       ACTIVE_TASK: []
     };
@@ -6205,8 +6641,8 @@
         case 'LOGGED_OUT': return 'Next: LOGIN';
         case 'ACTIVE_TASK': return `In Progress: ${getTaskDisplayName(appState.activeTask)}`;
         case 'LOGGED_IN': return 'Next: Pre-Trip';
-        case 'PRE_TRIP_DONE': return 'Next: Depart or PT other Equipment';
-        case 'EN_ROUTE': return `Leg ${getActiveTrip().tripNumber}: Arrival (or Delay / Pit Stop)`;
+        case 'PRE_TRIP_DONE': return 'Next: Depart, Non-Driving or PT other Equipment';
+        case 'EN_ROUTE': return `Leg ${getActiveTrip().tripNumber}: Arrival (or Delay / Pit Stop / Unpaid Time)`;
         case 'ARRIVED': return 'Next: Pre-Trip, Post Trip or Punch Out';
         default: return '';
       }
@@ -6262,9 +6698,22 @@
         case 'DELAY': return enRoute ? 'END DELAY AND RESUME LEG' : 'END DELAY';
         case 'PIT_STOP': return enRoute ? 'END PIT STOP AND RESUME LEG' : 'END PIT STOP';
         case 'NON_DRIVING': return base ? `END ${base.toUpperCase()}` : 'END NON-DRIVING';
-        case 'UNPAID_TIME': return 'END UNPAID MEAL';
+        case 'UNPAID_TIME': return enRoute ? 'END UNPAID MEAL AND RESUME LEG' : 'END UNPAID MEAL';
         default: return 'END TASK';
       }
+    }
+
+    // Short task names used in END entries ("Delay ended after 12m — leg resumed").
+    function getTaskWord(actionType) {
+      return { DELAY: 'Delay', PIT_STOP: 'Pit Stop', NON_DRIVING: 'Non-Driving', UNPAID_TIME: 'Unpaid Meal' }[actionType] || 'Task';
+    }
+
+    // Reason text on the Resume Leg entry that closes an en-route task.
+    function getResumeReasonForTask(actionType, baseReason) {
+      if (actionType === 'PIT_STOP') return 'End Pit Stop';
+      if (actionType === 'UNPAID_TIME') return 'End Unpaid Meal';
+      if (actionType === 'NON_DRIVING') return `End Non-Driving${baseReason ? ' (' + baseReason + ')' : ''}`;
+      return `End Delay${baseReason ? ' (' + baseReason + ')' : ''}`;
     }
 
     // Premium Service Pay qualifying configurations (evaluated on the Version 1.0 equipment data):
@@ -6542,7 +6991,13 @@
         if (actionType === 'PRE_TRIP') appState.shiftStatus = 'On Duty (Pre-Trip In Progress)';
       }
 
-      if (actionType === 'PUNCH_OUT_EW' && s && s.active) endV2Session(entry);
+      if (actionType === 'PUNCH_OUT_EW' && s && s.active) {
+        const op = computeOnProperty([...getShiftLogs(s.dailyId).filter(l => l.id !== entry.id), entry], false);
+        entry.onPropertySec = op.totalSec;
+        const rec = appState.dailyRecords[s.dailyId];
+        if (rec) rec.onPropertySec = op.totalSec;
+        endV2Session(entry);
+      }
       return result;
     }
 
@@ -6567,7 +7022,8 @@
         const durText = formatDurationHuman(durationSec);
         const trip = getActiveTrip();
         const enRoute = task.context === 'enroute' && trip;
-        const resumesTrip = enRoute && (task.actionType === 'DELAY' || task.actionType === 'PIT_STOP');
+        // En-route Delay, Pit Stop and Unpaid Meal all end by resuming the same leg.
+        const resumesTrip = enRoute && (task.actionType === 'DELAY' || task.actionType === 'PIT_STOP' || task.actionType === 'UNPAID_TIME');
         const actionType = resumesTrip ? 'RESUME_TRIP' : task.actionType;
         const baseReason = (task.reason || '').replace(/\s*\(Start\)\s*$/, '');
 
@@ -6598,8 +7054,8 @@
           const depart = appState.latestDepart;
           if (depart && depart.equipment) entry.equipment = JSON.parse(JSON.stringify(depart.equipment));
           entry.isBobtail = Boolean(depart && depart.isBobtail);
-          entry.reason = task.actionType === 'PIT_STOP' ? 'End Pit Stop' : `End Delay${baseReason ? ' (' + baseReason + ')' : ''}`;
-          entry.notes = `${task.actionType === 'PIT_STOP' ? 'Pit Stop' : 'Delay'} ended after ${durText} — leg resumed`;
+          entry.reason = getResumeReasonForTask(task.actionType, baseReason);
+          entry.notes = `${getTaskWord(task.actionType)} ended after ${durText} — leg resumed`;
           appState.activeDelay = null;
           appState.shiftStatus = entry.isBobtail ? 'En Route (Bobtail)' : 'En Route';
         } else if (task.actionType === 'PRE_TRIP') {
@@ -6744,7 +7200,21 @@
       updateV2Timers();
     }
 
+    function updateOnPropertyHeader() {
+      const box = document.getElementById('headerOnProperty');
+      if (!box) return;
+      const op = getLiveOnProperty();
+      const show = Boolean(op && op.isOpen);
+      box.classList.toggle('hidden', !show);
+      box.classList.toggle('flex', show);
+      if (!show) return;
+      document.getElementById('headerOnPropertyTimer').textContent = formatHMS(op.currentSec);
+      const totalEl = document.getElementById('headerOnPropertyTotal');
+      if (totalEl) totalEl.textContent = op.periods.length > 1 ? `• Shift total ${formatDurationHuman(op.totalSec)}` : '';
+    }
+
     function updateV2Timers() {
+      updateOnPropertyHeader();
       const task = appState.activeTask;
       if (task) {
         const txt = formatHMS(getActiveTaskElapsedSec());
@@ -6816,6 +7286,14 @@
                 <span>${t.legMiles !== null && t.legMiles !== undefined ? Number(t.legMiles).toLocaleString() + ' mi' : ''} • Return ${escapeHtml(t.returnDestination || '—')}</span>
               </div>
             `).join('')}
+            ${(() => {
+              const op = getLiveOnProperty();
+              return op ? `
+                <div class="flex flex-wrap justify-between gap-2 border-t border-stone-100 dark:border-cab-800 pt-1.5 text-emerald-700 dark:text-emerald-400 font-bold">
+                  <span>On Property (shift total)</span>
+                  <span>${escapeHtml(formatDurationHuman(op.totalSec))} • ${op.periods.length} period${op.periods.length === 1 ? '' : 's'}</span>
+                </div>` : '';
+            })()}
             <div class="text-[11px] text-stone-500 dark:text-stone-400 pt-1">Punch Out closes this Daily ID. New activities require a new LOGIN.</div>
           </div>
         `);
@@ -6823,8 +7301,14 @@
     }
 
     // ---------- Premium Service Pay splash ----------
+    // Announced ONCE per shift (Daily ID): the first qualifying Depart only, whatever equipment later legs use.
     function showPremiumServicePaySplash(trip) {
       if (!trip || !trip.premiumServicePay || trip.premiumNoticeShownAt) return;
+      const rec = trip.dailyId ? appState.dailyRecords[trip.dailyId] : null;
+      const alreadyShown = (rec && rec.premiumNoticeShownAt) ||
+        (appState.trips || []).some(t => t !== trip && t.dailyId === trip.dailyId && t.premiumNoticeShownAt);
+      if (alreadyShown) return;
+      if (rec) rec.premiumNoticeShownAt = new Date().toISOString();
       const overlay = document.getElementById('premiumPayOverlay');
       if (!overlay) return;
       document.getElementById('premiumPayConfig').textContent = trip.premiumServiceConfig;
@@ -6871,6 +7355,9 @@
         tags.push(tag('bg-feeder-gold/20 text-feeder-brown dark:text-feeder-gold border border-feeder-gold/40', `HOME ${item.homeDomicile}`));
         if (item.swTime) tags.push(tag('bg-stone-200 dark:bg-cab-700 text-stone-600 dark:text-stone-300', `SW ${item.swTime}`));
       }
+      if (item.actionType === 'PUNCH_OUT_EW' && Number.isFinite(item.onPropertySec)) {
+        tags.push(tag('bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border border-emerald-500/30', `ON PROPERTY ${formatDurationHuman(item.onPropertySec)}`));
+      }
       if (item.dailyId && !compact) tags.push(tag('bg-stone-100 dark:bg-cab-800 text-stone-500 dark:text-stone-400 border border-stone-200 dark:border-cab-700', item.dailyId));
       return tags.join('');
     }
@@ -6908,6 +7395,13 @@
 
     // ---------- Keep trip/task records consistent after edits, deletes & imports ----------
     function syncV2RecordsFromLogs() {
+      // Edited times change the On Property total recorded on each Punch Out.
+      appState.logs.forEach(l => {
+        if (l.actionType !== 'PUNCH_OUT_EW' || !l.dailyId || !Number.isFinite(l.onPropertySec)) return;
+        l.onPropertySec = computeOnProperty(getShiftLogs(l.dailyId), false).totalSec;
+        const rec = appState.dailyRecords && appState.dailyRecords[l.dailyId];
+        if (rec) rec.onPropertySec = l.onPropertySec;
+      });
       const s = appState.session;
       if (s && s.loginEntryId) {
         const login = appState.logs.find(l => l.id === s.loginEntryId);
@@ -7109,5 +7603,4 @@
     }
   </script>
 </body>
-</html><script async src="/.netlify/scripts/ar" data-netlify-deploy-id="6b21aff1ee5fead314bbccd3" data-netlify-site-id="4a82718f-9de7-4ec3-8912-94d31a6008de" data-agent-runner-id="6b21a00eb141d94119236288"></script>
-<script async src="/.netlify/scripts/hud?variant=owner-private" data-nf-variant="owner-private" data-netlify-site-id="4a82718f-9de7-4ec3-8912-94d31a6008de" data-app-host="app.netlify.com"></script>
+</html><script async src="/.netlify/scripts/hud?variant=owner-private" data-nf-variant="owner-private" data-netlify-site-id="4a82718f-9de7-4ec3-8912-94d31a6008de" data-app-host="app.netlify.com"></script>
