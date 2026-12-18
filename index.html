@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   =============================================================================
-  Feeder Daily Log — Version 2.0
+  Feeder Daily Log — Version 3.0
   Copyright 2026 Michael Pyles crlpa.feeder@gmail.com All Rights Reserved
 
   This software and its source code (HTML, CSS and JavaScript) are proprietary.
@@ -15,7 +15,7 @@
   <meta name="author" content="Michael Pyles" />
   <meta name="copyright" content="Copyright 2026 Michael Pyles crlpa.feeder@gmail.com All Rights Reserved" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Feeder Daily Log Version 2.0</title>
+  <title>Feeder Daily Log Version 3.0</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600;700;800&display=swap" rel="stylesheet">
   <script>
@@ -29,10 +29,10 @@
           },
           colors: {
             cab: {
-              950: '#120D0A',
-              900: '#1A130E',
-              800: '#251B14',
-              700: '#38281E',
+              950: '#0E0E0F',
+              900: '#18181A',
+              800: '#222225',
+              700: '#2E2E32',
             },
             feeder: {
               brown: '#351C15',
@@ -46,7 +46,7 @@
     };
   </script>
   <style>
-    /* Feeder Daily Log — Version 2.0 | Copyright 2026 Michael Pyles crlpa.feeder@gmail.com All Rights Reserved */
+    /* Feeder Daily Log — Version 3.0 | Copyright 2026 Michael Pyles crlpa.feeder@gmail.com All Rights Reserved */
     body {
       -webkit-tap-highlight-color: transparent;
       min-height: 100vh;
@@ -81,6 +81,139 @@
     .premium-pop { animation: premiumPopIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both; }
     .premium-glow { animation: premiumGlow 1.6s ease-in-out infinite; }
     .v2-task-timer, .v2-trip-timer { font-variant-numeric: tabular-nums; }
+    /* ===================== Version 3.0 — single-screen home ===================== */
+    :root {
+      --v3-bg: #0E0E0F; --v3-card: #18181A; --v3-card2: #1F1F22; --v3-border: #2A2A2D;
+      --v3-yellow: #FFB400; --v3-green: #3DDC84; --v3-amber: #FF9F1C; --v3-red: #FF5A5F;
+      --v3-top: calc(56px + env(safe-area-inset-top));
+      --v3-peek: 64px;
+    }
+    html.dark body { background-color: var(--v3-bg); }
+    .v3-topbar { background: rgba(14,14,15,0.96); border-bottom: 1px solid var(--v3-border); padding-top: env(safe-area-inset-top); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+    .v3-icon-btn { position: relative; width: 48px; height: 48px; flex: 0 0 48px; display: inline-flex; align-items: center; justify-content: center; border-radius: 14px; color: #fff; }
+    .v3-icon-btn:active { background: rgba(255,255,255,0.08); }
+    #v3MenuBtn, #headerHomeBtn { color: var(--v3-yellow); }
+    .v3-dot { position: absolute; top: 9px; right: 8px; width: 10px; height: 10px; border-radius: 999px; border: 2px solid var(--v3-bg); }
+    .v3-dot-green { background: var(--v3-green); } .v3-dot-amber { background: var(--v3-amber); } .v3-dot-red { background: var(--v3-red); }
+    .v3-toasts { top: calc(var(--v3-top) + 8px); }
+    body.v3-has-minibar .v3-toasts { top: calc(var(--v3-top) + 56px); }
+    .v3-minibar { background: var(--v3-card); border-top: 1px solid var(--v3-border); cursor: pointer; }
+    .v3-minibar .v3-badge { font-size: 12px; padding: 0 8px; height: 24px; }
+    .v3-minibar .v3-timer-primary .v3-timer-val { font-size: 18px; }
+    .v3-timer-clock .v3-timer-label { color: rgba(255,255,255,0.5); }
+    .v3-timer-clock .v3-timer-val { color: rgba(255,255,255,0.85) !important; }
+    body.v3-on-home .v3-toasts { top: auto; bottom: calc(var(--v3-peek) + env(safe-area-inset-bottom) + 196px); }
+
+    body.v3-on-home main { padding-top: 12px !important; padding-bottom: 0 !important; }
+    body.v3-on-home > footer { display: none; }
+    .v3-home { display: flex; flex-direction: column; min-height: 400px;
+      height: calc(100vh - var(--v3-top) - 12px - 16px - env(safe-area-inset-bottom));
+      height: calc(100dvh - var(--v3-top) - 12px - 16px - env(safe-area-inset-bottom)); }
+    body.v3-has-peek .v3-home {
+      height: calc(100vh - var(--v3-top) - 12px - var(--v3-peek) - env(safe-area-inset-bottom));
+      height: calc(100dvh - var(--v3-top) - 12px - var(--v3-peek) - env(safe-area-inset-bottom)); }
+    .v3-home.hidden { display: none; }
+    .v3-mid { position: relative; flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; justify-content: flex-end; }
+    .v3-watermark { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; pointer-events: none; opacity: 1; transition: opacity 150ms ease; }
+    .v3-watermark svg { width: min(60%, 260px); height: auto; max-height: 76%; opacity: 0.06; }
+    .v3-watermark.v3-wm-idle svg { opacity: 0.10; }
+    .v3-wm-version { font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 800; letter-spacing: 0.22em; color: rgba(255,180,0,0.55); white-space: nowrap; }
+    .v3-watermark.v3-wm-off { opacity: 0 !important; }
+    .v3-undo-slot { position: relative; z-index: 2; padding-bottom: 10px; }
+    .v3-primary-area { position: relative; z-index: 2; padding-bottom: 12px; }
+
+    .v3-strip { background: var(--v3-card); border: 1px solid var(--v3-border); border-radius: 18px; padding: 12px 14px 10px; cursor: pointer; user-select: none; -webkit-user-select: none; }
+    .v3-strip:active { background: var(--v3-card2); }
+    .v3-strip-row1 { height: 28px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .v3-strip-row2 { height: 40px; display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 4px; }
+    .v3-strip-row3 { height: 24px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .v3-strip-row4 { height: 22px; display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 2px; font-size: 13px; color: rgba(255,255,255,0.6); }
+    .v3-badge { display: inline-flex; align-items: center; height: 26px; padding: 0 10px; border-radius: 8px; font-size: 13px; font-weight: 900; letter-spacing: 0.04em; text-transform: uppercase; white-space: nowrap; background: var(--v3-yellow); color: #111; }
+    .v3-badge-off { background: #3A3A3F; color: #E5E5E5; }
+    .v3-badge-task { background: rgba(255,180,0,0.12); color: var(--v3-yellow); border: 2px solid var(--v3-yellow); }
+    .v3-chip-premium { display: inline-flex; align-items: center; gap: 4px; height: 26px; padding: 0 9px; border-radius: 8px; font-size: 12px; font-weight: 900; letter-spacing: 0.05em; color: var(--v3-yellow); border: 1px solid rgba(255,180,0,0.5); white-space: nowrap; }
+    .v3-tractor { font-size: clamp(20px, 6.2vw, 26px); line-height: 1.1; font-weight: 900; color: #fff; white-space: nowrap; }
+    .v3-tractor-dim { font-size: 20px; font-weight: 800; color: rgba(255,255,255,0.55); }
+    .v3-line3 { min-width: 0; flex: 1 1 auto; font-size: 15px; font-weight: 600; color: #fff; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .v3-line4 { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .v3-timer { display: inline-flex; align-items: baseline; gap: 5px; flex: 0 0 auto; white-space: nowrap; font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; }
+    .v3-timer-label { font-family: 'Inter', sans-serif; font-size: 11px; font-weight: 900; letter-spacing: 0.08em; color: rgba(61,220,132,0.85); }
+    .v3-timer-primary { flex-direction: column; align-items: flex-end; gap: 1px; line-height: 1; }
+    .v3-timer-primary .v3-timer-label { font-size: 10px; }
+    .v3-timer-primary .v3-timer-val { font-size: clamp(20px, 6vw, 24px); line-height: 1; font-weight: 800; color: var(--v3-green); }
+    .v3-timer-secondary { opacity: 0.6; }
+    .v3-timer-secondary .v3-timer-val { font-size: 14px; font-weight: 700; color: var(--v3-green); }
+    .v3-banner { margin-top: 8px; border-radius: 12px; padding: 8px 10px; background: rgba(255,180,0,0.12); border: 1px solid rgba(255,180,0,0.55); color: var(--v3-yellow); font-size: 13px; font-weight: 800; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .v3-banner button { height: 40px; padding: 0 12px; border-radius: 10px; font-weight: 900; font-size: 13px; }
+    .v3-strip-compact { display: flex; align-items: center; gap: 8px; height: 48px; padding: 0 12px; }
+    .v3-strip-compact .v3-badge { font-size: 12px; padding: 0 8px; }
+    .v3-strip-compact .v3-timer-primary .v3-timer-val { font-size: 18px; }
+
+    .v3-next-label { font-size: 11px; font-weight: 900; letter-spacing: 0.18em; color: rgba(255,255,255,0.5); padding: 0 4px 6px; }
+    .v3-btn-yellow { width: 100%; min-height: 56px; border-radius: 16px; background: var(--v3-yellow); color: #111; font-weight: 900; font-size: 17px; letter-spacing: 0.02em; display: flex; align-items: center; justify-content: center; gap: 10px; padding: 0 16px; box-shadow: 0 10px 28px -12px rgba(255,180,0,0.55); transition: transform 80ms ease, filter 80ms ease; }
+    .v3-btn-yellow:active { transform: scale(0.985); filter: brightness(0.95); }
+    .v3-btn-yellow:disabled { opacity: 0.45; }
+    .v3-btn-primary { min-height: 72px; font-size: 21px; text-transform: uppercase; letter-spacing: 0.04em; }
+    .v3-btn-primary .v3-btn-sub { font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; font-size: 18px; font-weight: 800; }
+    .v3-btn-outline { width: 100%; min-height: 56px; border-radius: 16px; background: transparent; color: #fff; border: 2px solid rgba(255,255,255,0.28); font-weight: 800; font-size: 16px; display: flex; align-items: center; justify-content: center; gap: 10px; padding: 0 16px; }
+    .v3-btn-outline:active { background: rgba(255,255,255,0.06); }
+    .v3-btn-small { min-height: 48px; font-size: 14px; border-radius: 14px; }
+
+    .v3-undo { background: var(--v3-card2); border: 1px solid rgba(61,220,132,0.45); border-radius: 16px; overflow: hidden; box-shadow: 0 12px 30px -14px rgba(0,0,0,0.9); }
+    .v3-undo-row { display: flex; align-items: center; gap: 10px; padding: 8px 8px 8px 14px; min-height: 64px; }
+    .v3-undo-text { flex: 1 1 auto; min-width: 0; font-size: 15px; font-weight: 700; color: #fff; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .v3-undo-btn { min-width: 96px; height: 48px; border-radius: 12px; background: rgba(255,180,0,0.14); border: 1px solid rgba(255,180,0,0.5); color: var(--v3-yellow); font-weight: 900; letter-spacing: 0.12em; font-size: 15px; }
+    .v3-undo-bar { height: 4px; background: var(--v3-green); transform-origin: left center; animation: v3UndoCountdown linear forwards; }
+    @keyframes v3UndoCountdown { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+
+    .v3-scrim { position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 39; }
+    .v3-scrim-details { z-index: 36; }
+    .v3-scrim-drawer { z-index: 49; }
+    .v3-sheet { position: fixed; left: 0; right: 0; bottom: 0; z-index: 40; }
+    .v3-sheet-inner { max-width: 48rem; margin: 0 auto; background: #141416; border: 1px solid var(--v3-border); border-bottom: 0; border-radius: 24px 24px 0 0; box-shadow: 0 -16px 40px -12px rgba(0,0,0,0.85); padding-bottom: env(safe-area-inset-bottom); }
+    .v3-peek { width: 100%; height: var(--v3-peek); position: relative; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 20px 0; color: #fff; }
+    .v3-handle { position: absolute; top: 8px; left: 50%; width: 44px; height: 5px; margin-left: -22px; border-radius: 999px; background: rgba(255,255,255,0.28); }
+    .v3-peek-text { font-size: 16px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .v3-peek-chev { font-size: 14px; color: var(--v3-yellow); }
+    .v3-sheet-body { max-height: 0; overflow: hidden; transition: max-height 200ms ease; }
+    .v3-sheet.v3-open .v3-sheet-body { max-height: calc(75vh - var(--v3-peek)); overflow-y: auto; }
+    .v3-sheet-list { padding: 4px 16px 12px; display: flex; flex-direction: column; gap: 12px; }
+    .v3-sheet-btn { width: 100%; min-height: 56px; border-radius: 16px; border: 1px solid rgba(255,255,255,0.2); background: var(--v3-card); color: #fff; font-weight: 800; font-size: 16px; display: flex; align-items: center; gap: 12px; padding: 0 16px; text-align: left; }
+    .v3-sheet-btn:active { background: var(--v3-card2); }
+    .v3-sheet-btn .v3-sb-icon { width: 26px; text-align: center; font-size: 18px; }
+    .v3-sheet-btn .v3-sb-label { flex: 1 1 auto; }
+    .v3-sheet-btn .v3-sb-tag { font-size: 12px; font-weight: 900; letter-spacing: 0.08em; }
+    .v3-sheet-btn.v3-is-next { background: var(--v3-yellow); color: #111; border-color: var(--v3-yellow); min-height: 64px; font-size: 18px; }
+    .v3-sheet-divider { display: flex; align-items: center; gap: 10px; font-size: 11px; font-weight: 900; letter-spacing: 0.16em; color: rgba(255,255,255,0.45); padding-top: 4px; }
+    .v3-sheet-divider::before, .v3-sheet-divider::after { content: ''; flex: 1; height: 1px; background: var(--v3-border); }
+    .v3-sheet-last { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 14px; color: rgba(255,255,255,0.65); padding: 0 4px; min-height: 44px; }
+    .v3-sheet-last button { color: var(--v3-yellow); font-weight: 800; min-height: 44px; padding: 0 8px; }
+    .v3-sheet-footer { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 12px 16px 16px; border-top: 1px solid var(--v3-border); }
+    .v3-sheet-lock { font-size: 14px; color: rgba(255,255,255,0.7); padding: 0 4px; }
+
+    .v3-details { position: fixed; left: 12px; right: 12px; z-index: 37; max-width: calc(48rem - 24px); margin: 0 auto; background: var(--v3-card); border: 1px solid var(--v3-border); border-radius: 18px; box-shadow: 0 24px 50px -16px rgba(0,0,0,0.9); max-height: 70vh; overflow-y: auto; }
+    .v3-details-grid { display: grid; grid-template-columns: auto 1fr; gap: 6px 14px; padding: 14px 16px; font-size: 14px; }
+    .v3-details-grid dt { color: rgba(255,255,255,0.55); font-weight: 600; }
+    .v3-details-grid dd { color: #fff; font-weight: 700; font-family: 'JetBrains Mono', monospace; font-size: 13px; word-break: break-word; }
+
+    .v3-savepop { position: fixed; top: calc(var(--v3-top) + 6px); right: 10px; z-index: 46; width: min(340px, calc(100vw - 20px)); background: var(--v3-card); border: 1px solid var(--v3-border); border-radius: 16px; padding: 14px; box-shadow: 0 24px 50px -16px rgba(0,0,0,0.9); }
+
+    .v3-drawer { position: fixed; top: 0; bottom: 0; left: 0; z-index: 50; width: 82%; max-width: 340px; background: #141416; border-right: 1px solid var(--v3-border); transform: translateX(-102%); transition: transform 200ms ease; display: flex; flex-direction: column; padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inset-bottom); }
+    .v3-drawer.v3-open { transform: translateX(0); }
+    .v3-drawer-head { padding: 16px; border-bottom: 1px solid var(--v3-border); }
+    .v3-drawer-item { width: 100%; min-height: 56px; display: flex; align-items: center; gap: 14px; padding: 0 16px; color: #fff; font-size: 16px; font-weight: 700; text-align: left; border-left: 4px solid transparent; }
+    .v3-drawer-item:active { background: rgba(255,255,255,0.06); }
+    .v3-drawer-item.v3-active { border-left-color: var(--v3-yellow); background: rgba(255,180,0,0.08); color: var(--v3-yellow); }
+    .v3-di-icon { width: 24px; text-align: center; font-size: 18px; color: var(--v3-yellow); }
+    .v3-di-label { flex: 1 1 auto; }
+    .v3-di-badge { font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 800; color: rgba(255,255,255,0.65); white-space: nowrap; }
+    .v3-di-badge-green { color: var(--v3-green); }
+    .v3-di-section { padding: 18px 20px 6px; font-size: 11px; font-weight: 900; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(255,255,255,0.45); border-top: 1px solid var(--v3-border); margin-top: 8px; }
+    .v3-drawer-about { padding: 18px 20px 8px; font-size: 12px; line-height: 1.6; color: rgba(255,255,255,0.5); border-top: 1px solid var(--v3-border); margin-top: 8px; }
+
+    .v3-modal-card { width: 100%; max-width: 420px; background: var(--v3-card); border: 1px solid var(--v3-border); border-radius: 20px; padding: 20px; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 30px 60px -20px rgba(0,0,0,0.95); }
+    .v3-warn { border-radius: 12px; padding: 10px 12px; background: rgba(255,159,28,0.12); border: 1px solid rgba(255,159,28,0.5); color: #FFC56B; font-weight: 700; font-size: 14px; }
+    .v3-note { border-radius: 12px; padding: 10px 12px; background: rgba(61,220,132,0.08); border: 1px solid rgba(61,220,132,0.35); color: #9AF0C0; font-weight: 600; font-size: 14px; }
   </style>
 </head>
 <body class="bg-stone-100 text-stone-900 dark:bg-cab-950 dark:text-stone-100 min-h-screen flex flex-col transition-colors duration-200">
@@ -111,7 +244,7 @@
           FEEDER DAILY LOG
         </h1>
         <div class="text-sm font-mono font-extrabold tracking-[0.25em] text-feeder-gold">
-          VERSION 2.0
+          VERSION 3.0
         </div>
       </div>
 
@@ -201,243 +334,76 @@
     </div>
   </div>
 
-  <!-- ==================== STICKY TOP HEADER (BROWN & GOLD THEME) ==================== -->
-  <header class="sticky top-0 z-30 bg-feeder-brown text-amber-50 border-b-2 border-feeder-gold shadow-lg">
-    <div class="max-w-3xl mx-auto px-4 py-3">
-      <div class="flex items-center justify-between gap-2">
-        <!-- Brand Shield + Title -->
-        <div class="flex items-center gap-2.5 min-w-0">
-          <div class="w-10 h-10 rounded-xl bg-feeder-darkbrown border-2 border-feeder-gold text-feeder-gold flex items-center justify-center font-black shrink-0 shadow">
-            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-              <path d="M8 10v3a4 4 0 0 0 8 0v-3"/>
-            </svg>
-          </div>
-          <div class="min-w-0">
-            <div class="flex items-center gap-2 flex-wrap">
-              <h1 class="text-sm sm:text-base font-black tracking-tight leading-none text-white truncate">Feeder Daily Log</h1>
-              <span class="px-2 py-0.5 text-[10px] font-mono font-extrabold uppercase tracking-wider rounded bg-feeder-gold text-feeder-darkbrown">
-                v2.0
-              </span>
-            </div>
-            <div class="flex items-center gap-2 text-xs text-amber-200/85 font-mono mt-1">
-              <span id="liveClock">--:--:--</span>
-              <span>•</span>
-              <span id="liveDate">----/--/--</span>
-            </div>
-          </div>
-        </div>
+  <!-- ==================== VERSION 3.0 TOP BAR ==================== -->
+  <header id="v3TopBar" class="v3-topbar sticky top-0 z-30">
+    <div class="max-w-3xl mx-auto h-14 px-1.5 flex items-center gap-1">
+      <button type="button" id="v3MenuBtn" onclick="v3OpenDrawer()" aria-label="Open menu" class="v3-icon-btn">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <!-- Back to Home (shown on every page except Home; shown/hidden by switchView) -->
+      <button type="button" id="headerHomeBtn" onclick="switchView('home')" aria-label="Back to Home" class="hidden v3-icon-btn">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>
+      </button>
+      <h1 id="v3TopTitle" class="flex-1 min-w-0 truncate text-[17px] font-black tracking-tight text-white pl-1">Feeder Daily Log</h1>
+      <button type="button" id="v3GpsBtn" onclick="v3TapGps()" aria-label="GPS status. Tap to refresh." class="v3-icon-btn">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.6"/></svg>
+        <span id="v3GpsDot" class="v3-dot v3-dot-amber"></span>
+      </button>
+      <button type="button" id="v3SaveBtn" onclick="v3ToggleSavePopover()" aria-label="Save and backup status" class="v3-icon-btn">
+        <svg xmlns="http://www.w3.org/2000/svg" class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h11l3 3v13a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M7 3v5h8V3"/><rect x="7" y="13" width="10" height="6" rx="1"/></svg>
+        <span id="v3SaveDot" class="v3-dot v3-dot-amber"></span>
+      </button>
+    </div>
 
-        <!-- Header Action Controls -->
-        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-          <!-- Home Landing Button -->
-          <button type="button" id="headerHomeBtn" onclick="switchView('home')" title="Return to Home Screen" aria-label="Home"
-            class="hidden px-3 py-1.5 rounded-xl bg-feeder-darkbrown/95 text-feeder-gold border border-feeder-gold/55 hover:bg-feeder-gold hover:text-feeder-darkbrown font-extrabold text-xs transition flex items-center gap-1 shadow-sm">
-            <span>⌂</span>
-            <span>Home</span>
-          </button>
+    <!-- Version 3.0: status bar shown under the top bar on every page except Home -->
+    <div id="v3MiniBar" class="v3-minibar hidden" role="button" tabindex="0" onclick="switchView('home')" aria-label="Current status. Tap to return Home."></div>
 
-          <!-- Live GPS Pill -->
-          <button type="button" onclick="refreshGPS(true)" id="headerGpsBtn" title="Refresh GPS Coordinates"
-            class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-bold bg-feeder-darkbrown/90 text-emerald-400 border border-emerald-500/40 hover:border-emerald-400 transition">
-            <span id="gpsDot" class="w-2 h-2 rounded-full bg-emerald-400 pulse-dot"></span>
-            <span id="headerGpsLabel" class="hidden sm:inline font-mono">GPS Ready</span>
-            <span class="sm:hidden font-mono">GPS</span>
-          </button>
-
-          <!-- Replay Boot Screen Button -->
-          <button type="button" onclick="replaySplashScreen()" title="Replay Boot Screen" aria-label="Replay Boot Screen"
-            class="p-2 rounded-xl bg-feeder-darkbrown/90 text-feeder-gold border border-feeder-gold/40 hover:bg-feeder-darkbrown transition">
-            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-              <rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/><path d="m10 8 5 3-5 3V8z"/>
-            </svg>
-          </button>
-
-          <!-- Light/Dark Cab Theme Toggle -->
-          <button type="button" onclick="toggleTheme()" aria-label="Toggle Cab Night/Day Theme"
-            class="p-2 rounded-xl bg-feeder-darkbrown/90 text-feeder-gold border border-feeder-gold/40 hover:bg-feeder-darkbrown transition">
-            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 hidden dark:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>
-            </svg>
-            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 block dark:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
-            </svg>
-          </button>
-        </div>
-      </div>
-
-      <!-- Active Shift, Equipment & Auto-Save Status Strip -->
-      <div class="mt-2.5 pt-2 border-t border-amber-200/15 flex flex-wrap items-center justify-between gap-2 text-xs">
-        <div class="flex items-center gap-2 min-w-0">
-          <span class="text-amber-200/75 font-semibold">Status:</span>
-          <span id="mobileShiftStatus" class="font-extrabold text-feeder-gold truncate">Off Duty</span>
-          <span id="headerTripBadge" class="shrink-0 px-2 py-0.5 rounded text-[10px] font-mono font-black bg-feeder-gold text-feeder-darkbrown">LOGGED OUT</span>
-          <span id="shiftStatusBadge" class="hidden">Off Duty</span>
-        </div>
-        <div id="headerOnProperty" class="hidden basis-full items-center gap-2 font-mono text-xs" aria-live="off">
-          <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse" aria-hidden="true"></span>
-          <span class="font-sans font-semibold text-emerald-300">On Property:</span>
-          <span id="headerOnPropertyTimer" class="font-black text-emerald-300">00:00:00</span>
-          <span id="headerOnPropertyTotal" class="text-emerald-200/75"></span>
-        </div>
-        <div class="flex items-center gap-2 min-w-0">
-          <span id="activeEquipmentStrip" class="font-mono text-amber-100/85 truncate">No active equipment</span>
-          <span id="headerSyncPill" class="px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-feeder-darkbrown text-amber-200/85 border border-feeder-gold/30">
-            Auto-Save
-          </span>
-        </div>
-      </div>
+    <!-- Version 2.0 status targets, kept hidden so existing code keeps updating them safely -->
+    <div class="hidden" aria-hidden="true">
+      <span id="liveClock"></span><span id="liveDate"></span>
+      <span id="mobileShiftStatus"></span><span id="headerTripBadge"></span><span id="shiftStatusBadge"></span>
+      <div id="headerOnProperty" class="hidden"><span id="headerOnPropertyTimer"></span><span id="headerOnPropertyTotal"></span></div>
+      <span id="activeEquipmentStrip"></span><span id="headerSyncPill"></span>
+      <span id="gpsDot"></span><span id="headerGpsLabel"></span>
     </div>
   </header>
 
   <!-- Toast Notification Container -->
-  <div id="toastContainer" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none flex flex-col gap-2 w-11/12 max-w-md"></div>
+  <div id="toastContainer" class="v3-toasts fixed left-1/2 -translate-x-1/2 z-[60] pointer-events-none flex flex-col gap-2 w-11/12 max-w-md"></div>
 
   <!-- ==================== MAIN SCROLLABLE CONTENT SHELL ==================== -->
   <main class="flex-1 max-w-3xl w-full mx-auto px-4 py-5 pb-12 space-y-5">
 
-    <!-- ==================== VIEW 0: CLEAN SCROLLABLE HOME / LANDING SCREEN ==================== -->
-    <section id="homeView" class="space-y-5">
-      <div class="bg-gradient-to-br from-[#351C15] via-[#26140E] to-[#140A07] text-amber-50 rounded-3xl p-5 sm:p-7 border-2 border-feeder-gold/65 shadow-xl space-y-5">
-        <!-- Hero Banner + Live Shift & Tractor Summary Badge -->
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-feeder-gold/25">
-          <div>
-            <div class="flex items-center gap-2">
-              <span class="px-2.5 py-0.5 text-[10px] font-mono font-extrabold uppercase tracking-wider rounded bg-feeder-gold text-feeder-darkbrown">
-                Feeder Terminal
-              </span>
-              <span class="text-xs font-mono text-amber-200/80">Version 2.0</span>
-            </div>
-            <h2 class="text-xl sm:text-2xl font-black tracking-tight text-white mt-1.5">
-              Feeder Daily Log
-            </h2>
-            <p class="text-xs sm:text-sm text-amber-100/75 mt-0.5">
-              Select an option below to log shift actions, review records, or inspect your daily timeline.
-            </p>
-          </div>
+    <!-- ==================== VERSION 3.0: SINGLE-SCREEN HOME ==================== -->
+    <section id="homeView" class="v3-home">
+      <!-- Persistent status strip (tap for Shift Details) -->
+      <div id="v3Strip"></div>
 
-          <div class="px-3.5 py-2.5 rounded-2xl bg-black/45 border border-feeder-gold/40 sm:text-right shrink-0">
-            <div class="text-[10px] font-mono uppercase tracking-wider text-amber-200/70">Current Shift Status</div>
-            <div id="homeShiftStatusText" class="text-sm font-black text-feeder-gold mt-0.5">Off Duty</div>
-            <div id="homeActiveTractorText" class="text-xs font-mono text-amber-100/85 mt-0.5">No Tractor</div>
-          </div>
+      <!-- Clean middle area: faded logo watermark + Undo toast slot -->
+      <div id="v3Mid" class="v3-mid">
+        <div id="v3Watermark" class="v3-watermark" aria-hidden="true">
+          <svg viewBox="0 0 200 230" xmlns="http://www.w3.org/2000/svg">
+            <path d="M100 6c30 20 60 28 92 30v76c0 56-40 92-92 112C48 204 8 168 8 112V36c32-2 62-10 92-30z" fill="#FFB400"/>
+            <path d="M70 62h74l-8 26H98v20h32l-7 24H98v44H70z" fill="#FFFFFF"/>
+          </svg>
+          <div class="v3-wm-version">FEEDER DAILY LOG · VERSION 3.0</div>
         </div>
+        <div id="v3UndoSlot" class="v3-undo-slot" aria-live="polite"></div>
+      </div>
 
-        <!-- Version 2.0: Operational State, Daily ID, Leg Counter & Active Task Timer -->
+      <!-- Next allowed action -->
+      <div id="v3PrimaryArea" class="v3-primary-area"></div>
+
+      <!-- Version 2.0 home targets, kept hidden so existing code keeps updating them safely -->
+      <div class="hidden" aria-hidden="true">
+        <span id="homeShiftStatusText"></span><span id="homeActiveTractorText"></span>
+        <span id="homeNextStepPill"></span><span id="homeTimelineBadge"></span><span id="homeStorageFooterText"></span>
         <div id="homeV2StatePanel"></div>
-
-        <!-- Three Large, Comfortable, Thumb-Friendly Navigation Cards -->
-        <div class="space-y-3.5">
-          <!-- 1. Log / Daily Workflow -->
-          <button type="button" onclick="switchView('actions')"
-            class="group w-full text-left p-4 sm:p-5 rounded-2xl bg-[#1E100C]/95 hover:bg-[#2B1711] border-2 border-feeder-gold/80 hover:border-feeder-gold shadow-lg transition active:scale-[0.99] flex items-center gap-4">
-            <div class="w-14 h-14 rounded-2xl bg-feeder-gold text-feeder-darkbrown flex items-center justify-center shrink-0 shadow group-hover:scale-105 transition">
-              <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
-              </svg>
-            </div>
-            <div class="min-w-0 flex-1">
-              <div class="flex items-center gap-2 flex-wrap">
-                <span class="text-lg sm:text-xl font-black text-white group-hover:text-feeder-gold transition">Log/Daily Workflow</span>
-                <span id="homeNextStepPill" class="px-2 py-0.5 rounded-md bg-feeder-gold/20 border border-feeder-gold/45 font-mono text-[11px] font-extrabold text-feeder-gold">
-                  Next: Log In (SW)
-                </span>
-              </div>
-              <p class="text-xs sm:text-sm text-amber-100/80 mt-1">
-                LOGIN, Pre-Trip, Depart, Delay/Pit Stop, Arrive, Non-Driving, Unpaid Meal, Tractor Post Trip &amp; Punch Out (EW) — only the buttons allowed right now are shown
-              </p>
-            </div>
-            <span class="text-feeder-gold text-xl font-black group-hover:translate-x-1 transition shrink-0">→</span>
-          </button>
-
-          <!-- 2. View Daily Log -->
-          <button type="button" onclick="switchView('log')"
-            class="group w-full text-left p-4 sm:p-5 rounded-2xl bg-[#1E100C]/95 hover:bg-[#2B1711] border-2 border-feeder-gold/45 hover:border-feeder-gold shadow-lg transition active:scale-[0.99] flex items-center gap-4">
-            <div class="w-14 h-14 rounded-2xl bg-feeder-brown border border-feeder-gold/60 text-feeder-gold flex items-center justify-center shrink-0 shadow group-hover:scale-105 transition">
-              <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/>
-              </svg>
-            </div>
-            <div class="min-w-0 flex-1">
-              <div class="flex items-center gap-2 flex-wrap">
-                <span class="text-lg sm:text-xl font-black text-white group-hover:text-feeder-gold transition">View Daily Log</span>
-                <span class="px-2 py-0.5 rounded-md bg-amber-500/15 border border-feeder-gold/35 font-mono text-[11px] font-extrabold text-amber-200">
-                  <span id="homeLogCountBadge">0</span> Entries
-                </span>
-              </div>
-              <p class="text-xs sm:text-sm text-amber-100/80 mt-1">
-                Filter shift logs, copy summary text, export CSV/JSON, link live backup file &amp; restore backups
-              </p>
-            </div>
-            <span class="text-feeder-gold text-xl font-black group-hover:translate-x-1 transition shrink-0">→</span>
-          </button>
-
-          <!-- 3. View Timeline -->
-          <button type="button" onclick="openDayTimeline()"
-            class="group w-full text-left p-4 sm:p-5 rounded-2xl bg-[#1E100C]/95 hover:bg-[#2B1711] border-2 border-feeder-gold/45 hover:border-feeder-gold shadow-lg transition active:scale-[0.99] flex items-center gap-4">
-            <div class="w-14 h-14 rounded-2xl bg-feeder-brown border border-feeder-gold/60 text-feeder-gold flex items-center justify-center shrink-0 shadow group-hover:scale-105 transition">
-              <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
-              </svg>
-            </div>
-            <div class="min-w-0 flex-1">
-              <div class="flex items-center gap-2 flex-wrap">
-                <span class="text-lg sm:text-xl font-black text-white group-hover:text-feeder-gold transition">View Timeline</span>
-                <span id="homeTimelineBadge" class="px-2 py-0.5 rounded-md bg-emerald-500/20 border border-emerald-400/40 font-mono text-[11px] font-extrabold text-emerald-300">
-                  Today • 0 mi
-                </span>
-              </div>
-              <p class="text-xs sm:text-sm text-amber-100/80 mt-1">
-                Visual vertical shift audit, segment durations, paid vs. unpaid meal hours, GPS trail &amp; mileage
-              </p>
-            </div>
-            <span class="text-feeder-gold text-xl font-black group-hover:translate-x-1 transition shrink-0">→</span>
-          </button>
-
-          <!-- 4. Daily Pay Calculation -->
-          <button type="button" onclick="openDailyPay()"
-            class="group w-full text-left p-4 sm:p-5 rounded-2xl bg-[#1E100C]/95 hover:bg-[#2B1711] border-2 border-feeder-gold/45 hover:border-feeder-gold shadow-lg transition active:scale-[0.99] flex items-center gap-4">
-            <div class="w-14 h-14 rounded-2xl bg-feeder-brown border border-feeder-gold/60 text-feeder-gold flex items-center justify-center shrink-0 shadow group-hover:scale-105 transition">
-              <svg xmlns="http://www.w3.org/2000/svg" class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-                <line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
-              </svg>
-            </div>
-            <div class="min-w-0 flex-1">
-              <div class="flex items-center gap-2 flex-wrap">
-                <span class="text-lg sm:text-xl font-black text-white group-hover:text-feeder-gold transition">Daily Pay Calculation</span>
-                <span id="homePayBadge" class="px-2 py-0.5 rounded-md bg-emerald-500/20 border border-emerald-400/40 font-mono text-[11px] font-extrabold text-emerald-300">
-                  Set Hourly Rate
-                </span>
-              </div>
-              <p class="text-xs sm:text-sm text-amber-100/80 mt-1">
-                Daily Pay &amp; Weekly Gross • 1.5× OT, 2× holidays &amp; 7th day, holiday pay &amp; doubles premium
-              </p>
-            </div>
-            <span class="text-feeder-gold text-xl font-black group-hover:translate-x-1 transition shrink-0">→</span>
-          </button>
-        </div>
-
-        <!-- Quick Backup & Storage Safeguard Bar -->
-        <div class="pt-3.5 border-t border-feeder-gold/25 flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
-          <span id="homeStorageFooterText" class="text-amber-200/85">
-            💾 Local Auto-Save + Auto-JSON on EW
-          </span>
-          <div class="flex items-center gap-2">
-            <button type="button" onclick="linkBackgroundBackupFile()"
-              class="px-3 py-1.5 rounded-xl bg-feeder-gold/20 hover:bg-feeder-gold/30 text-feeder-gold border border-feeder-gold/45 font-bold transition">
-              🔗 Sync File
-            </button>
-            <button type="button" onclick="exportLogsJSON()"
-              class="px-3 py-1.5 rounded-xl bg-black/40 hover:bg-black/60 text-amber-100 border border-feeder-gold/35 font-bold transition">
-              💾 Export JSON
-            </button>
-          </div>
-        </div>
       </div>
     </section>
 
     <!-- Sub-View Navigation Bar (Shown inside Workflow, Daily Log, and Timeline) -->
-    <div id="subViewNavBar" class="hidden">
+    <div id="subViewNavBar" class="hidden" style="display:none">
       <div class="grid grid-cols-5 gap-1 sm:gap-1.5 p-1.5 rounded-2xl bg-stone-200/90 dark:bg-cab-800 border border-stone-300/80 dark:border-cab-700 shadow-sm">
         <button type="button" onclick="switchView('home')"
           class="py-2 px-2.5 rounded-xl font-extrabold text-xs sm:text-sm transition flex items-center justify-center gap-1.5 bg-feeder-brown text-feeder-gold border border-feeder-gold/55 hover:bg-feeder-gold hover:text-feeder-darkbrown">
@@ -626,7 +592,7 @@
       <div class="flex items-center justify-between">
         <button type="button" onclick="closeActionForm()"
           class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-extrabold bg-white dark:bg-cab-900 border border-stone-200 dark:border-cab-700 hover:border-feeder-gold transition">
-          ← Back to Workflow
+          ← Back to Home
         </button>
         <span id="formStepPill" class="px-3 py-1 rounded-full text-xs font-mono font-extrabold bg-feeder-gold/20 text-feeder-brown dark:text-feeder-gold border border-feeder-gold/40">
           ACTION
@@ -904,6 +870,90 @@
     </div>
   </footer>
 
+  <!-- ==================== VERSION 3.0: ACTIONS BOTTOM SHEET ==================== -->
+  <div id="v3SheetScrim" class="v3-scrim hidden" onclick="v3CloseSheet()"></div>
+  <div id="v3Sheet" class="v3-sheet hidden">
+    <div class="v3-sheet-inner">
+      <button type="button" id="v3Peek" onclick="v3ToggleSheet()" class="v3-peek" aria-expanded="false" aria-controls="v3SheetBody">
+        <span class="v3-handle" aria-hidden="true"></span>
+        <span id="v3PeekText" class="v3-peek-text">More actions</span>
+        <span id="v3PeekChevron" class="v3-peek-chev" aria-hidden="true">▲</span>
+      </button>
+      <div id="v3SheetBody" class="v3-sheet-body"></div>
+    </div>
+  </div>
+
+  <!-- ==================== VERSION 3.0: SHIFT DETAILS (tap the status strip) ==================== -->
+  <div id="v3DetailsScrim" class="v3-scrim v3-scrim-details hidden" onclick="v3CloseDetails()"></div>
+  <div id="v3Details" class="v3-details hidden" role="dialog" aria-label="Shift details"></div>
+
+  <!-- ==================== VERSION 3.0: SAVE / BACKUP STATUS MENU ==================== -->
+  <div id="v3SavePopScrim" class="fixed inset-0 z-[45] hidden" onclick="v3CloseSavePopover()"></div>
+  <div id="v3SavePop" class="v3-savepop hidden" role="dialog" aria-label="Save and backup status"></div>
+
+  <!-- ==================== VERSION 3.0: SIDE DRAWER ==================== -->
+  <div id="v3DrawerScrim" class="v3-scrim v3-scrim-drawer hidden" onclick="v3CloseDrawer()"></div>
+  <nav id="v3Drawer" class="v3-drawer" aria-label="Main menu" aria-hidden="true">
+    <div id="v3DrawerHead" class="v3-drawer-head"></div>
+    <div class="flex-1 overflow-y-auto pb-4">
+      <button type="button" class="v3-drawer-item" data-v3nav="home" onclick="v3Nav('home')">
+        <span class="v3-di-icon">⌂</span><span class="v3-di-label">Home</span>
+      </button>
+      <button type="button" class="v3-drawer-item" data-v3nav="workflow" onclick="v3Nav('workflow')">
+        <span class="v3-di-icon">☑</span><span class="v3-di-label">Log / Daily Workflow</span>
+      </button>
+      <button type="button" class="v3-drawer-item" data-v3nav="log" onclick="v3Nav('log')">
+        <span class="v3-di-icon">☰</span><span class="v3-di-label">View Daily Log</span>
+        <span class="v3-di-badge"><span id="homeLogCountBadge">0</span></span>
+      </button>
+      <button type="button" class="v3-drawer-item" data-v3nav="timeline" onclick="v3Nav('timeline')">
+        <span class="v3-di-icon">⏱</span><span class="v3-di-label">View Timeline</span>
+        <span id="v3DrawerMiles" class="v3-di-badge v3-di-badge-green">0 mi</span>
+      </button>
+      <button type="button" class="v3-drawer-item" data-v3nav="pay" onclick="v3Nav('pay')">
+        <span class="v3-di-icon">$</span><span class="v3-di-label">Daily Pay Calculation</span>
+        <span id="homePayBadge" class="v3-di-badge v3-di-badge-green">Set Hourly Rate</span>
+      </button>
+
+      <div class="v3-di-section">Backup &amp; Data</div>
+      <button type="button" class="v3-drawer-item" onclick="v3CloseDrawer(); linkBackgroundBackupFile()">
+        <span class="v3-di-icon">⟳</span><span class="v3-di-label">Sync File</span>
+        <span id="v3DrawerSyncStatus" class="v3-di-badge">Not linked</span>
+      </button>
+      <button type="button" class="v3-drawer-item" onclick="v3CloseDrawer(); exportLogsJSON()">
+        <span class="v3-di-icon">⇩</span><span class="v3-di-label">Export JSON</span>
+      </button>
+      <button type="button" class="v3-drawer-item" onclick="v3CloseDrawer(); triggerImportJSON()">
+        <span class="v3-di-icon">↺</span><span class="v3-di-label">Restore Backup</span>
+      </button>
+
+      <div class="v3-di-section">Settings</div>
+      <button type="button" class="v3-drawer-item" onclick="v3CloseDrawer(); openHourlyRatePrompt()">
+        <span class="v3-di-icon">⚙</span><span class="v3-di-label">Hourly Rate</span>
+      </button>
+      <button type="button" class="v3-drawer-item" onclick="v3CloseDrawer(); replaySplashScreen()">
+        <span class="v3-di-icon">▶</span><span class="v3-di-label">Replay Intro</span>
+      </button>
+      <div class="v3-drawer-about">
+        <div class="font-black text-white/80">Feeder Daily Log · Version 3.0</div>
+        <div>&copy; Copyright 2026 Michael Pyles</div>
+        <div><a href="mailto:crlpa.feeder@gmail.com" class="text-[#FFB400]">crlpa.feeder@gmail.com</a> · All Rights Reserved</div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ==================== VERSION 3.0: PUNCH OUT CONFIRMATION ==================== -->
+  <div id="v3PunchModal" class="fixed inset-0 z-[55] hidden items-center justify-center bg-black/80 p-4" role="dialog" aria-modal="true" aria-labelledby="v3PunchTitle">
+    <div class="v3-modal-card">
+      <h3 id="v3PunchTitle" class="text-xl font-black text-white">Punch Out?</h3>
+      <div id="v3PunchBody" class="space-y-2 text-[15px] text-white/80"></div>
+      <div class="grid grid-cols-2 gap-3 pt-2">
+        <button type="button" id="v3PunchCancelBtn" onclick="v3CancelPunchOut()" class="v3-btn-outline">Cancel</button>
+        <button type="button" id="v3PunchAcceptBtn" onclick="v3AcceptPunchOut()" class="v3-btn-yellow" disabled>Punch Out</button>
+      </div>
+    </div>
+  </div>
+
   <!-- ==================== JSON IMPORT RESTORE MODAL ==================== -->
   <div id="importJsonModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
     <div class="bg-white dark:bg-cab-900 border border-stone-200 dark:border-cab-700 rounded-2xl max-w-md w-full p-5 space-y-4 shadow-2xl">
@@ -1022,7 +1072,7 @@
 
   <script>
     // =========================================================================
-    // Feeder Daily Log — Version 2.0
+    // Feeder Daily Log — Version 3.0
     // Copyright 2026 Michael Pyles crlpa.feeder@gmail.com All Rights Reserved
     // =========================================================================
 
@@ -1321,7 +1371,7 @@
     function buildBackupPayloadObject() {
       return {
         app: 'Feeder Daily Log',
-        version: 'v2.0',
+        version: 'v3.0',
         copyright: 'Copyright 2026 Michael Pyles crlpa.feeder@gmail.com All Rights Reserved',
         exportedAt: new Date().toISOString(),
         homeDomicileDefault: loadHomeDomicileDefault(),
@@ -1391,6 +1441,7 @@
         const jsonString = JSON.stringify(buildBackupPayloadObject(), null, 2);
         await writable.write(jsonString);
         await writable.close();
+        v3FileSyncedAt = Date.now();
         updateStorageSyncUI(true);
         if (showConfirmationToast) {
           showToast(`Linked & synced to ${linkedBackupFileName}!`, 'success');
@@ -1398,6 +1449,7 @@
       } catch (err) {
         console.warn('Background file sync failed:', err);
         linkedBackupFileHandle = null;
+        v3FileSyncedAt = 0;
         updateStorageSyncUI(false);
         showToast('Background file sync paused (permission lost). Re-link or use Export JSON.', 'info');
       } finally {
@@ -1776,7 +1828,10 @@
         if (window.localStorage) {
           localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
         }
+        v3LastSaveAt = Date.now();
+        v3SaveFailed = false;
       } catch (err) {
+        v3SaveFailed = true;
         console.warn('Could not persist state to localStorage:', err);
         showToast('Storage warning: changes kept in memory (use Export JSON to save).', 'info');
       }
@@ -1860,7 +1915,7 @@
               const lat = pos.coords.latitude.toFixed(6);
               const lng = pos.coords.longitude.toFixed(6);
               const acc = Math.round(pos.coords.accuracy || 0);
-              currentGPS = { lat, lng, accuracy: acc, status: 'ready' };
+              currentGPS = { lat, lng, accuracy: acc, status: 'ready', fixAt: Date.now() };
 
               if (headerLabel) headerLabel.textContent = `${lat}, ${lng}`;
               if (gpsDot) gpsDot.className = 'w-2 h-2 rounded-full bg-emerald-400 pulse-dot';
@@ -2030,6 +2085,8 @@
     // VIEW SWITCHING
     // =========================================================================
     function switchView(viewName) {
+      // Version 3.0: the workflow actions live in the Home screen's actions sheet.
+      if (viewName === 'actions') viewName = 'home';
       const home = document.getElementById('homeView');
       const subNav = document.getElementById('subViewNavBar');
       const headerHomeBtn = document.getElementById('headerHomeBtn');
@@ -2063,6 +2120,7 @@
         if (subNav) subNav.classList.add('hidden');
         if (headerHomeBtn) headerHomeBtn.classList.add('hidden');
         updateUIStateIndicators();
+        v3AfterViewChange('home');
         window.scrollTo({ top: 0, behavior: 'smooth' });
         return;
       }
@@ -2090,6 +2148,7 @@
         if (pay) pay.classList.remove('hidden');
         if (navPay) navPay.className = activeTabClass;
       }
+      v3AfterViewChange(viewName);
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -2177,7 +2236,7 @@
     function closeActionForm() {
       document.getElementById('activeActionType').value = '';
       document.getElementById('dynamicFormFields').innerHTML = '';
-      switchView('actions');
+      switchView('home');
     }
 
     // --- LOG IN (SW) ---
@@ -3394,6 +3453,14 @@
         applyOperationalStateUI();
         return;
       }
+      // Version 3.0: Punch Out always asks for confirmation first (no Undo afterwards).
+      if (actionType === 'PUNCH_OUT_EW' && !v3PunchConfirmed) {
+        v3OpenPunchConfirm(timeVal);
+        return;
+      }
+      v3PunchConfirmed = false;
+      // Version 3.0: snapshot for the 10-second Undo toast.
+      const v3UndoSnap = v3Snapshot();
       const statusBeforeEntry = appState.shiftStatus;
       let v2Login = null;
       if (actionType === 'LOGIN_SW') {
@@ -3678,14 +3745,17 @@
         openDayTimeline(getEntryShiftDate(entry));
         window.scrollTo({ top: 0, behavior: 'smooth' });
       } else {
+        switchView('home');
+        const v3Leg = entry.tripNumber ? ` · Leg ${entry.tripNumber}` : '';
         if (TIMED_TASK_TYPES.includes(actionType)) {
-          showToast(`${getTaskDisplayName(appState.activeTask)} started — timer running.`, 'success');
+          const taskName = getTaskDisplayName(appState.activeTask);
+          v3OfferUndo(v3UndoSnap, taskName, `${taskName} started ${timeVal.slice(0, 5)}${v3Leg}`);
         } else if (actionType === 'LOGIN_SW') {
           showToast(`Logged in — Daily ID ${appState.session.dailyId}`, 'success');
         } else {
-          showToast(`${ACTION_META[actionType].title} logged!`, 'success');
+          const title = ACTION_META[actionType].title;
+          v3OfferUndo(v3UndoSnap, title, `${title} logged ${timeVal.slice(0, 5)}${v3Leg}`);
         }
-        switchView('actions');
         if (v2Result && v2Result.premiumTrip) showPremiumServicePaySplash(v2Result.premiumTrip);
       }
     }
@@ -4721,7 +4791,7 @@
           doc.setFont('helvetica', 'normal');
           doc.setFontSize(7.5);
           doc.setTextColor(130, 115, 100);
-          doc.text(pdfSafe(`Feeder Daily Log Version 2.0  |  Generated ${getLocalDateStr()} ${getLocalTimeStr().slice(0, 5)}${totals.isLive ? '  |  Shift in progress' : ''}`), M, H - 22);
+          doc.text(pdfSafe(`Feeder Daily Log Version 3.0  |  Generated ${getLocalDateStr()} ${getLocalTimeStr().slice(0, 5)}${totals.isLive ? '  |  Shift in progress' : ''}`), M, H - 22);
           doc.text(`Page ${p} of ${pages}`, W - M, H - 22, { align: 'right' });
         }
 
@@ -5537,7 +5607,7 @@
       }
 
       const lines = [
-        `FEEDER DAILY LOG (Version 2.0)`,
+        `FEEDER DAILY LOG (Version 3.0)`,
         `Copyright 2026 Michael Pyles crlpa.feeder@gmail.com All Rights Reserved`,
         `Generated: ${getLocalDateStr()} ${getLocalTimeStr()} | Total Miles: ${calculateTotalShiftMiles()} mi`,
         `========================================`
@@ -5645,6 +5715,8 @@
         a.click();
         document.body.removeChild(a);
         URL.revokeObjectURL(url);
+        v3ExportStamp = lastStateSaveStamp;
+        v3UpdateHeaderIcons();
 
         if (!silentToast) {
           showToast(`JSON backup exported (${appState.logs.length} entries)!`, 'success');
@@ -5735,6 +5807,8 @@
       const backup = pendingImportedBackup;
 
       if (mode === 'replace') {
+        // Version 3.0: download a copy of the current data before it is replaced.
+        if (appState.logs.length) exportLogsJSON(`before-restore-${getLocalDateStr()}`, true);
         appState = sanitizeState(JSON.parse(JSON.stringify(backup)));
         saveState();
         learnSlicsFromLogs(appState.logs);
@@ -7011,6 +7085,7 @@
       }
       if (v2EndTaskBusy) return;
       v2EndTaskBusy = true;
+      const v3UndoSnap = v3Snapshot();
       try {
         const now = new Date();
         const endDate = getLocalDateStr(now);
@@ -7089,10 +7164,8 @@
         saveState();
         refreshGPS(false);
 
-        showToast(`${getTaskDisplayName(task)} ended — ${durText}${resumesTrip ? ' • Leg ' + trip.tripNumber + ' resumed' : ''}`, 'success');
-        if (task.actionType === 'PRE_TRIP') {
-          setTimeout(() => showToast('Depart or Continue to PT other Equipment', 'info'), 400);
-        }
+        v3OfferUndo(v3UndoSnap, `${getTaskDisplayName(task)} end`,
+          `${getTaskDisplayName(task)} ended · ${durText}${resumesTrip ? ' · Leg ' + trip.tripNumber + ' resumed' : ''}`);
       } finally {
         v2EndTaskBusy = false;
       }
@@ -7198,6 +7271,7 @@
         badge.textContent = `${shortLabels[state]}${trip ? ' • LEG ' + trip.tripNumber : ''}`;
       }
       updateV2Timers();
+      v3Render();
     }
 
     function updateOnPropertyHeader() {
@@ -7215,6 +7289,7 @@
 
     function updateV2Timers() {
       updateOnPropertyHeader();
+      v3TickTimers();
       const task = appState.activeTask;
       if (task) {
         const txt = formatHMS(getActiveTaskElapsedSec());
@@ -7251,6 +7326,11 @@
         if (phaseBox) phaseBox.style.display = 'none';
       }
       if (actionType === 'UNPAID_TIME') {
+        container.insertAdjacentHTML('afterbegin', `
+          <div class="rounded-2xl bg-amber-500/15 border-2 border-amber-500/70 px-4 py-3 text-sm font-black text-amber-700 dark:text-amber-300">
+            ⚠ This time is unpaid.
+          </div>
+        `);
         const phaseWrap = document.getElementById('unpaidPhaseStartBtn')?.closest('.space-y-2');
         if (phaseWrap) phaseWrap.style.display = 'none';
       }
@@ -7552,6 +7632,910 @@
     }
 
     // =========================================================================
+    // VERSION 3.0 — SINGLE-SCREEN HOME, SIDE DRAWER, ACTIONS SHEET & UNDO
+    //
+    // Layout only: every action still goes through the Version 2.0 workflow
+    // rules (STATE_ALLOWED_ACTIONS, openActionForm, endActiveTask).
+    // =========================================================================
+    var v3CurrentView = 'home';
+    var v3SheetOpen = false;
+    var v3DrawerOpen = false;
+    var v3DetailsOpen = false;
+    var v3SavePopOpen = false;
+    var v3ActLockUntil = 0;
+    var v3Undo = null;            // { snap, name, label, stamp, timer }
+    var v3UndoNoticeTimer = null;
+    var v3LastSaveAt = 0;
+    var v3SaveFailed = false;
+    var v3FileSyncedAt = 0;
+    var v3ExportStamp = -1;
+    var v3PunchConfirmed = false;
+    var v3PunchEnableTimer = null;
+    var v3HistoryPushed = false;
+    var v3IgnorePops = 0;          // history.back() calls we made ourselves
+
+    // Fixed order of actions in the sheet (the NEXT action is moved to the top).
+    const V3_SHEET_ORDER = ['ARRIVE', 'DEPART', 'PRE_TRIP', 'DELAY', 'PIT_STOP', 'NON_DRIVING', 'TRACTOR_POST_TRIP', 'UNPAID_TIME', 'PUNCH_OUT_EW'];
+    const V3_ICONS = {
+      LOGIN_SW: '🔑', PRE_TRIP: '🔍', DEPART: '↗', ARRIVE: '→', DELAY: '⏸', PIT_STOP: '🚻',
+      NON_DRIVING: '🛠', UNPAID_TIME: '🍴', TRACTOR_POST_TRIP: '📋', PUNCH_OUT_EW: '⏻', END_TASK: '■'
+    };
+    const V3_TASK_BADGE = { PRE_TRIP: 'PRE-TRIP', DELAY: 'DELAY', PIT_STOP: 'PIT STOP', NON_DRIVING: 'NON-DRIVING', UNPAID_TIME: 'UNPAID MEAL' };
+
+    function v3HM(t) { return t ? String(t).slice(0, 5) : '—'; }
+
+    function v3SessionLogs() {
+      const s = appState.session;
+      return s && s.active && s.dailyId ? getShiftLogs(s.dailyId) : [];
+    }
+
+    function v3LegsDone() {
+      const s = appState.session;
+      if (!s || !s.dailyId) return 0;
+      return (appState.trips || []).filter(t => t.dailyId === s.dailyId && t.status === 'closed').length;
+    }
+
+    function v3LastClosedTrip() {
+      const s = appState.session;
+      if (!s || !s.dailyId) return null;
+      return (appState.trips || [])
+        .filter(t => t.dailyId === s.dailyId && t.status === 'closed')
+        .sort((a, b) => Number(b.tripNumber) - Number(a.tripNumber))[0] || null;
+    }
+
+    // Tractor Post Trip logged after the most recent Arrive of this workday.
+    function v3PostTripSinceArrive() {
+      const logs = v3SessionLogs();
+      let lastArrive = -1;
+      let lastPost = -1;
+      logs.forEach((l, i) => {
+        if (l.actionType === 'ARRIVE') lastArrive = i;
+        if (l.actionType === 'TRACTOR_POST_TRIP') lastPost = i;
+      });
+      return lastPost >= 0 && lastPost > lastArrive ? logs[lastPost] : null;
+    }
+
+    function v3SameSlic(a, b) {
+      const x = normalizeSlic(a);
+      const y = normalizeSlic(b);
+      if (!x || !y) return false;
+      if (x === y) return true;
+      const dx = x.replace(/\D/g, '');
+      const dy = y.replace(/\D/g, '');
+      return dx.length >= 4 && dx === dy;
+    }
+
+    function v3ActionLabel(action, state) {
+      const s = appState.session || {};
+      switch (action) {
+        case 'LOGIN_SW': return 'LOGIN (SW)';
+        case 'PRE_TRIP':
+          if (state === 'ARRIVED') return 'Pre-Trip · Next Leg';
+          if (state === 'PRE_TRIP_DONE') return 'Pre-Trip Other Equipment';
+          return 'Start Pre-Trip';
+        case 'DEPART': return `Depart · Leg ${(Number(s.tripCounter) || 0) + 1}`;
+        case 'ARRIVE': return 'Arrive';
+        case 'DELAY': return 'Delay';
+        case 'PIT_STOP': return 'Pit Stop';
+        case 'NON_DRIVING': return 'Non-Driving Activity';
+        case 'UNPAID_TIME': return 'Unpaid Meal';
+        case 'TRACTOR_POST_TRIP': return 'Tractor Post Trip';
+        case 'PUNCH_OUT_EW': return 'Punch Out (EW)';
+        default: return (ACTION_META[action] && ACTION_META[action].title) || action;
+      }
+    }
+
+    // Primary (yellow) and optional secondary (outlined) action for the current state.
+    function v3GetPlan() {
+      const state = getOperationalState();
+      const allowed = (STATE_ALLOWED_ACTIONS[state] || []).slice();
+      const mk = (action) => ({ action, label: v3ActionLabel(action, state) });
+      let primary = null;
+      let secondary = null;
+      switch (state) {
+        case 'LOGGED_OUT': primary = mk('LOGIN_SW'); break;
+        case 'LOGGED_IN': primary = mk('PRE_TRIP'); break;
+        case 'PRE_TRIP_DONE': primary = mk('DEPART'); break;
+        case 'EN_ROUTE': primary = mk('ARRIVE'); break;
+        case 'ACTIVE_TASK':
+          primary = { action: 'END_TASK', label: getEndTaskButtonLabel(appState.activeTask).replace(' AND ', ' & ') };
+          break;
+        case 'ARRIVED': {
+          if (v3PostTripSinceArrive()) {
+            primary = mk('PUNCH_OUT_EW');
+            secondary = mk('PRE_TRIP');
+          } else {
+            // Outstation or Home Domicile: Pre-Trip is the highlighted choice.
+            primary = mk('PRE_TRIP');
+            secondary = mk('TRACTOR_POST_TRIP');
+          }
+          break;
+        }
+      }
+      if (primary && primary.action !== 'END_TASK' && !allowed.includes(primary.action) && state !== 'LOGGED_OUT') primary = null;
+      if (secondary && !allowed.includes(secondary.action)) secondary = null;
+      return { state, allowed, primary, secondary };
+    }
+
+    // ---------- Timers (SHIFT / LEG / TASK / ON PROP) ----------
+    function v3ShiftStartMs() {
+      const s = appState.session;
+      if (!s || !s.active) return NaN;
+      const loginEntry = appState.logs.find(l => l.id === s.loginEntryId);
+      const loginMs = entryTimestampMs(loginEntry);
+      // SHIFT counts from the SW (Start Work) time the driver entered at Login.
+      if (s.date && /^\d{1,2}:\d{2}/.test(s.swTime || '')) {
+        const swMs = entryTimestampMs({ date: s.date, time: s.swTime.length === 5 ? s.swTime : s.swTime.slice(0, 8) });
+        if (Number.isFinite(swMs) && swMs <= Date.now()) return swMs;
+      }
+      return Number.isFinite(loginMs) ? loginMs : Date.parse(s.loginAt);
+    }
+
+    function v3TimerSec(kind) {
+      if (kind === 'SHIFT') {
+        const ms = v3ShiftStartMs();
+        return Number.isFinite(ms) ? Math.max(0, (Date.now() - ms) / 1000) : null;
+      }
+      if (kind === 'LEG') {
+        const t = getActiveTrip();
+        if (!t) return null;
+        const ms = entryTimestampMs({ date: t.departDate, time: t.departTime });
+        return Number.isFinite(ms) ? Math.max(0, (Date.now() - ms) / 1000) : null;
+      }
+      if (kind === 'TASK') return appState.activeTask ? getActiveTaskElapsedSec() : null;
+      if (kind === 'ON PROP') {
+        const op = getLiveOnProperty();
+        return op && op.isOpen ? op.currentSec : null;
+      }
+      return null;
+    }
+
+    // [primary, secondary] timer for each state; never more than two.
+    function v3TimerPlan(state) {
+      const s = appState.session || {};
+      const legsStarted = (Number(s.tripCounter) || 0) > 0;
+      switch (state) {
+        case 'LOGGED_IN': return ['SHIFT'];
+        case 'PRE_TRIP_DONE': return legsStarted ? ['ON PROP', 'SHIFT'] : ['SHIFT'];
+        case 'EN_ROUTE': return ['LEG', 'SHIFT'];
+        case 'ARRIVED': return ['ON PROP', 'SHIFT'];
+        case 'ACTIVE_TASK':
+          if (getActiveTrip()) return ['TASK', 'LEG'];
+          return legsStarted ? ['TASK', 'ON PROP'] : ['TASK', 'SHIFT'];
+        default: return [];
+      }
+    }
+
+    function v3ClockText() {
+      return getLocalTimeStr().slice(0, 5);
+    }
+
+    function v3TimerHTML(kind, primary) {
+      if (!kind) kind = 'TIME';
+      if (kind === 'TIME') {
+        return `<span class="v3-timer ${primary ? 'v3-timer-primary' : 'v3-timer-secondary'} v3-timer-clock">
+        <span class="v3-timer-label">TIME</span><span class="v3-timer-val" data-v3t="TIME">${v3ClockText()}</span>
+      </span>`;
+      }
+      const sec = v3TimerSec(kind);
+      return `<span class="v3-timer ${primary ? 'v3-timer-primary' : 'v3-timer-secondary'}">
+        <span class="v3-timer-label">${kind}</span><span class="v3-timer-val" data-v3t="${kind}">${sec === null ? '--:--:--' : formatHMS(sec)}</span>
+      </span>`;
+    }
+
+    function v3TickTimers() {
+      const cache = {};
+      document.querySelectorAll('[data-v3t]').forEach(el => {
+        const kind = el.dataset.v3t;
+        if (kind === 'TIME') { el.textContent = v3ClockText(); return; }
+        if (!(kind in cache)) cache[kind] = v3TimerSec(kind);
+        el.textContent = cache[kind] === null ? '--:--:--' : formatHMS(cache[kind]);
+      });
+      v3UpdateHeaderIcons();
+    }
+
+    // ---------- Status strip ----------
+    function v3BadgeHTML(state) {
+      const trip = getActiveTrip();
+      const task = appState.activeTask;
+      if (state === 'LOGGED_OUT') return '<span class="v3-badge v3-badge-off">Off Duty</span>';
+      if (state === 'ACTIVE_TASK') {
+        const name = V3_TASK_BADGE[task && task.actionType] || 'TASK';
+        return `<span class="v3-badge v3-badge-task">${escapeHtml(name)}${trip ? ' · Leg ' + escapeHtml(trip.tripNumber) : ''}</span>`;
+      }
+      if (state === 'EN_ROUTE') return `<span class="v3-badge">En Route · Leg ${escapeHtml(trip ? trip.tripNumber : '')}</span>`;
+      if (state === 'ARRIVED') {
+        const last = v3LastClosedTrip();
+        return `<span class="v3-badge">Arrived${last ? ' · Leg ' + escapeHtml(last.tripNumber) : ''}</span>`;
+      }
+      if (state === 'PRE_TRIP_DONE') return '<span class="v3-badge">Pre-Trip Done</span>';
+      return '<span class="v3-badge">Logged In</span>';
+    }
+
+    function v3StaleShiftBanner() {
+      const s = appState.session;
+      if (!s || !s.active || !s.date || s.date === getLocalDateStr()) return '';
+      const shiftSec = v3TimerSec('SHIFT');
+      if (shiftSec === null || shiftSec < 14 * 3600) return '';
+      try { if (sessionStorage.getItem('v3_stale_ok_' + s.dailyId)) return ''; } catch (e) {}
+      const md = `${s.date.slice(5, 7)}/${s.date.slice(8, 10)}`;
+      return `
+        <div class="v3-banner" onclick="event.stopPropagation()">
+          <span class="flex-1 min-w-[150px]">⚠ Shift from ${escapeHtml(md)} still open</span>
+          <button type="button" onclick="event.stopPropagation(); v3Act('PUNCH_OUT_EW')" class="bg-[#FFB400] text-black">Punch Out</button>
+          <button type="button" onclick="event.stopPropagation(); v3DismissStale()" class="border border-[#FFB400]/60">Continue</button>
+        </div>`;
+    }
+
+    function v3DismissStale() {
+      const s = appState.session;
+      try { if (s && s.dailyId) sessionStorage.setItem('v3_stale_ok_' + s.dailyId, '1'); } catch (e) {}
+      v3Render();
+    }
+
+    function v3RenderStrip(plan) {
+      const el = document.getElementById('v3Strip');
+      if (!el) return;
+      const state = plan.state;
+      const s = appState.session || createDefaultSession();
+      const trip = getActiveTrip();
+      const task = appState.activeTask;
+      const eq = appState.activeEquipment || {};
+      const timers = v3TimerPlan(state);
+
+      if (state === 'LOGGED_OUT') {
+        const savedDom = loadHomeDomicileDefault();
+        const lastRec = s.dailyId ? appState.dailyRecords[s.dailyId] : null;
+        el.innerHTML = `
+          <div class="v3-strip" style="cursor:default">
+            <div class="v3-strip-row1">${v3BadgeHTML(state)}<span class="text-[13px] font-mono font-bold text-white/60">${escapeHtml(getLocalDateStr())}</span></div>
+            <div class="v3-strip-row2"><span class="v3-tractor-dim">Not logged in</span>${v3TimerHTML('TIME', true)}</div>
+            <div class="v3-strip-row3"><span class="v3-line3">${savedDom ? 'Home Domicile ' + escapeHtml(savedDom) : 'Tap LOGIN (SW) to start your workday'}</span></div>
+            <div class="v3-strip-row4"><span class="v3-line4">${lastRec ? `Last workday: ${escapeHtml(lastRec.dailyId)} · ${Number(lastRec.tripCount) || 0} leg(s)${lastRec.punchOutTime ? ' · EW ' + escapeHtml(v3HM(lastRec.punchOutTime)) : ''}` : 'No workday in progress'}</span></div>
+          </div>`;
+        return;
+      }
+
+      if (v3SheetOpen) {
+        el.innerHTML = `
+          <div class="v3-strip v3-strip-compact" onclick="v3CloseSheet()">
+            ${v3BadgeHTML(state)}
+            <span class="flex-1 font-black text-white whitespace-nowrap">${eq.tractorId ? escapeHtml(eq.tractorId) : 'No tractor'}</span>
+            ${v3TimerHTML(timers[0], true)}
+          </div>`;
+        return;
+      }
+
+      const legsDone = v3LegsDone();
+      const dom = s.homeDomicile || '';
+      let line3 = '';
+      let meta = '';
+      if (trip) {
+        line3 = `→ ${escapeHtml(trip.destSlic || '—')} · Dep ${escapeHtml(v3HM(trip.departTime))}`;
+        const ret = trip.returnDestination || dom;
+        meta = `Return ${escapeHtml(ret || '—')}${dom && !v3SameSlic(dom, ret) ? ' · Home ' + escapeHtml(dom) : ''}`;
+      } else {
+        if (state === 'ARRIVED') {
+          const last = v3LastClosedTrip();
+          line3 = last ? `At ${escapeHtml(last.arrivalSlic || last.destSlic || '—')} · Arr ${escapeHtml(v3HM(last.arriveTime))}` : 'Arrived';
+        } else if (state === 'ACTIVE_TASK') {
+          line3 = `Started ${escapeHtml(v3HM(task && task.startTime))}${task && task.reason ? ' · ' + escapeHtml(String(task.reason).replace(/\s*\(Start\)\s*$/, '')) : ''}`;
+        } else if (state === 'PRE_TRIP_DONE') {
+          line3 = `Ready for Leg ${(Number(s.tripCounter) || 0) + 1}`;
+        } else {
+          line3 = 'Pre-Trip next';
+        }
+        meta = `Home ${escapeHtml(dom || '—')}`;
+      }
+      meta += ` · SW ${escapeHtml(v3HM(s.swTime))} · Legs ${legsDone}`;
+
+      const premiumTrip = trip && trip.premiumServicePay ? trip : null;
+      el.innerHTML = `
+        <div class="v3-strip" role="button" tabindex="0" aria-expanded="${v3DetailsOpen}" aria-label="Shift status. Tap for shift details."
+          onclick="v3ToggleDetails()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();v3ToggleDetails();}">
+          <div class="v3-strip-row1">
+            ${v3BadgeHTML(state)}
+            ${premiumTrip ? '<span class="v3-chip-premium">★ PREMIUM</span>' : ''}
+          </div>
+          <div class="v3-strip-row2">
+            ${eq.tractorId ? `<span class="v3-tractor">Tractor ${escapeHtml(eq.tractorId)}</span>` : '<span class="v3-tractor-dim">No tractor yet</span>'}
+            ${v3TimerHTML(timers[0], true)}
+          </div>
+          <div class="v3-strip-row3">
+            <span class="v3-line3">${line3}</span>
+            ${v3TimerHTML(timers[1], false)}
+          </div>
+          <div class="v3-strip-row4">
+            <span class="v3-line4">${meta}</span>
+            <span aria-hidden="true" class="text-[#FFB400] text-base leading-none">${v3DetailsOpen ? '⌃' : '⌄'}</span>
+          </div>
+          ${v3StaleShiftBanner()}
+        </div>`;
+    }
+
+    // ---------- Primary action ----------
+    function v3RenderPrimary(plan) {
+      const el = document.getElementById('v3PrimaryArea');
+      if (!el) return;
+      const p = plan.primary;
+      if (!p) { el.innerHTML = ''; return; }
+      let inner;
+      if (p.action === 'END_TASK') {
+        inner = `<span>${escapeHtml(p.label)}</span><span class="v3-btn-sub" data-v3t="TASK">${formatHMS(getActiveTaskElapsedSec())}</span>`;
+      } else {
+        inner = `<span aria-hidden="true">${V3_ICONS[p.action] || '→'}</span><span>${escapeHtml(p.label)}</span>`;
+      }
+      const isTask = p.action === 'END_TASK';
+      el.innerHTML = `
+        <div class="v3-next-label">${isTask ? 'IN PROGRESS' : 'NEXT'}</div>
+        <button type="button" class="v3-btn-yellow v3-btn-primary ${isTask ? 'flex-col !gap-0 py-2' : ''}" onclick="v3Act('${p.action}')">${inner}</button>
+        ${plan.secondary ? `<button type="button" class="v3-btn-outline mt-3" onclick="v3Act('${plan.secondary.action}')"><span aria-hidden="true">${V3_ICONS[plan.secondary.action] || ''}</span><span>${escapeHtml(plan.secondary.label)}</span></button>` : ''}`;
+    }
+
+    // ---------- Actions bottom sheet ----------
+    function v3SheetContext(plan) {
+      const trip = getActiveTrip();
+      const s = appState.session || {};
+      switch (plan.state) {
+        case 'EN_ROUTE': return `Leg ${trip ? trip.tripNumber : ''}`;
+        case 'ARRIVED': {
+          const last = v3LastClosedTrip();
+          return last && (last.arrivalSlic || last.destSlic) ? `Arrived ${last.arrivalSlic || last.destSlic}` : 'Arrived';
+        }
+        case 'PRE_TRIP_DONE': return `Ready · Leg ${(Number(s.tripCounter) || 0) + 1}`;
+        case 'ACTIVE_TASK': return getTaskDisplayName(appState.activeTask);
+        default: return 'Logged In';
+      }
+    }
+
+    function v3LastEntry() {
+      const logs = v3SessionLogs();
+      return logs.length ? logs[logs.length - 1] : (appState.logs[appState.logs.length - 1] || null);
+    }
+
+    function v3RenderSheet(plan) {
+      const sheet = document.getElementById('v3Sheet');
+      const body = document.getElementById('v3SheetBody');
+      if (!sheet || !body) return;
+      const show = v3CurrentView === 'home' && plan.state !== 'LOGGED_OUT';
+      document.body.classList.toggle('v3-has-peek', show);
+      if (!show) {
+        if (v3SheetOpen) v3CloseSheet();
+        sheet.classList.add('hidden');
+        return;
+      }
+      sheet.classList.remove('hidden');
+      sheet.classList.toggle('v3-open', v3SheetOpen);
+      document.getElementById('v3Peek').setAttribute('aria-expanded', String(v3SheetOpen));
+      document.getElementById('v3PeekChevron').textContent = v3SheetOpen ? '▼' : '▲';
+
+      const peekText = document.getElementById('v3PeekText');
+      const isTask = plan.state === 'ACTIVE_TASK';
+      const primaryAction = plan.primary ? plan.primary.action : null;
+      const others = plan.allowed.filter(a => a !== primaryAction);
+      if (v3SheetOpen) {
+        peekText.textContent = `ACTIONS · ${v3SheetContext(plan)}`;
+      } else if (isTask) {
+        peekText.textContent = `🔒 End ${getTaskDisplayName(appState.activeTask)} to unlock`;
+      } else {
+        peekText.textContent = `More actions (${others.length})`;
+      }
+
+      const postDone = v3PostTripSinceArrive();
+      const btn = (action, isNext) => {
+        let tag = '';
+        if (isNext) tag = '<span class="v3-sb-tag">NEXT</span>';
+        else if (action === 'UNPAID_TIME') tag = '<span class="v3-sb-tag text-[#FF9F1C]">UNPAID</span>';
+        else if (action === 'TRACTOR_POST_TRIP' && postDone) tag = `<span class="v3-sb-tag text-[#3DDC84]">✓ ${escapeHtml(v3HM(postDone.time))}</span>`;
+        return `<button type="button" class="v3-sheet-btn ${isNext ? 'v3-is-next' : ''}" onclick="v3Act('${action}')">
+          <span class="v3-sb-icon" aria-hidden="true">${V3_ICONS[action] || '•'}</span>
+          <span class="v3-sb-label">${escapeHtml(v3ActionLabel(action, plan.state))}</span>${tag}
+        </button>`;
+      };
+
+      let list = '';
+      if (isTask) {
+        list = `
+          <button type="button" class="v3-sheet-btn v3-is-next" onclick="v3Act('END_TASK')">
+            <span class="v3-sb-icon" aria-hidden="true">■</span>
+            <span class="v3-sb-label">${escapeHtml(plan.primary.label)}</span>
+            <span class="v3-sb-tag font-mono" data-v3t="TASK">${formatHMS(getActiveTaskElapsedSec())}</span>
+          </button>
+          <p class="v3-sheet-lock">Other actions unlock when this task ends.</p>`;
+      } else {
+        const ordered = V3_SHEET_ORDER.filter(a => plan.allowed.includes(a));
+        const main = ordered.filter(a => a !== 'PUNCH_OUT_EW');
+        if (primaryAction && primaryAction !== 'PUNCH_OUT_EW' && main.includes(primaryAction)) {
+          main.splice(main.indexOf(primaryAction), 1);
+          main.unshift(primaryAction);
+        }
+        list = main.map(a => btn(a, a === primaryAction)).join('');
+        if (ordered.includes('PUNCH_OUT_EW')) {
+          list += `<div class="v3-sheet-divider">END OF DAY</div>${btn('PUNCH_OUT_EW', primaryAction === 'PUNCH_OUT_EW')}`;
+        }
+      }
+
+      const last = v3LastEntry();
+      const lastLine = last ? `
+        <div class="v3-sheet-last">
+          <span class="truncate">Last: ${escapeHtml(last.stepLabel || (ACTION_META[last.actionType] && ACTION_META[last.actionType].title) || last.actionType)} ${escapeHtml(v3HM(last.time))}</span>
+          <button type="button" onclick="v3EditLast()">Edit</button>
+        </div>` : '';
+
+      body.innerHTML = `
+        <div class="v3-sheet-list">${list}${lastLine}</div>
+        <div class="v3-sheet-footer">
+          <button type="button" class="v3-btn-outline v3-btn-small" onclick="v3CloseSheet(); linkBackgroundBackupFile()">⟳ Sync File</button>
+          <button type="button" class="v3-btn-outline v3-btn-small" onclick="v3CloseSheet(); exportLogsJSON()">⇩ Export JSON</button>
+        </div>`;
+    }
+
+    function v3EditLast() {
+      const last = v3LastEntry();
+      v3CloseSheet();
+      if (last) openEditEntry(last.id);
+    }
+
+    // ---------- Shift Details (tap the strip) ----------
+    function v3RenderDetails() {
+      const el = document.getElementById('v3Details');
+      if (!el || !v3DetailsOpen) return;
+      const s = appState.session || createDefaultSession();
+      const eq = appState.activeEquipment || {};
+      const trip = getActiveTrip();
+      const op = getLiveOnProperty();
+      const trailers = (eq.trailers || []).filter(t => t && t.id);
+      const rows = [
+        ['Daily ID', s.dailyId || '—'],
+        ['Job #', s.jobNumber || '—'],
+        ['Home Domicile', s.homeDomicile || '—'],
+        ['SW', v3HM(s.swTime)],
+        ['Tractor', eq.tractorId || '—'],
+        ['Trailers', trailers.length ? trailers.map(t => `#${t.id} ${t.position || 'Single'}${t.currentSlic ? ' @' + t.currentSlic : ''}`).join(', ') : 'None (bobtail)'],
+        ['Dolly', eq.dollyId || '—']
+      ];
+      if (trip) {
+        rows.push(['Leg', `${trip.tripNumber} · → ${trip.destSlic || '—'} · Return ${trip.returnDestination || '—'}`]);
+        rows.push(['Depart odometer', trip.departOdometer !== null && trip.departOdometer !== undefined ? Number(trip.departOdometer).toLocaleString() : '—']);
+        if (trip.premiumServicePay) rows.push(['Premium Service Pay', trip.premiumServiceConfig || 'Yes']);
+      }
+      rows.push(['On Property (shift)', op ? formatDurationHuman(op.totalSec) : '—']);
+      rows.push(['Last GPS fix', currentGPS.fixAt ? `${getLocalTimeStr(new Date(currentGPS.fixAt)).slice(0, 5)} · ±${currentGPS.accuracy}m` : (currentGPS.status === 'error' ? 'Unavailable' : 'Waiting…')]);
+      el.innerHTML = `
+        <div class="flex items-center justify-between px-4 pt-3">
+          <span class="text-[11px] font-black tracking-[0.16em] text-white/50">SHIFT DETAILS</span>
+        </div>
+        <dl class="v3-details-grid">${rows.map(([k, v]) => `<dt>${escapeHtml(k)}</dt><dd>${escapeHtml(v)}</dd>`).join('')}</dl>
+        <div class="grid grid-cols-2 gap-3 px-4 pb-3">
+          ${s.loginEntryId ? '<button type="button" class="v3-btn-outline v3-btn-small" onclick="v3CloseDetails(); openEditEntry(appState.session.loginEntryId)">Edit Login</button>' : '<span></span>'}
+          <button type="button" class="v3-btn-outline v3-btn-small" onclick="v3CloseDetails(); openDayTimeline()">View Timeline</button>
+        </div>
+        <button type="button" onclick="v3CloseDetails()" class="w-full h-12 border-t border-[#2A2A2D] text-[#FFB400] font-black tracking-wider">CLOSE ⌃</button>`;
+      const strip = document.getElementById('v3Strip');
+      const top = strip ? Math.max(strip.getBoundingClientRect().bottom + 6, 60) : 120;
+      el.style.top = `${top}px`;
+      const scrim = document.getElementById('v3DetailsScrim');
+      if (scrim) scrim.style.top = `${top - 6}px`;
+    }
+
+    function v3ToggleDetails() { v3DetailsOpen ? v3CloseDetails() : v3OpenDetails(); }
+
+    function v3OpenDetails() {
+      if (getOperationalState() === 'LOGGED_OUT') return;
+      v3CloseSheet(true);
+      v3DetailsOpen = true;
+      document.getElementById('v3Details').classList.remove('hidden');
+      document.getElementById('v3DetailsScrim').classList.remove('hidden');
+      v3PushHistory();
+      v3Render();
+    }
+
+    function v3CloseDetails(fromHistory) {
+      if (!v3DetailsOpen) return;
+      v3DetailsOpen = false;
+      document.getElementById('v3Details').classList.add('hidden');
+      document.getElementById('v3DetailsScrim').classList.add('hidden');
+      if (!fromHistory) v3PopHistory();
+      v3Render();
+    }
+
+    // ---------- Sheet open/close ----------
+    function v3ToggleSheet() { v3SheetOpen ? v3CloseSheet() : v3OpenSheet(); }
+
+    function v3OpenSheet() {
+      if (v3CurrentView !== 'home' || getOperationalState() === 'LOGGED_OUT') return;
+      if (v3DetailsOpen) v3CloseDetails(true);
+      v3SheetOpen = true;
+      document.getElementById('v3SheetScrim').classList.remove('hidden');
+      v3PushHistory();
+      v3Render();
+    }
+
+    function v3CloseSheet(fromHistory) {
+      if (!v3SheetOpen) return;
+      v3SheetOpen = false;
+      document.getElementById('v3SheetScrim').classList.add('hidden');
+      if (fromHistory !== true) v3PopHistory();
+      v3Render();
+    }
+
+    // ---------- Drawer ----------
+    function v3TodayMiles() {
+      const todayStr = getLocalDateStr();
+      return appState.logs.filter(l => l.date === todayStr).reduce((sum, l) => sum + (Number(l.legMiles) || 0), 0);
+    }
+
+    function v3RenderDrawer(plan) {
+      const head = document.getElementById('v3DrawerHead');
+      if (!head) return;
+      const eq = appState.activeEquipment || {};
+      const trip = getActiveTrip();
+      const timers = v3TimerPlan(plan.state);
+      head.innerHTML = `
+        <div class="flex items-center gap-3">
+          <svg viewBox="0 0 200 230" class="w-9 h-10 shrink-0" aria-hidden="true"><path d="M100 6c30 20 60 28 92 30v76c0 56-40 92-92 112C48 204 8 168 8 112V36c32-2 62-10 92-30z" fill="#FFB400"/><path d="M70 62h74l-8 26H98v20h32l-7 24H98v44H70z" fill="#fff"/></svg>
+          <div class="min-w-0">
+            <div class="text-[17px] font-black text-white">Feeder Daily Log</div>
+            <div class="text-[13px] text-white/60 truncate">${eq.tractorId ? 'Tractor ' + escapeHtml(eq.tractorId) : 'No tractor'}${trip ? ' · Leg ' + escapeHtml(trip.tripNumber) : ''}</div>
+          </div>
+        </div>
+        <div class="mt-3 flex items-center justify-between gap-2">${v3BadgeHTML(plan.state)}${v3TimerHTML(timers[0], true)}</div>`;
+      const miles = document.getElementById('v3DrawerMiles');
+      if (miles) miles.textContent = `${v3TodayMiles().toLocaleString()} mi`;
+      const sync = document.getElementById('v3DrawerSyncStatus');
+      if (sync) {
+        if (linkedBackupFileHandle && v3FileSyncedAt) sync.textContent = `✓ ${getLocalTimeStr(new Date(v3FileSyncedAt)).slice(0, 5)}`;
+        else sync.textContent = typeof window.showSaveFilePicker === 'function' ? 'Not linked' : 'Not supported here';
+      }
+      const activeKey = { home: 'home', log: 'log', timeline: 'timeline', pay: 'pay' }[v3CurrentView] || '';
+      document.querySelectorAll('[data-v3nav]').forEach(b => b.classList.toggle('v3-active', b.dataset.v3nav === activeKey));
+    }
+
+    function v3OpenDrawer() {
+      v3CloseSavePopover(true);
+      if (v3DetailsOpen) v3CloseDetails(true);
+      if (v3SheetOpen) v3CloseSheet(true);
+      v3DrawerOpen = true;
+      v3RenderDrawer(v3GetPlan());
+      const d = document.getElementById('v3Drawer');
+      d.classList.add('v3-open');
+      d.setAttribute('aria-hidden', 'false');
+      document.getElementById('v3DrawerScrim').classList.remove('hidden');
+      v3PushHistory();
+      v3UpdateWatermark();
+    }
+
+    function v3CloseDrawer(fromHistory) {
+      if (!v3DrawerOpen) return;
+      v3DrawerOpen = false;
+      const d = document.getElementById('v3Drawer');
+      d.classList.remove('v3-open');
+      d.setAttribute('aria-hidden', 'true');
+      document.getElementById('v3DrawerScrim').classList.add('hidden');
+      if (fromHistory !== true) v3PopHistory();
+      v3UpdateWatermark();
+    }
+
+    function v3Nav(target) {
+      if (target === 'workflow') {
+        // Open the sheet first so the drawer's history entry is reused by the sheet.
+        v3DrawerOpen = false;
+        document.getElementById('v3Drawer').classList.remove('v3-open');
+        document.getElementById('v3Drawer').setAttribute('aria-hidden', 'true');
+        document.getElementById('v3DrawerScrim').classList.add('hidden');
+        if (v3CurrentView !== 'home') switchView('home');
+        if (getOperationalState() === 'LOGGED_OUT') {
+          v3PopHistory();
+          showToast('Tap LOGIN (SW) to start your workday.', 'info');
+          return;
+        }
+        v3OpenSheet();
+        return;
+      }
+      v3CloseDrawer();
+      if (target === 'home') switchView('home');
+      else if (target === 'log') switchView('log');
+      else if (target === 'timeline') openDayTimeline();
+      else if (target === 'pay') openDailyPay();
+    }
+
+    // ---------- Android back button closes overlays ----------
+    function v3AnyOverlayOpen() { return v3SheetOpen || v3DrawerOpen || v3DetailsOpen || v3SavePopOpen; }
+
+    function v3PushHistory() {
+      if (v3HistoryPushed) return;
+      try { history.pushState({ v3overlay: true }, ''); v3HistoryPushed = true; } catch (e) {}
+    }
+
+    function v3PopHistory() {
+      if (!v3HistoryPushed || v3AnyOverlayOpen()) return;
+      v3HistoryPushed = false;
+      try { if (history.state && history.state.v3overlay) { v3IgnorePops++; history.back(); } } catch (e) {}
+    }
+
+    window.addEventListener('popstate', () => {
+      if (v3IgnorePops > 0) { v3IgnorePops--; return; }
+      if (!v3HistoryPushed) return;
+      v3HistoryPushed = false;
+      v3CloseSheet(true);
+      v3CloseDrawer(true);
+      v3CloseDetails(true);
+      v3CloseSavePopover(true);
+    });
+
+    // ---------- Header icons ----------
+    function v3GpsLevel() {
+      if (currentGPS.status === 'error' || currentGPS.status === 'unsupported') return currentGPS.lat ? 'amber' : 'red';
+      if (currentGPS.status === 'ready' && currentGPS.fixAt) {
+        const fresh = Date.now() - currentGPS.fixAt < 120000;
+        return fresh && Number(currentGPS.accuracy) <= 100 ? 'green' : 'amber';
+      }
+      return 'amber';
+    }
+
+    function v3SaveLevel() {
+      if (v3SaveFailed) return 'red';
+      if (linkedBackupFileHandle && v3FileSyncedAt) return 'green';
+      if (v3ExportStamp === lastStateSaveStamp) return 'green';
+      return 'amber';
+    }
+
+    function v3UpdateHeaderIcons() {
+      const g = document.getElementById('v3GpsDot');
+      const sv = document.getElementById('v3SaveDot');
+      const gl = v3GpsLevel();
+      const sl = v3SaveLevel();
+      if (g && !g.classList.contains('v3-dot-' + gl)) g.className = `v3-dot v3-dot-${gl}`;
+      if (sv && !sv.classList.contains('v3-dot-' + sl)) sv.className = `v3-dot v3-dot-${sl}`;
+      const gb = document.getElementById('v3GpsBtn');
+      if (gb) gb.setAttribute('aria-label', { green: 'GPS fix is fresh', amber: 'GPS fix is old or weak', red: 'GPS unavailable' }[gl] + '. Tap to refresh.');
+      const sb = document.getElementById('v3SaveBtn');
+      if (sb) sb.setAttribute('aria-label', { green: 'Saved and backed up', amber: 'Saved on this phone, backup not up to date', red: 'Save failed' }[sl] + '. Tap for backup options.');
+    }
+
+    function v3TapGps() { refreshGPS(true); }
+
+    function v3RenderSavePopover() {
+      const el = document.getElementById('v3SavePop');
+      if (!el) return;
+      const lvl = v3SaveLevel();
+      const savedLine = v3SaveFailed
+        ? '<div class="v3-warn">⚠ Save failed — phone storage is full or blocked. Export JSON now.</div>'
+        : `<div class="text-[15px] font-bold text-white">✓ Saved on this phone${v3LastSaveAt ? ' · ' + getLocalTimeStr(new Date(v3LastSaveAt)) : ''}</div>`;
+      let fileLine;
+      if (linkedBackupFileHandle) {
+        fileLine = `Backup file: <strong class="text-white">${escapeHtml(linkedBackupFileName)}</strong>${v3FileSyncedAt ? ' · synced ' + getLocalTimeStr(new Date(v3FileSyncedAt)).slice(0, 5) : ''}`;
+      } else if (typeof window.showSaveFilePicker === 'function') {
+        fileLine = 'Backup file: not linked. Tap Sync File to keep a live copy.';
+      } else {
+        fileLine = `Sync File isn't supported in this browser.${appState.autoBackupOnPunchOut ? ' A JSON backup downloads automatically at Punch Out.' : ' Use Export JSON to save a copy.'}`;
+      }
+      el.innerHTML = `
+        <div class="space-y-2">
+          ${savedLine}
+          <div class="text-[13px] text-white/65">${fileLine}</div>
+          ${lvl === 'green' && !linkedBackupFileHandle ? '<div class="text-[13px] text-[#3DDC84]">JSON exported since the last change.</div>' : ''}
+          <div class="grid grid-cols-2 gap-2 pt-2">
+            <button type="button" class="v3-btn-outline v3-btn-small" onclick="v3CloseSavePopover(); linkBackgroundBackupFile()">⟳ Sync File</button>
+            <button type="button" class="v3-btn-outline v3-btn-small" onclick="v3CloseSavePopover(); exportLogsJSON()">⇩ Export JSON</button>
+          </div>
+        </div>`;
+    }
+
+    function v3ToggleSavePopover() {
+      if (v3SavePopOpen) { v3CloseSavePopover(); return; }
+      if (v3SheetOpen) v3CloseSheet(true);
+      if (v3DetailsOpen) v3CloseDetails(true);
+      v3SavePopOpen = true;
+      v3RenderSavePopover();
+      document.getElementById('v3SavePop').classList.remove('hidden');
+      document.getElementById('v3SavePopScrim').classList.remove('hidden');
+      v3PushHistory();
+    }
+
+    function v3CloseSavePopover(fromHistory) {
+      if (!v3SavePopOpen) return;
+      v3SavePopOpen = false;
+      document.getElementById('v3SavePop').classList.add('hidden');
+      document.getElementById('v3SavePopScrim').classList.add('hidden');
+      if (fromHistory !== true) v3PopHistory();
+    }
+
+    // ---------- Watermark ----------
+    function v3UpdateWatermark() {
+      const wm = document.getElementById('v3Watermark');
+      const mid = document.getElementById('v3Mid');
+      if (!wm || !mid) return;
+      const tooSmall = mid.clientHeight < 200;
+      const off = tooSmall || v3SheetOpen || v3DetailsOpen || v3DrawerOpen || Boolean(v3Undo);
+      wm.classList.toggle('v3-wm-off', off);
+      wm.classList.toggle('v3-wm-idle', getOperationalState() === 'LOGGED_OUT');
+    }
+
+    // ---------- Actions ----------
+    function v3Act(action) {
+      const now = Date.now();
+      if (now < v3ActLockUntil) return;      // double-tap guard
+      v3ActLockUntil = now + 500;
+      if (v3SheetOpen) v3CloseSheet();
+      if (v3DetailsOpen) v3CloseDetails();
+      if (v3DrawerOpen) v3CloseDrawer();
+      if (action === 'END_TASK') endActiveTask();
+      else openActionForm(action);
+    }
+
+    // ---------- Undo ----------
+    function v3Snapshot() {
+      try { return JSON.stringify(appState); } catch (e) { return null; }
+    }
+
+    function v3ClearUndo() {
+      if (v3Undo && v3Undo.timer) clearTimeout(v3Undo.timer);
+      v3Undo = null;
+      const slot = document.getElementById('v3UndoSlot');
+      if (slot) slot.innerHTML = '';
+      v3UpdateWatermark();
+    }
+
+    function v3OfferUndo(snap, name, label) {
+      try { if (navigator.vibrate) navigator.vibrate(15); } catch (e) {}
+      if (!snap) { showToast(label, 'success'); return; }
+      v3ClearUndo();
+      if (v3UndoNoticeTimer) { clearTimeout(v3UndoNoticeTimer); v3UndoNoticeTimer = null; }
+      v3Undo = { snap, name, label, stamp: lastStateSaveStamp, timer: setTimeout(v3ClearUndo, 10000) };
+      const slot = document.getElementById('v3UndoSlot');
+      if (slot) {
+        slot.innerHTML = `
+          <div class="v3-undo" role="status">
+            <div class="v3-undo-row">
+              <span class="text-[#3DDC84] text-xl font-black" aria-hidden="true">✓</span>
+              <span class="v3-undo-text">${escapeHtml(label)}</span>
+              <button type="button" class="v3-undo-btn" onclick="v3DoUndo()">UNDO</button>
+            </div>
+            <div class="v3-undo-bar" style="animation-duration:10s"></div>
+          </div>`;
+      }
+      v3UpdateWatermark();
+    }
+
+    function v3DoUndo() {
+      if (!v3Undo) return;
+      const { snap, name, stamp } = v3Undo;
+      v3ClearUndo();
+      if (stamp !== lastStateSaveStamp) {
+        showToast("Can't undo — the log changed since. Use Edit in the Daily Log.", 'error');
+        return;
+      }
+      try {
+        appState = sanitizeState(JSON.parse(snap));
+      } catch (e) {
+        showToast('Undo failed. Use Edit in the Daily Log.', 'error');
+        return;
+      }
+      saveState();
+      switchView('home');
+      const slot = document.getElementById('v3UndoSlot');
+      if (slot) {
+        slot.innerHTML = `<div class="v3-undo"><div class="v3-undo-row"><span class="v3-undo-text">↺ ${escapeHtml(name)} undone</span></div></div>`;
+        v3UndoNoticeTimer = setTimeout(() => { v3UndoNoticeTimer = null; if (!v3Undo) slot.innerHTML = ''; v3UpdateWatermark(); }, 3000);
+      }
+    }
+
+    // ---------- Punch Out confirmation ----------
+    function v3OpenPunchConfirm(timeVal) {
+      const s = appState.session || {};
+      const op = getLiveOnProperty();
+      const legs = (appState.trips || []).filter(t => t.dailyId === s.dailyId).length;
+      const noPostTrip = !v3PostTripSinceArrive();
+      document.getElementById('v3PunchTitle').textContent = `Punch Out at ${v3HM(timeVal)}?`;
+      document.getElementById('v3PunchBody').innerHTML = `
+        <p>Ends workday <strong class="text-white font-mono">${escapeHtml(s.dailyId || '')}</strong> · ${legs} leg${legs === 1 ? '' : 's'}${op ? ' · On Prop ' + escapeHtml(formatDurationHuman(op.totalSec)) : ''}</p>
+        ${noPostTrip ? '<div class="v3-warn">⚠ No Tractor Post Trip logged since the last Arrive.</div>' : ''}
+        ${v3SaveFailed || (linkedBackupFileHandle && !v3FileSyncedAt) ? '<div class="v3-warn">⚠ Backup is not up to date.</div>' : ''}
+        ${appState.autoBackupOnPunchOut ? '<div class="v3-note">A JSON backup downloads automatically.</div>' : ''}
+        <p class="text-[13px] text-white/55">Punch Out can't be undone. Fix mistakes later with Edit in the Daily Log.</p>`;
+      const modal = document.getElementById('v3PunchModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      const accept = document.getElementById('v3PunchAcceptBtn');
+      accept.disabled = true;
+      if (v3PunchEnableTimer) clearTimeout(v3PunchEnableTimer);
+      v3PunchEnableTimer = setTimeout(() => { accept.disabled = false; }, 500);
+      try { document.getElementById('v3PunchCancelBtn').focus(); } catch (e) {}
+    }
+
+    function v3HidePunchModal() {
+      const modal = document.getElementById('v3PunchModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      if (v3PunchEnableTimer) { clearTimeout(v3PunchEnableTimer); v3PunchEnableTimer = null; }
+    }
+
+    function v3CancelPunchOut() {
+      v3PunchConfirmed = false;
+      v3HidePunchModal();
+    }
+
+    function v3AcceptPunchOut() {
+      if (document.getElementById('v3PunchAcceptBtn').disabled) return;
+      v3HidePunchModal();
+      v3PunchConfirmed = true;
+      const form = document.getElementById('workflowForm');
+      if (form && typeof form.requestSubmit === 'function') form.requestSubmit();
+      else submitWorkflowAction({ preventDefault() {} });
+    }
+
+    // ---------- View changes & master render ----------
+    function v3AfterViewChange(viewName) {
+      v3CurrentView = viewName;
+      document.body.classList.toggle('v3-on-home', viewName === 'home');
+      const menuBtn = document.getElementById('v3MenuBtn');
+      if (menuBtn) menuBtn.classList.toggle('hidden', viewName !== 'home');
+      const title = document.getElementById('v3TopTitle');
+      if (title) {
+        const formTitle = document.getElementById('formTitle');
+        title.textContent = {
+          home: 'Feeder Daily Log', log: 'Daily Log', timeline: 'Timeline', pay: 'Daily Pay',
+          form: formTitle ? formTitle.textContent : 'Feeder Daily Log'
+        }[viewName] || 'Feeder Daily Log';
+      }
+      if (viewName !== 'home') {
+        if (v3SheetOpen) v3CloseSheet();
+        if (v3DetailsOpen) v3CloseDetails();
+      }
+      if (v3DrawerOpen) v3CloseDrawer();
+      v3Render();
+    }
+
+    function v3RenderMiniBar(plan) {
+      const el = document.getElementById('v3MiniBar');
+      if (!el) return;
+      const show = v3CurrentView !== 'home';
+      document.body.classList.toggle('v3-has-minibar', show);
+      el.classList.toggle('hidden', !show);
+      if (!show) return;
+      const eq = appState.activeEquipment || {};
+      const loggedOut = plan.state === 'LOGGED_OUT';
+      const timers = v3TimerPlan(plan.state);
+      const who = loggedOut ? 'Not logged in' : (eq.tractorId ? 'Tractor ' + eq.tractorId : 'No tractor');
+      el.innerHTML = `
+        <div class="max-w-3xl mx-auto h-12 px-3 flex items-center gap-2">
+          ${v3BadgeHTML(plan.state)}
+          <span class="flex-1 min-w-0 truncate font-black text-white text-[15px]">${escapeHtml(who)}</span>
+          ${v3TimerHTML(loggedOut ? 'TIME' : timers[0], true)}
+        </div>`;
+    }
+
+    function v3Render() {
+      try {
+        const plan = v3GetPlan();
+        v3RenderMiniBar(plan);
+        v3RenderStrip(plan);
+        v3RenderPrimary(plan);
+        v3RenderSheet(plan);
+        if (v3DetailsOpen) {
+          if (plan.state === 'LOGGED_OUT' || v3CurrentView !== 'home') v3CloseDetails();
+          else v3RenderDetails();
+        }
+        if (v3DrawerOpen) v3RenderDrawer(plan);
+        v3UpdateHeaderIcons();
+        v3UpdateWatermark();
+      } catch (err) {
+        console.warn('Version 3.0 home render error:', err);
+      }
+    }
+
+    window.addEventListener('resize', () => { v3UpdateWatermark(); if (v3DetailsOpen) v3RenderDetails(); });
+
+    function v3RegisterOfflineCache() {
+      try {
+        if ('serviceWorker' in navigator && location.protocol === 'https:') {
+          navigator.serviceWorker.register('/sw.js').catch(() => {});
+        }
+      } catch (e) {}
+    }
+
+    // =========================================================================
     // IMMEDIATE CRASH-PROOF STARTUP MOUNT
     // =========================================================================
     function initApp() {
@@ -7587,6 +8571,11 @@
           if (document.getElementById('activeActionType')?.value === 'LOGIN_SW') updateLoginPreview();
         });
         applyOperationalStateUI();
+      } catch (e) {}
+
+      try {
+        v3AfterViewChange('home');
+        v3RegisterOfflineCache();
       } catch (e) {}
 
       try {
