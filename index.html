@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   =============================================================================
-  Feeder Daily Log — Version 3.0
+  Feeder Daily Log — Version 3.2 (build 3.2.0+20261221.14)
   Copyright 2026 Michael Pyles crlpa.feeder@gmail.com All Rights Reserved
 
   This software and its source code (HTML, CSS and JavaScript) are proprietary.
@@ -15,7 +15,7 @@
   <meta name="author" content="Michael Pyles" />
   <meta name="copyright" content="Copyright 2026 Michael Pyles crlpa.feeder@gmail.com All Rights Reserved" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Feeder Daily Log Version 3.0</title>
+  <title>Feeder Daily Log Version 3.2</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600;700;800&display=swap" rel="stylesheet">
   <script>
@@ -46,7 +46,7 @@
     };
   </script>
   <style>
-    /* Feeder Daily Log — Version 3.0 | Copyright 2026 Michael Pyles crlpa.feeder@gmail.com All Rights Reserved */
+    /* Feeder Daily Log — Version 3.2 | Copyright 2026 Michael Pyles crlpa.feeder@gmail.com All Rights Reserved */
     body {
       -webkit-tap-highlight-color: transparent;
       min-height: 100vh;
@@ -118,6 +118,7 @@
     .v3-watermark svg { width: min(60%, 260px); height: auto; max-height: 76%; opacity: 0.06; }
     .v3-watermark.v3-wm-idle svg { opacity: 0.10; }
     .v3-wm-version { font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 800; letter-spacing: 0.22em; color: rgba(255,180,0,0.55); white-space: nowrap; }
+    .v3-wm-build { font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 600; letter-spacing: 0.12em; color: rgba(255,180,0,0.32); white-space: nowrap; margin-top: -10px; }
     .v3-watermark.v3-wm-off { opacity: 0 !important; }
     .v3-undo-slot { position: relative; z-index: 2; padding-bottom: 10px; }
     .v3-primary-area { position: relative; z-index: 2; padding-bottom: 12px; }
@@ -244,7 +245,7 @@
           FEEDER DAILY LOG
         </h1>
         <div class="text-sm font-mono font-extrabold tracking-[0.25em] text-feeder-gold">
-          VERSION 3.0
+          VERSION <span data-app-version>3.2</span> · BUILD <span data-app-build-number>14</span>
         </div>
       </div>
 
@@ -386,7 +387,8 @@
             <path d="M100 6c30 20 60 28 92 30v76c0 56-40 92-92 112C48 204 8 168 8 112V36c32-2 62-10 92-30z" fill="#FFB400"/>
             <path d="M70 62h74l-8 26H98v20h32l-7 24H98v44H70z" fill="#FFFFFF"/>
           </svg>
-          <div class="v3-wm-version">FEEDER DAILY LOG · VERSION 3.0</div>
+          <div class="v3-wm-version">FEEDER DAILY LOG · VERSION <span data-app-version>3.2</span></div>
+          <div class="v3-wm-build" data-app-build>3.2.0+20261221.14</div>
         </div>
         <div id="v3UndoSlot" class="v3-undo-slot" aria-live="polite"></div>
       </div>
@@ -935,7 +937,8 @@
         <span class="v3-di-icon">▶</span><span class="v3-di-label">Replay Intro</span>
       </button>
       <div class="v3-drawer-about">
-        <div class="font-black text-white/80">Feeder Daily Log · Version 3.0</div>
+        <div class="font-black text-white/80">Feeder Daily Log · Version <span data-app-version>3.2</span></div>
+        <button type="button" onclick="copyAppBuild()" title="Tap to copy the build number" class="font-mono text-[11px] text-white/55 hover:text-[#FFB400]">Build <span data-app-build>3.2.0+20261221.14</span> ⧉</button>
         <div>&copy; Copyright 2026 Michael Pyles</div>
         <div><a href="mailto:crlpa.feeder@gmail.com" class="text-[#FFB400]">crlpa.feeder@gmail.com</a> · All Rights Reserved</div>
       </div>
@@ -950,6 +953,22 @@
       <div class="grid grid-cols-2 gap-3 pt-2">
         <button type="button" id="v3PunchCancelBtn" onclick="v3CancelPunchOut()" class="v3-btn-outline">Cancel</button>
         <button type="button" id="v3PunchAcceptBtn" onclick="v3AcceptPunchOut()" class="v3-btn-yellow" disabled>Punch Out</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== VERSION 3.2: END PRE-TRIP TRAILER CHECK ==================== -->
+  <div id="ptTrailerCheckModal" class="fixed inset-0 z-[55] hidden items-center justify-center bg-black/80 p-4" role="dialog" aria-modal="true" aria-labelledby="ptTrailerCheckTitle">
+    <div class="v3-modal-card max-h-[92vh] overflow-y-auto">
+      <div>
+        <div class="text-[11px] font-mono font-bold tracking-[0.25em] text-[#FFB400]/80 uppercase">End Pre-Trip</div>
+        <h3 id="ptTrailerCheckTitle" class="text-xl font-black text-white">Trailer Check</h3>
+        <p class="text-[13px] text-white/60 mt-0.5">Optional — leave blank if not checked.</p>
+      </div>
+      <div id="ptTrailerCheckList" class="space-y-3"></div>
+      <div class="grid grid-cols-2 gap-3 pt-1">
+        <button type="button" onclick="closePreTripTrailerCheck()" class="v3-btn-outline">Back</button>
+        <button type="button" id="ptTrailerCheckSaveBtn" onclick="savePreTripTrailerCheck()" class="v3-btn-yellow">Save &amp; End Pre-Trip</button>
       </div>
     </div>
   </div>
@@ -1023,6 +1042,42 @@
     </form>
   </div>
 
+  <!-- ==================== CSV EXPORT: SELECT WORKDAYS ==================== -->
+  <div id="csvExportModal" role="dialog" aria-modal="true" aria-labelledby="csvExportTitle" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-4">
+    <div class="bg-white dark:bg-cab-900 border border-stone-200 dark:border-cab-700 rounded-2xl max-w-md w-full max-h-[92vh] flex flex-col shadow-2xl">
+      <div class="p-5 pb-3 space-y-3">
+        <div>
+          <span class="px-2 py-0.5 text-[10px] font-mono font-extrabold uppercase tracking-wider rounded bg-feeder-gold/20 text-feeder-brown dark:text-feeder-gold border border-feeder-gold/40">Export CSV</span>
+          <h3 id="csvExportTitle" class="text-base font-black mt-1">Select Workdays to Download</h3>
+          <p class="text-xs text-stone-500 dark:text-stone-400 mt-1">Grouped by workday (Daily ID) — a shift that runs past midnight stays together.</p>
+        </div>
+        <div class="flex flex-wrap gap-1.5">
+          <button type="button" onclick="csvQuickSelect('latest')" class="csv-quick px-2.5 py-1.5 rounded-lg text-[11px] font-extrabold bg-stone-100 dark:bg-cab-800 border border-stone-300 dark:border-cab-700 hover:border-feeder-gold">Latest</button>
+          <button type="button" onclick="csvQuickSelect('week')" class="csv-quick px-2.5 py-1.5 rounded-lg text-[11px] font-extrabold bg-stone-100 dark:bg-cab-800 border border-stone-300 dark:border-cab-700 hover:border-feeder-gold">This Week</button>
+          <button type="button" onclick="csvQuickSelect('7')" class="csv-quick px-2.5 py-1.5 rounded-lg text-[11px] font-extrabold bg-stone-100 dark:bg-cab-800 border border-stone-300 dark:border-cab-700 hover:border-feeder-gold">Last 7 Days</button>
+          <button type="button" onclick="csvQuickSelect('all')" class="csv-quick px-2.5 py-1.5 rounded-lg text-[11px] font-extrabold bg-stone-100 dark:bg-cab-800 border border-stone-300 dark:border-cab-700 hover:border-feeder-gold">All</button>
+          <button type="button" onclick="csvQuickSelect('none')" class="csv-quick px-2.5 py-1.5 rounded-lg text-[11px] font-extrabold bg-stone-100 dark:bg-cab-800 border border-stone-300 dark:border-cab-700 hover:border-feeder-gold">None</button>
+        </div>
+        <div class="flex items-end gap-2">
+          <label class="flex-1 text-[11px] font-bold text-stone-500 dark:text-stone-400">From
+            <input type="date" id="csvRangeFrom" onchange="csvApplyRange()" class="mt-0.5 w-full rounded-lg bg-stone-50 dark:bg-cab-800 border border-stone-300 dark:border-cab-700 px-2 py-1.5 font-mono text-xs focus:outline-none focus:border-feeder-gold" />
+          </label>
+          <label class="flex-1 text-[11px] font-bold text-stone-500 dark:text-stone-400">To
+            <input type="date" id="csvRangeTo" onchange="csvApplyRange()" class="mt-0.5 w-full rounded-lg bg-stone-50 dark:bg-cab-800 border border-stone-300 dark:border-cab-700 px-2 py-1.5 font-mono text-xs focus:outline-none focus:border-feeder-gold" />
+          </label>
+        </div>
+      </div>
+      <div id="csvWorkdayList" class="px-5 overflow-y-auto flex-1 space-y-1.5 min-h-[6rem]"></div>
+      <div class="p-5 pt-3 flex items-center justify-between gap-2 border-t border-stone-200 dark:border-cab-700 mt-3">
+        <span id="csvSelectionSummary" class="text-[11px] font-mono text-stone-500 dark:text-stone-400"></span>
+        <div class="flex gap-2">
+          <button type="button" onclick="closeCsvExportModal()" class="px-4 py-2 rounded-xl text-xs font-bold bg-stone-200 dark:bg-cab-800 text-stone-700 dark:text-stone-300">Cancel</button>
+          <button type="button" id="csvExportGoBtn" onclick="exportSelectedWorkdaysCSV()" class="px-4 py-2 rounded-xl text-xs font-extrabold bg-feeder-gold text-feeder-darkbrown hover:bg-amber-400 transition disabled:opacity-40 disabled:cursor-not-allowed">⬇ Export</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- ==================== EDIT LOG ENTRY MODAL ==================== -->
   <div id="editEntryModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/75 backdrop-blur-sm p-0 sm:p-4">
     <form onsubmit="saveEditedEntry(event)" class="bg-white dark:bg-cab-900 border border-stone-200 dark:border-cab-700 rounded-none sm:rounded-2xl w-full h-full sm:h-auto sm:max-w-3xl sm:max-h-[94vh] flex flex-col shadow-2xl">
@@ -1072,9 +1127,37 @@
 
   <script>
     // =========================================================================
-    // Feeder Daily Log — Version 3.0
+    // Feeder Daily Log — Version 3.2
     // Copyright 2026 Michael Pyles crlpa.feeder@gmail.com All Rights Reserved
     // =========================================================================
+
+    // ---------- App version & build number (bump these two lines each release) ----------
+    // Build = release date (YYYYMMDD) + production release count. 3.0 was release 13.
+    const APP_VERSION = '3.2.0';
+    const APP_BUILD = '20261221.14';
+    const APP_VERSION_SHORT = APP_VERSION.split('.').slice(0, 2).join('.');   // "3.2"
+    const APP_BUILD_FULL = `${APP_VERSION}+${APP_BUILD}`;                     // "3.2.0+20261221.14"
+    const APP_BUILD_NUMBER = APP_BUILD.split('.').pop();                       // "14"
+
+    // Fills every on-screen version label (watermark, drawer About, intro splash, tab title).
+    function applyAppVersionLabels() {
+      document.title = `Feeder Daily Log Version ${APP_VERSION_SHORT}`;
+      document.querySelectorAll('[data-app-version]').forEach(el => { el.textContent = APP_VERSION_SHORT; });
+      document.querySelectorAll('[data-app-build]').forEach(el => { el.textContent = APP_BUILD_FULL; });
+      document.querySelectorAll('[data-app-build-number]').forEach(el => { el.textContent = APP_BUILD_NUMBER; });
+    }
+
+    function copyAppBuild() {
+      const text = `Feeder Daily Log ${APP_BUILD_FULL}`;
+      const done = () => showToast(`Copied: ${text}`, 'success');
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done, () => showToast(text, 'info'));
+          return;
+        }
+      } catch (e) {}
+      showToast(text, 'info');
+    }
 
     // =========================================================================
     // GLOBAL CONSTANTS & CRASH-PROOF DEFAULT STATE
@@ -1371,7 +1454,8 @@
     function buildBackupPayloadObject() {
       return {
         app: 'Feeder Daily Log',
-        version: 'v3.0',
+        version: `v${APP_VERSION_SHORT}`,
+        build: APP_BUILD_FULL,
         copyright: 'Copyright 2026 Michael Pyles crlpa.feeder@gmail.com All Rights Reserved',
         exportedAt: new Date().toISOString(),
         homeDomicileDefault: loadHomeDomicileDefault(),
@@ -2027,8 +2111,8 @@
             nextStepLabel = 'Next: Resume Leg';
             break;
           case 'ARRIVE':
-            nextStepCode = 'PRE_TRIP';
-            nextStepLabel = 'Next: Pre-Trip or Tractor Post Trip';
+            nextStepCode = 'DEPART';
+            nextStepLabel = 'Next: Depart, Pre-Trip or Tractor Post Trip';
             break;
           case 'NON_DRIVING':
           case 'UNPAID_TIME':
@@ -2116,6 +2200,9 @@
       navTimeline.className = inactiveTabClass;
 
       if (viewName === 'home') {
+        // Leaving the Depart form unsaved keeps all equipment attached.
+        const departSplash = document.getElementById('departConfirmOverlay');
+        if (!departSplash || departSplash.classList.contains('hidden')) clearDepartPendingDrops();
         home.classList.remove('hidden');
         if (subNav) subNav.classList.add('hidden');
         if (headerHomeBtn) headerHomeBtn.classList.add('hidden');
@@ -2177,9 +2264,11 @@
           applyOperationalStateUI();
           return;
         }
+        clearDepartPendingDrops();            // fresh Depart: nothing dropped yet
         showDepartConfirmSplash();
         return;
       }
+      if (actionType !== 'DEPART') clearDepartPendingDrops();
       const meta = ACTION_META[actionType];
       const builder = FORM_BUILDERS[actionType];
       if (!meta || !builder) {
@@ -2229,11 +2318,18 @@
       refreshSlicDatalist();
       builder(container);
       decorateV2Form(actionType, container);
+      if (appState.activeTask && TASK_INTERRUPT_ACTIONS.includes(actionType)) {
+        container.insertAdjacentHTML('afterbegin', `
+          <div class="rounded-2xl bg-rose-500/10 border-2 border-rose-500/50 px-4 py-3 text-xs font-bold text-rose-700 dark:text-rose-300">
+            ⏹ ${escapeHtml(getTaskDisplayName(appState.activeTask))} is running. Saving ends it at the timestamp above${actionType === 'UNPAID_TIME' ? ', then starts your Meal' : ''}.
+          </div>`);
+      }
 
       switchView('form');
     }
 
     function closeActionForm() {
+      clearDepartPendingDrops();               // cancelled: dropped equipment stays attached
       document.getElementById('activeActionType').value = '';
       document.getElementById('dynamicFormFields').innerHTML = '';
       switchView('home');
@@ -2483,14 +2579,6 @@
       if (target) target[field] = value;
     }
 
-    function toggleDraftTrailerRegistration(uid) {
-      const target = formDraftTrailers.find(t => t.uid === uid);
-      if (target) {
-        target.registrationVerified = !target.registrationVerified;
-        renderPreTripTrailerRows();
-      }
-    }
-
     // Normalizes a trailer inspection date to MM/YY. Accepts MM/YY, M/YY, MMYY,
     // and older full dates (YYYY-MM-DD / YYYY-MM) saved before the field was shortened.
     // Anything unrecognized is returned trimmed so nothing the driver typed is lost.
@@ -2597,26 +2685,6 @@
             </div>
           </div>
 
-          <div class="grid grid-cols-2 gap-2.5">
-            <div>
-              <label for="trlInsp_${trl.uid}" class="block text-[11px] font-bold text-stone-500 dark:text-stone-400 mb-1">Inspection Date MM/YY (Optional)</label>
-              <input type="text" inputmode="numeric" maxlength="5" autocomplete="off" placeholder="MM/YY" id="trlInsp_${trl.uid}" value="${escapeHtml(toInspMmYy(trl.inspectionDate))}"
-                oninput="this.value = formatInspMmYyTyping(this.value); updateDraftTrailerField('${trl.uid}', 'inspectionDate', this.value)"
-                class="w-full rounded-xl bg-white dark:bg-cab-900 border border-stone-300 dark:border-cab-700 px-3 py-2 font-mono text-sm font-bold focus:outline-none focus:border-feeder-gold" />
-            </div>
-            <div>
-              <span class="block text-[11px] font-bold text-stone-500 dark:text-stone-400 mb-1">Registration Verified (Optional)</span>
-              <button type="button" onclick="toggleDraftTrailerRegistration('${trl.uid}')" aria-pressed="${trl.registrationVerified ? 'true' : 'false'}"
-                class="w-full py-2 px-2.5 rounded-xl text-sm font-extrabold border flex items-center justify-center gap-1.5 transition ${
-                  trl.registrationVerified
-                    ? 'bg-emerald-500/15 border-emerald-500 text-emerald-700 dark:text-emerald-400'
-                    : 'bg-white dark:bg-cab-900 border-stone-300 dark:border-cab-700 text-stone-600 dark:text-stone-400'
-                }">
-                <span>${trl.registrationVerified ? '☑' : '☐'}</span>
-                <span>${trl.registrationVerified ? 'Verified' : 'Not checked'}</span>
-              </button>
-            </div>
-          </div>
 
           <div>
             <label class="block text-[11px] font-bold text-stone-500 dark:text-stone-400 mb-1.5">Configuration Position</label>
@@ -2643,7 +2711,7 @@
 
     // --- DEPART (BOBTAIL PROMPT, DESTINATION SLIC & STARTING ODOMETER) ---
     function buildDepartForm(container) {
-      const eq = appState.activeEquipment;
+      const eq = getDepartEquipmentView();
       const hasTrailers = eq.trailers && eq.trailers.length > 0;
       const hasDolly = Boolean(eq.dollyId);
       const isBobtailSetup = !hasTrailers && !hasDolly;
@@ -2690,7 +2758,7 @@
         <div class="bg-white dark:bg-cab-900 rounded-2xl p-4 sm:p-5 border border-stone-200 dark:border-cab-700 shadow-sm space-y-3">
           <div class="flex items-center justify-between">
             <h3 class="text-xs font-black uppercase tracking-wider text-feeder-brown dark:text-feeder-gold">
-              Equipment (Carried Over from Pre-Trip)
+              Current Equipment
             </h3>
             <button type="button" onclick="openActionForm('PRE_TRIP')" class="text-xs font-bold text-feeder-brown dark:text-feeder-gold hover:underline">
               Edit in Pre-Trip
@@ -2735,7 +2803,7 @@
                 <div>
                   <h4 class="text-sm font-black text-feeder-brown dark:text-feeder-gold">Depart Bobtail?</h4>
                   <p class="text-xs text-stone-700 dark:text-amber-100/90 mt-0.5">
-                    No trailer or dolly is attached in your latest Pre-Trip. Confirm below if departing Bobtail.
+                    No trailer or dolly is currently attached. Confirm below if departing Bobtail.
                   </p>
                 </div>
               </div>
@@ -2774,13 +2842,37 @@
     }
 
     // ---------- Depart equipment confirmation splash ----------
-    // Equipment dropped from the splash is noted on the next saved Depart entry.
-    let departDropNotes = [];
+    // Equipment checked as "Drop at Hub" here is only PENDING: it is removed from the
+    // attached equipment when the Depart is actually saved. Cancelling the splash or the
+    // Depart form (or leaving it unsaved) keeps everything attached.
+    let departPendingDrops = { trailerIds: [], dolly: false };
+
+    function clearDepartPendingDrops() {
+      departPendingDrops = { trailerIds: [], dolly: false };
+    }
+
+    // Active equipment as it will be after the pending drops (a copy — never saved here).
+    function getDepartEquipmentView() {
+      const eq = appState.activeEquipment || { tractorId: '', trailers: [], dollyId: '' };
+      const dropIds = departPendingDrops.trailerIds;
+      return {
+        tractorId: eq.tractorId || '',
+        trailers: (eq.trailers || []).filter(t => !(t && dropIds.includes(t.id))).map(t => ({ ...t })),
+        dollyId: departPendingDrops.dolly ? '' : (eq.dollyId || '')
+      };
+    }
+
+    function getDepartDropNotes() {
+      const eq = appState.activeEquipment || {};
+      const notes = departPendingDrops.trailerIds.map(id => `#${id}`);
+      if (departPendingDrops.dolly && eq.dollyId) notes.push(`Dolly #${eq.dollyId}`);
+      return notes;
+    }
 
     function showDepartConfirmSplash() {
       const overlay = document.getElementById('departConfirmOverlay');
       if (!overlay) return;
-      const eq = appState.activeEquipment || { tractorId: '', trailers: [], dollyId: '' };
+      const eq = getDepartEquipmentView();
       const trailers = (eq.trailers || []).filter(t => t && t.id);
       const isBobtail = trailers.length === 0 && !eq.dollyId;
       // Compact tiles so tractor, both trailers and the dolly fit on one phone screen with full IDs.
@@ -2807,8 +2899,9 @@
             <div class="text-xs text-amber-100/85">No trailer or dolly attached</div>
           </li>`);
       }
-      if (departDropNotes.length) {
-        items.push(`<li class="col-span-2 text-xs font-mono text-amber-100/80 text-center">Dropped at hub: ${escapeHtml(departDropNotes.join(', '))}</li>`);
+      const dropNotes = getDepartDropNotes();
+      if (dropNotes.length) {
+        items.push(`<li class="col-span-2 text-xs font-mono text-amber-100/80 text-center">To drop at hub on Depart: ${escapeHtml(dropNotes.join(', '))}<br><button type="button" onclick="undoDepartPendingDrops()" class="mt-1 underline font-bold text-feeder-gold">Keep all equipment instead</button></li>`);
       }
       document.getElementById('departConfirmList').innerHTML = items.join('');
       document.getElementById('departDropBtn').classList.toggle('hidden', isBobtail);
@@ -2817,24 +2910,31 @@
       overlay.classList.add('flex');
     }
 
-    function closeDepartConfirmSplash() {
+    function closeDepartConfirmSplash(keepPending) {
+      if (keepPending !== true) clearDepartPendingDrops();   // Cancel: nothing is dropped
       const overlay = document.getElementById('departConfirmOverlay');
       if (!overlay) return;
       overlay.classList.add('hidden');
       overlay.classList.remove('flex');
     }
 
+    function undoDepartPendingDrops() {
+      clearDepartPendingDrops();
+      showToast('Keeping all equipment attached.', 'info');
+      showDepartConfirmSplash();
+    }
+
     function confirmDepartFromSplash() {   // "Yes, Depart"
-      closeDepartConfirmSplash();
+      closeDepartConfirmSplash(true);        // carry the pending drops into the Depart form
       openActionForm('DEPART', { equipmentConfirmed: true });
-      const eq = appState.activeEquipment || {};
+      const eq = getDepartEquipmentView();
       const isBobtail = !(eq.trailers || []).some(t => t && t.id) && !eq.dollyId;
       // The splash already showed "BOBTAIL", so that confirmation carries into the form.
       if (isBobtail && document.getElementById('confirmBobtailBtn')) confirmBobtailDeparture();
     }
 
     function showDepartDropPicker() {      // "No, drop equipment at hub"
-      const eq = appState.activeEquipment || {};
+      const eq = getDepartEquipmentView();
       const trailers = eq.trailers || [];
       const chk = (attrs, label, sub) => `
         <label class="flex items-center gap-3 rounded-xl bg-white/5 border border-white/15 px-3 py-2.5 cursor-pointer hover:border-feeder-gold/60">
@@ -2858,7 +2958,7 @@
     }
 
     function applyDepartDrops() {
-      const eq = appState.activeEquipment;
+      const eq = getDepartEquipmentView();
       const box = document.getElementById('departDropChecks');
       const dropIdx = [...box.querySelectorAll('[data-trl]:checked')].map(c => Number(c.dataset.trl));
       const dropDolly = Boolean(box.querySelector('[data-dolly]:checked'));
@@ -2866,14 +2966,13 @@
         showToast('Check the equipment to drop, or tap Back.', 'error');
         return;
       }
-      dropIdx.forEach(i => { if (eq.trailers[i]) departDropNotes.push(`#${eq.trailers[i].id}`); });
-      eq.trailers = eq.trailers.filter((_, i) => !dropIdx.includes(i));
-      if (dropDolly && eq.dollyId) {
-        departDropNotes.push(`Dolly #${eq.dollyId}`);
-        eq.dollyId = '';
-      }
-      saveState();
-      showToast(`Dropped at hub: ${departDropNotes.join(', ')}`, 'info');
+      // Mark as pending only — the attached equipment changes when the Depart is saved.
+      dropIdx.forEach(i => {
+        const t = eq.trailers[i];
+        if (t && t.id && !departPendingDrops.trailerIds.includes(t.id)) departPendingDrops.trailerIds.push(t.id);
+      });
+      if (dropDolly && eq.dollyId) departPendingDrops.dolly = true;
+      showToast(`Will drop at hub when Depart is saved: ${getDepartDropNotes().join(', ')}`, 'info');
       showDepartConfirmSplash();             // review what is left (may now be Bobtail)
     }
 
@@ -3470,6 +3569,13 @@
       // Timed Non-Driving / Unpaid entries always open with a Start; END [Task] logs the End.
       if (actionType === 'NON_DRIVING' || actionType === 'UNPAID_TIME') selectedPhase = 'Start';
 
+      // Meal / Punch Out are always available: close out a running task at this entry's time.
+      let interruptedTask = null;
+      if (appState.activeTask && TASK_INTERRUPT_ACTIONS.includes(actionType)) {
+        const why = actionType === 'PUNCH_OUT_EW' ? 'Ended by Punch Out' : 'Ended to start Meal';
+        interruptedTask = endActiveTask({ silent: true, endDate: dateVal, endTime: timeVal, note: why, endsLeg: actionType === 'PUNCH_OUT_EW' });
+      }
+
       const gpsSnapshot = {
         lat: currentGPS.lat,
         lng: currentGPS.lng,
@@ -3563,16 +3669,20 @@
           return;
         }
 
-        const hasTrailers = appState.activeEquipment.trailers && appState.activeEquipment.trailers.length > 0;
-        const hasDolly = Boolean(appState.activeEquipment.dollyId);
+        // Pending "Drop at Hub" choices from the confirmation splash take effect now.
+        const departEq = getDepartEquipmentView();
+        const departDropNotes = getDepartDropNotes();
+        const hasTrailers = departEq.trailers.length > 0;
+        const hasDolly = Boolean(departEq.dollyId);
         const isBobtail = !hasTrailers && !hasDolly;
 
         if (isBobtail && !bobtailConfirmed) {
-          showToast('Please confirm "Depart Bobtail" or add trailers in Pre-Trip.', 'error');
+          showToast('Please confirm "Depart Bobtail" (or add trailers in Pre-Trip).', 'error');
           return;
         }
 
-        appState.activeEquipment.tractorId = tractorId;
+        appState.activeEquipment = { ...departEq, tractorId };
+        clearDepartPendingDrops();
         entry.equipment = JSON.parse(JSON.stringify(appState.activeEquipment));
         entry.odometer = Number(odometer);
         entry.destSlic = destSlic;
@@ -3581,7 +3691,6 @@
         if (isBobtail) entry.notes = 'Departed Bobtail';
         if (departDropNotes.length) {
           entry.notes = [entry.notes, `Dropped at Hub before Depart: ${departDropNotes.join(', ')}`].filter(Boolean).join(' • ');
-          departDropNotes = [];
         }
 
         appState.latestDepart = entry;
@@ -3731,7 +3840,7 @@
         formDraftCarryOver = [];
         formDraftTrailers = [];
         arriveDraftTrailers = [];
-        departDropNotes = [];
+        clearDepartPendingDrops();
       }
       saveState();
 
@@ -4791,7 +4900,7 @@
           doc.setFont('helvetica', 'normal');
           doc.setFontSize(7.5);
           doc.setTextColor(130, 115, 100);
-          doc.text(pdfSafe(`Feeder Daily Log Version 3.0  |  Generated ${getLocalDateStr()} ${getLocalTimeStr().slice(0, 5)}${totals.isLive ? '  |  Shift in progress' : ''}`), M, H - 22);
+          doc.text(pdfSafe(`Feeder Daily Log ${APP_BUILD_FULL}  |  Generated ${getLocalDateStr()} ${getLocalTimeStr().slice(0, 5)}${totals.isLive ? '  |  Shift in progress' : ''}`), M, H - 22);
           doc.text(`Page ${p} of ${pages}`, W - M, H - 22, { align: 'right' });
         }
 
@@ -5607,7 +5716,7 @@
       }
 
       const lines = [
-        `FEEDER DAILY LOG (Version 3.0)`,
+        `FEEDER DAILY LOG (Version ${APP_VERSION_SHORT} · Build ${APP_BUILD_FULL})`,
         `Copyright 2026 Michael Pyles crlpa.feeder@gmail.com All Rights Reserved`,
         `Generated: ${getLocalDateStr()} ${getLocalTimeStr()} | Total Miles: ${calculateTotalShiftMiles()} mi`,
         `========================================`
@@ -5640,12 +5749,151 @@
       copyTextToClipboard(lines.join('\n'), 'Shift log copied to clipboard!');
     }
 
+    // ---------- CSV export: pick workdays (grouped by Daily ID) ----------
+    // Entries without a Daily ID (older Version 1.0 data) are grouped by calendar date.
+    let csvWorkdays = [];
+    let csvSelectedKeys = new Set();
+
+    function getCsvWorkdayGroups() {
+      const groups = new Map();
+      appState.logs.forEach(item => {
+        if (!item) return;
+        const key = item.dailyId ? `id:${item.dailyId}` : `date:${item.date || 'unknown'}`;
+        let g = groups.get(key);
+        if (!g) {
+          g = { key, dailyId: item.dailyId || '', jobNumber: item.jobNumber || '', logs: [], dates: new Set(), legs: 0, punchedOut: false };
+          groups.set(key, g);
+        }
+        g.logs.push(item);
+        if (item.date) g.dates.add(item.date);
+        if (!g.jobNumber && item.jobNumber) g.jobNumber = item.jobNumber;
+        if (item.actionType === 'DEPART') g.legs++;
+        if (item.actionType === 'PUNCH_OUT_EW') g.punchedOut = true;
+      });
+      return [...groups.values()].map(g => {
+        const dates = [...g.dates].sort();
+        return { ...g, startDate: dates[0] || '', endDate: dates[dates.length - 1] || '' };
+      }).sort((a, b) => (b.startDate.localeCompare(a.startDate)) || (b.key.localeCompare(a.key)));
+    }
+
     function exportLogsCSV() {
       if (appState.logs.length === 0) {
         showToast('No log entries to export.', 'error');
         return;
       }
+      csvWorkdays = getCsvWorkdayGroups();
+      // Pre-select the workday(s) for the date picked in the Daily Log filter, else the latest.
+      const filterDate = (document.getElementById('logDateFilter') || {}).value || '';
+      const forDate = filterDate ? csvWorkdays.filter(g => g.dates.has(filterDate)) : [];
+      csvSelectedKeys = new Set((forDate.length ? forDate : csvWorkdays.slice(0, 1)).map(g => g.key));
+      document.getElementById('csvRangeFrom').value = '';
+      document.getElementById('csvRangeTo').value = '';
+      renderCsvWorkdayList();
+      const modal = document.getElementById('csvExportModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
 
+    function closeCsvExportModal() {
+      const modal = document.getElementById('csvExportModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function csvFmtDate(d) {
+      if (!d) return '—';
+      const dt = new Date(`${d}T12:00:00`);
+      return isNaN(dt.getTime()) ? d : dt.toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' });
+    }
+
+    function renderCsvWorkdayList() {
+      const list = document.getElementById('csvWorkdayList');
+      list.innerHTML = csvWorkdays.map((g, i) => {
+        const checked = csvSelectedKeys.has(g.key);
+        const span = g.startDate === g.endDate ? csvFmtDate(g.startDate) : `${csvFmtDate(g.startDate)} → ${csvFmtDate(g.endDate)}`;
+        const meta = [
+          g.dailyId ? `Daily ID ${escapeHtml(g.dailyId)}` : 'No Daily ID',
+          g.jobNumber ? `Job ${escapeHtml(g.jobNumber)}` : '',
+          `${g.logs.length} entr${g.logs.length === 1 ? 'y' : 'ies'}`,
+          `${g.legs} leg${g.legs === 1 ? '' : 's'}`,
+          g.punchedOut ? '' : 'open'
+        ].filter(Boolean).join(' • ');
+        return `
+          <label class="flex items-center gap-3 rounded-xl px-3 py-2.5 cursor-pointer border ${checked ? 'border-feeder-gold bg-feeder-gold/10' : 'border-stone-200 dark:border-cab-700 bg-stone-50 dark:bg-cab-800'}">
+            <input type="checkbox" data-csv-idx="${i}" ${checked ? 'checked' : ''} onchange="csvToggleWorkday(${i}, this.checked)" class="w-5 h-5 accent-amber-500 shrink-0" />
+            <span class="min-w-0">
+              <span class="block text-sm font-extrabold">${escapeHtml(span)}</span>
+              <span class="block text-[11px] font-mono text-stone-500 dark:text-stone-400 truncate">${meta}</span>
+            </span>
+          </label>`;
+      }).join('') || '<p class="text-xs text-stone-500">No workdays logged yet.</p>';
+      const n = csvSelectedKeys.size;
+      const entries = csvWorkdays.filter(g => csvSelectedKeys.has(g.key)).reduce((sum, g) => sum + g.logs.length, 0);
+      document.getElementById('csvSelectionSummary').textContent = `${n} workday${n === 1 ? '' : 's'} • ${entries} entr${entries === 1 ? 'y' : 'ies'}`;
+      const go = document.getElementById('csvExportGoBtn');
+      go.disabled = n === 0;
+      go.textContent = n === 0 ? '⬇ Export' : `⬇ Export ${n} Workday${n === 1 ? '' : 's'}`;
+    }
+
+    function csvToggleWorkday(i, on) {
+      const g = csvWorkdays[i];
+      if (!g) return;
+      if (on) csvSelectedKeys.add(g.key); else csvSelectedKeys.delete(g.key);
+      renderCsvWorkdayList();
+    }
+
+    function csvSelectByStartRange(from, to) {
+      csvSelectedKeys = new Set(csvWorkdays.filter(g => g.startDate && (!from || g.startDate >= from) && (!to || g.startDate <= to)).map(g => g.key));
+    }
+
+    function csvQuickSelect(kind) {
+      const today = new Date();
+      const todayStr = getLocalDateStr(today);
+      if (kind === 'latest') csvSelectedKeys = new Set(csvWorkdays.slice(0, 1).map(g => g.key));
+      else if (kind === 'all') csvSelectedKeys = new Set(csvWorkdays.map(g => g.key));
+      else if (kind === 'none') csvSelectedKeys = new Set();
+      else if (kind === '7') {
+        const d = new Date(today); d.setDate(d.getDate() - 6);
+        csvSelectByStartRange(getLocalDateStr(d), todayStr);
+      } else if (kind === 'week') {          // week starts Sunday
+        const d = new Date(today); d.setDate(d.getDate() - d.getDay());
+        csvSelectByStartRange(getLocalDateStr(d), todayStr);
+      }
+      document.getElementById('csvRangeFrom').value = '';
+      document.getElementById('csvRangeTo').value = '';
+      renderCsvWorkdayList();
+    }
+
+    function csvApplyRange() {
+      const from = document.getElementById('csvRangeFrom').value;
+      const to = document.getElementById('csvRangeTo').value;
+      if (!from && !to) return;
+      csvSelectByStartRange(from, to);
+      renderCsvWorkdayList();
+    }
+
+    function exportSelectedWorkdaysCSV() {
+      const picked = csvWorkdays.filter(g => csvSelectedKeys.has(g.key));
+      if (!picked.length) {
+        showToast('Select at least one workday to export.', 'error');
+        return;
+      }
+      const ids = new Set(picked.flatMap(g => g.logs.map(l => l.id)));
+      const logs = appState.logs.filter(l => l && ids.has(l.id));   // keep original log order
+      const starts = picked.map(g => g.startDate).filter(Boolean).sort();
+      const first = starts[0] || getLocalDateStr();
+      const last = picked.map(g => g.endDate).filter(Boolean).sort().pop() || first;
+      const inSpan = csvWorkdays.filter(g => g.startDate >= first && g.startDate <= (starts[starts.length - 1] || first)).length;
+      let name = picked.length === 1 && picked[0].dailyId
+        ? `Feeder_Daily_Log_${picked[0].dailyId}`
+        : (first === last ? `Feeder_Daily_Log_${first}` : `Feeder_Daily_Log_${first}_to_${last}`);
+      if (picked.length > 1 && inSpan > picked.length) name += `_${picked.length}workdays`;
+      writeLogsCSV(logs, `${name.replace(/[^A-Za-z0-9_\-]/g, '_')}.csv`);
+      closeCsvExportModal();
+      showToast(`CSV exported: ${picked.length} workday${picked.length === 1 ? '' : 's'}, ${logs.length} entries.`, 'success');
+    }
+
+    function writeLogsCSV(logs, filename) {
       const headers = [
         'Date', 'Timestamp', 'Event', 'Reason', 'Tractor_ID',
         'Trailer_1_ID', 'Trailer_1_Pos', 'Trailer_1_Current_SLIC', 'Trailer_1_Dest_SLIC', 'Trailer_1_Vol_%',
@@ -5661,7 +5909,7 @@
 
       const esc = (v) => `"${(v === null || v === undefined ? '' : String(v)).replace(/"/g, '""')}"`;
 
-      const rows = appState.logs.map(item => {
+      const rows = logs.map(item => {
         const eq = item.equipment || {};
         const t1 = (eq.trailers && eq.trailers[0]) || {};
         const t2 = (eq.trailers && eq.trailers[1]) || {};
@@ -5694,12 +5942,11 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `Feeder_Daily_Log_${getLocalDateStr()}.csv`;
+      a.download = filename;
       document.body.appendChild(a);
       a.click();
       document.body.removeChild(a);
       URL.revokeObjectURL(url);
-      showToast('CSV file exported!', 'success');
     }
 
     function exportLogsJSON(customDateStr = null, silentToast = false) {
@@ -6564,12 +6811,25 @@
 
     const STATE_ALLOWED_ACTIONS = {
       LOGGED_OUT: ['LOGIN_SW'],
-      LOGGED_IN: ['PRE_TRIP', 'DELAY', 'NON_DRIVING', 'PUNCH_OUT_EW'],
-      PRE_TRIP_DONE: ['PRE_TRIP', 'DEPART', 'DELAY', 'NON_DRIVING'],
-      EN_ROUTE: ['ARRIVE', 'DELAY', 'PIT_STOP', 'UNPAID_TIME'],
-      ARRIVED: ['PRE_TRIP', 'NON_DRIVING', 'UNPAID_TIME', 'TRACTOR_POST_TRIP', 'PUNCH_OUT_EW'],
-      ACTIVE_TASK: []
+      LOGGED_IN: ['PRE_TRIP', 'DELAY', 'NON_DRIVING', 'UNPAID_TIME', 'PUNCH_OUT_EW'],
+      PRE_TRIP_DONE: ['PRE_TRIP', 'DEPART', 'DELAY', 'NON_DRIVING', 'UNPAID_TIME', 'PUNCH_OUT_EW'],
+      EN_ROUTE: ['ARRIVE', 'DELAY', 'PIT_STOP', 'UNPAID_TIME', 'PUNCH_OUT_EW'],
+      ARRIVED: ['DEPART', 'PRE_TRIP', 'NON_DRIVING', 'UNPAID_TIME', 'TRACTOR_POST_TRIP', 'PUNCH_OUT_EW'],
+      // Meal and Punch Out are always available: saving either one ends the running task first.
+      ACTIVE_TASK: ['UNPAID_TIME', 'PUNCH_OUT_EW']
     };
+
+    // Actions that may interrupt a running timed task (the task's End entry is logged first).
+    const TASK_INTERRUPT_ACTIONS = ['UNPAID_TIME', 'PUNCH_OUT_EW'];
+
+    function getAllowedActions(state = getOperationalState()) {
+      let allowed = (STATE_ALLOWED_ACTIONS[state] || []).slice();
+      // No Meal inside a Meal that is already running.
+      if (state === 'ACTIVE_TASK' && appState.activeTask && appState.activeTask.actionType === 'UNPAID_TIME') {
+        allowed = allowed.filter(a => a !== 'UNPAID_TIME');
+      }
+      return allowed;
+    }
 
     const STATE_LABELS = {
       LOGGED_OUT: 'Logged Out',
@@ -6694,15 +6954,14 @@
     }
 
     function isActionAllowedNow(actionType) {
-      const allowed = STATE_ALLOWED_ACTIONS[getOperationalState()] || [];
-      return allowed.includes(actionType);
+      return getAllowedActions().includes(actionType);
     }
 
     function getBlockedActionMessage(actionType) {
       const state = getOperationalState();
       const title = (ACTION_META[actionType] && ACTION_META[actionType].title) || actionType;
       if (state === 'LOGGED_OUT') return 'Please LOGIN first to start your workday.';
-      if (state === 'ACTIVE_TASK') return `End the active task (${getTaskDisplayName(appState.activeTask)}) first.`;
+      if (state === 'ACTIVE_TASK') return `End the active task (${getTaskDisplayName(appState.activeTask)}) first. Meal and Punch Out are always available.`;
       if (actionType === 'LOGIN_SW') return `Already logged in — Daily ID ${appState.session.dailyId}.`;
       if (actionType === 'DEPART' && getActiveTrip()) return `Leg ${getActiveTrip().tripNumber} is still active — log Arrival first.`;
       if (actionType === 'ARRIVE' && !getActiveTrip()) return 'No active leg — Depart before logging an Arrival.';
@@ -6717,7 +6976,7 @@
         case 'LOGGED_IN': return 'Next: Pre-Trip';
         case 'PRE_TRIP_DONE': return 'Next: Depart, Non-Driving or PT other Equipment';
         case 'EN_ROUTE': return `Leg ${getActiveTrip().tripNumber}: Arrival (or Delay / Pit Stop / Unpaid Time)`;
-        case 'ARRIVED': return 'Next: Pre-Trip, Post Trip or Punch Out';
+        case 'ARRIVED': return 'Next: Depart, Pre-Trip, Post Trip or Punch Out';
         default: return '';
       }
     }
@@ -7065,6 +7324,20 @@
         if (actionType === 'PRE_TRIP') appState.shiftStatus = 'On Duty (Pre-Trip In Progress)';
       }
 
+      if (actionType === 'PUNCH_OUT_EW' && s && s.active && activeTrip) {
+        // Punched out mid-leg (no Arrive): close the leg so the workday ends cleanly.
+        activeTrip.status = 'closed';
+        activeTrip.endedByPunchOut = true;
+        activeTrip.punchOutEntryId = entry.id;
+        activeTrip.arriveDate = entry.date;
+        activeTrip.arriveTime = entry.time;
+        activeTrip.arriveAt = entry.createdAt;
+        entry.tripId = activeTrip.tripId;
+        entry.tripNumber = activeTrip.tripNumber;
+        entry.notes = [entry.notes, `Leg ${activeTrip.tripNumber} ended by Punch Out — no Arrive logged`].filter(Boolean).join(' • ');
+        appState.activeTrip = null;
+      }
+
       if (actionType === 'PUNCH_OUT_EW' && s && s.active) {
         const op = computeOnProperty([...getShiftLogs(s.dailyId).filter(l => l.id !== entry.id), entry], false);
         entry.onPropertySec = op.totalSec;
@@ -7076,20 +7349,107 @@
     }
 
     // ---------- END [TASK] ----------
-    function endActiveTask() {
+    // ---------- End Pre-Trip: optional trailer check (Version 3.2) ----------
+    // Inspection Date (MM/YY) and Registration Verified are asked here instead of in the
+    // Pre-Trip form, for every trailer attached when the Pre-Trip ends (earlier values prefilled).
+    let ptTrailerCheckDraft = [];
+
+    function requestEndActiveTask() {
       const task = appState.activeTask;
-      if (!task) {
-        showToast('No active task to end.', 'info');
-        applyOperationalStateUI();
+      const trailers = ((appState.activeEquipment && appState.activeEquipment.trailers) || []).filter(t => t && t.id);
+      if (task && task.actionType === 'PRE_TRIP' && trailers.length > 0) {
+        openPreTripTrailerCheck();
         return;
       }
-      if (v2EndTaskBusy) return;
+      endActiveTask();
+    }
+
+    function openPreTripTrailerCheck() {
+      const trailers = (appState.activeEquipment.trailers || []).filter(t => t && t.id);
+      ptTrailerCheckDraft = trailers.map(t => ({
+        id: t.id,
+        position: t.position || 'Single',
+        inspectionDate: toInspMmYy(t.inspectionDate),
+        registrationVerified: Boolean(t.registrationVerified)
+      }));
+      renderPreTripTrailerCheck();
+      const modal = document.getElementById('ptTrailerCheckModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function renderPreTripTrailerCheck() {
+      document.getElementById('ptTrailerCheckList').innerHTML = ptTrailerCheckDraft.map((t, i) => `
+        <div class="rounded-2xl bg-black/30 border border-white/15 p-3.5 space-y-2.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="font-mono text-lg font-black text-white">📦 #${escapeHtml(t.id)}</span>
+            <span class="px-2 py-0.5 rounded-lg bg-white/10 text-[11px] font-mono font-bold text-white/70">${escapeHtml(t.position)}</span>
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label for="ptChkInsp_${i}" class="block text-[11px] font-bold text-white/60 mb-1">Inspection Date (MM/YY)</label>
+              <input type="text" inputmode="numeric" maxlength="5" autocomplete="off" placeholder="MM/YY" id="ptChkInsp_${i}" value="${escapeHtml(t.inspectionDate)}"
+                oninput="this.value = formatInspMmYyTyping(this.value); ptTrailerCheckDraft[${i}].inspectionDate = this.value"
+                class="w-full rounded-xl bg-black/40 border border-white/20 px-3 py-2.5 font-mono text-base font-bold text-white focus:outline-none focus:border-[#FFB400]" />
+            </div>
+            <div>
+              <span class="block text-[11px] font-bold text-white/60 mb-1">Registration Verified</span>
+              <button type="button" onclick="togglePreTripCheckRegistration(${i})" aria-pressed="${t.registrationVerified ? 'true' : 'false'}" id="ptChkReg_${i}"
+                class="w-full py-2.5 px-2 rounded-xl text-sm font-extrabold border flex items-center justify-center gap-1.5 transition ${
+                  t.registrationVerified ? 'bg-emerald-500/20 border-emerald-500 text-emerald-300' : 'bg-black/40 border-white/20 text-white/60'}">
+                <span>${t.registrationVerified ? '☑' : '☐'}</span><span>${t.registrationVerified ? 'Verified' : 'Not checked'}</span>
+              </button>
+            </div>
+          </div>
+        </div>`).join('');
+    }
+
+    function togglePreTripCheckRegistration(i) {
+      const t = ptTrailerCheckDraft[i];
+      if (!t) return;
+      // Keep whatever was typed in the inspection boxes before re-rendering.
+      ptTrailerCheckDraft.forEach((d, j) => { const el = document.getElementById(`ptChkInsp_${j}`); if (el) d.inspectionDate = el.value; });
+      t.registrationVerified = !t.registrationVerified;
+      renderPreTripTrailerCheck();
+    }
+
+    function closePreTripTrailerCheck() {           // Back: the Pre-Trip timer keeps running
+      const modal = document.getElementById('ptTrailerCheckModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      ptTrailerCheckDraft = [];
+    }
+
+    function savePreTripTrailerCheck() {
+      if (!appState.activeTask || appState.activeTask.actionType !== 'PRE_TRIP') { closePreTripTrailerCheck(); return; }
+      const undoSnap = v3Snapshot();                // Undo also reverses the trailer check
+      const trailers = appState.activeEquipment.trailers || [];
+      ptTrailerCheckDraft.forEach((d, i) => {
+        const el = document.getElementById(`ptChkInsp_${i}`);
+        const insp = toInspMmYy(el ? el.value : d.inspectionDate);
+        const target = trailers.find(t => t && t.id === d.id);
+        if (target) { target.inspectionDate = insp; target.registrationVerified = Boolean(d.registrationVerified); }
+      });
+      closePreTripTrailerCheck();
+      endActiveTask({ undoSnap });
+    }
+
+    // opts.silent: used when Meal / Punch Out interrupts a task — no Undo toast (the caller
+    // owns the Undo snapshot) and the End entry uses opts.endDate / opts.endTime.
+    function endActiveTask(opts = {}) {
+      const task = appState.activeTask;
+      if (!task) {
+        if (!opts.silent) showToast('No active task to end.', 'info');
+        applyOperationalStateUI();
+        return null;
+      }
+      if (v2EndTaskBusy) return null;
       v2EndTaskBusy = true;
-      const v3UndoSnap = v3Snapshot();
+      const v3UndoSnap = opts.silent ? null : (opts.undoSnap || v3Snapshot());
       try {
         const now = new Date();
-        const endDate = getLocalDateStr(now);
-        const endTime = getLocalTimeStr(now);
+        const endDate = opts.endDate || getLocalDateStr(now);
+        const endTime = opts.endTime || getLocalTimeStr(now);
         const startEntry = appState.logs.find(l => l.id === task.entryId) || null;
         const durationSec = startEntry
           ? computeDurationSeconds(startEntry, { date: endDate, time: endTime })
@@ -7161,11 +7521,17 @@
 
         appState.activeTask = null;
         appState.logs.push(entry);
+        if (opts.silent) {
+          if (opts.endsLeg) entry.notes = (entry.notes || '').replace(' — leg resumed', '');
+          if (opts.note) entry.notes = [entry.notes, opts.note].filter(Boolean).join(' • ');
+          return { entry, name: getTaskDisplayName(task), durText };
+        }
         saveState();
         refreshGPS(false);
 
         v3OfferUndo(v3UndoSnap, `${getTaskDisplayName(task)} end`,
           `${getTaskDisplayName(task)} ended · ${durText}${resumesTrip ? ' · Leg ' + trip.tripNumber + ' resumed' : ''}`);
+        return { entry, name: getTaskDisplayName(task), durText };
       } finally {
         v2EndTaskBusy = false;
       }
@@ -7209,7 +7575,7 @@
       if (state === 'ACTIVE_TASK') {
         const task = appState.activeTask;
         body = `
-          <button type="button" onclick="endActiveTask()"
+          <button type="button" onclick="requestEndActiveTask()"
             class="w-full py-5 px-4 rounded-2xl bg-feeder-gold hover:bg-amber-400 active:scale-[0.99] text-feeder-darkbrown shadow-xl shadow-amber-500/30 transition flex flex-col items-center gap-1">
             <span class="font-black text-base sm:text-lg tracking-wide leading-tight text-center">${escapeHtml(getEndTaskButtonLabel(task))} — <span class="v2-task-timer font-mono">${formatHMS(getActiveTaskElapsedSec())}</span></span>
             <span class="text-[11px] font-mono font-bold opacity-75">Started ${escapeHtml(task.startTime || '')}${task.tripNumber ? ' • Leg ' + task.tripNumber : ''} • tap to end &amp; record end time</span>
@@ -7249,7 +7615,7 @@
 
     function applyOperationalStateUI() {
       const state = getOperationalState();
-      const allowed = STATE_ALLOWED_ACTIONS[state] || [];
+      const allowed = getAllowedActions(state);
       let visibleCount = 0;
       document.querySelectorAll('.action-card').forEach(card => {
         const show = allowed.includes(card.dataset.action);
@@ -7728,7 +8094,7 @@
     // Primary (yellow) and optional secondary (outlined) action for the current state.
     function v3GetPlan() {
       const state = getOperationalState();
-      const allowed = (STATE_ALLOWED_ACTIONS[state] || []).slice();
+      const allowed = getAllowedActions(state);
       const mk = (action) => ({ action, label: v3ActionLabel(action, state) });
       let primary = null;
       let secondary = null;
@@ -7745,9 +8111,10 @@
             primary = mk('PUNCH_OUT_EW');
             secondary = mk('PRE_TRIP');
           } else {
-            // Outstation or Home Domicile: Pre-Trip is the highlighted choice.
-            primary = mk('PRE_TRIP');
-            secondary = mk('TRACTOR_POST_TRIP');
+            // Depart straight from Arrive with the equipment still attached (drop or keep
+            // on the Depart confirmation) — no new Pre-Trip required. Pre-Trip stays available.
+            primary = mk('DEPART');
+            secondary = mk('PRE_TRIP');
           }
           break;
         }
@@ -8016,7 +8383,7 @@
       if (v3SheetOpen) {
         peekText.textContent = `ACTIONS · ${v3SheetContext(plan)}`;
       } else if (isTask) {
-        peekText.textContent = `🔒 End ${getTaskDisplayName(appState.activeTask)} to unlock`;
+        peekText.textContent = `🔒 End ${getTaskDisplayName(appState.activeTask)} to unlock · Meal / Punch Out`;
       } else {
         peekText.textContent = `More actions (${others.length})`;
       }
@@ -8041,7 +8408,9 @@
             <span class="v3-sb-label">${escapeHtml(plan.primary.label)}</span>
             <span class="v3-sb-tag font-mono" data-v3t="TASK">${formatHMS(getActiveTaskElapsedSec())}</span>
           </button>
-          <p class="v3-sheet-lock">Other actions unlock when this task ends.</p>`;
+          ${plan.allowed.filter(a => a !== 'PUNCH_OUT_EW').map(a => btn(a, false)).join('')}
+          <p class="v3-sheet-lock">Other actions unlock when this task ends. Meal and Punch Out end it for you.</p>
+          ${plan.allowed.includes('PUNCH_OUT_EW') ? `<div class="v3-sheet-divider">END OF DAY</div>${btn('PUNCH_OUT_EW', false)}` : ''}`;
       } else {
         const ordered = V3_SHEET_ORDER.filter(a => plan.allowed.includes(a));
         const main = ordered.filter(a => a !== 'PUNCH_OUT_EW');
@@ -8360,7 +8729,7 @@
       if (v3SheetOpen) v3CloseSheet();
       if (v3DetailsOpen) v3CloseDetails();
       if (v3DrawerOpen) v3CloseDrawer();
-      if (action === 'END_TASK') endActiveTask();
+      if (action === 'END_TASK') requestEndActiveTask();
       else openActionForm(action);
     }
 
@@ -8427,9 +8796,13 @@
       const op = getLiveOnProperty();
       const legs = (appState.trips || []).filter(t => t.dailyId === s.dailyId).length;
       const noPostTrip = !v3PostTripSinceArrive();
+      const openLeg = getActiveTrip();
+      const runningTask = appState.activeTask;
       document.getElementById('v3PunchTitle').textContent = `Punch Out at ${v3HM(timeVal)}?`;
       document.getElementById('v3PunchBody').innerHTML = `
         <p>Ends workday <strong class="text-white font-mono">${escapeHtml(s.dailyId || '')}</strong> · ${legs} leg${legs === 1 ? '' : 's'}${op ? ' · On Prop ' + escapeHtml(formatDurationHuman(op.totalSec)) : ''}</p>
+        ${openLeg ? `<div class="v3-warn">⚠ Leg ${escapeHtml(String(openLeg.tripNumber))} is still open — no Arrive logged. It will be closed as ended by Punch Out.</div>` : ''}
+        ${runningTask ? `<div class="v3-warn">⚠ ${escapeHtml(getTaskDisplayName(runningTask))} is still running — it ends now.</div>` : ''}
         ${noPostTrip ? '<div class="v3-warn">⚠ No Tractor Post Trip logged since the last Arrive.</div>' : ''}
         ${v3SaveFailed || (linkedBackupFileHandle && !v3FileSyncedAt) ? '<div class="v3-warn">⚠ Backup is not up to date.</div>' : ''}
         ${appState.autoBackupOnPunchOut ? '<div class="v3-note">A JSON backup downloads automatically.</div>' : ''}
@@ -8539,6 +8912,7 @@
     // IMMEDIATE CRASH-PROOF STARTUP MOUNT
     // =========================================================================
     function initApp() {
+      try { applyAppVersionLabels(); } catch (e) {}
       try {
         tickClock();
         setInterval(tickClock, 1000);
