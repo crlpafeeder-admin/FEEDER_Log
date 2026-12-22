@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   =============================================================================
-  Feeder Daily Log — Version 3.2 (build 3.2.0+20261221.14)
+  Feeder Daily Log — Version 3.3 (build 3.3.0+20261222.15)
   Copyright 2026 Michael Pyles crlpa.feeder@gmail.com All Rights Reserved
 
   This software and its source code (HTML, CSS and JavaScript) are proprietary.
@@ -15,7 +15,7 @@
   <meta name="author" content="Michael Pyles" />
   <meta name="copyright" content="Copyright 2026 Michael Pyles crlpa.feeder@gmail.com All Rights Reserved" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Feeder Daily Log Version 3.2</title>
+  <title>Feeder Daily Log Version 3.3</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600;700;800&display=swap" rel="stylesheet">
   <script>
@@ -46,7 +46,7 @@
     };
   </script>
   <style>
-    /* Feeder Daily Log — Version 3.2 | Copyright 2026 Michael Pyles crlpa.feeder@gmail.com All Rights Reserved */
+    /* Feeder Daily Log — Version 3.3 | Copyright 2026 Michael Pyles crlpa.feeder@gmail.com All Rights Reserved */
     body {
       -webkit-tap-highlight-color: transparent;
       min-height: 100vh;
@@ -215,6 +215,39 @@
     .v3-modal-card { width: 100%; max-width: 420px; background: var(--v3-card); border: 1px solid var(--v3-border); border-radius: 20px; padding: 20px; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 30px 60px -20px rgba(0,0,0,0.95); }
     .v3-warn { border-radius: 12px; padding: 10px 12px; background: rgba(255,159,28,0.12); border: 1px solid rgba(255,159,28,0.5); color: #FFC56B; font-weight: 700; font-size: 14px; }
     .v3-note { border-radius: 12px; padding: 10px 12px; background: rgba(61,220,132,0.08); border: 1px solid rgba(61,220,132,0.35); color: #9AF0C0; font-weight: 600; font-size: 14px; }
+
+    /* ===================== Version 3.3 — Driver Manual page ===================== */
+    .v3-manual { color: rgba(255,255,255,0.86); font-size: 16px; line-height: 1.55; }
+    .v3-manual > * + * { margin-top: 14px; }
+    .v3-man-card { background: var(--v3-card); border: 1px solid var(--v3-border); border-radius: 18px; padding: 18px 16px; }
+    .v3-man-card > * + * { margin-top: 12px; }
+    .v3-man-title { font-size: 28px; line-height: 1.15; font-weight: 900; letter-spacing: -0.01em; color: var(--v3-yellow); }
+    .v3-man-ver { margin-top: 6px !important; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: rgba(255,255,255,0.6); }
+    .v3-man-flow { font-weight: 800; color: #fff; }
+    .v3-manual h3 { font-size: 20px; line-height: 1.25; font-weight: 900; color: #fff; padding-bottom: 10px; border-bottom: 2px solid var(--v3-yellow); }
+    .v3-manual h4 { font-size: 16px; font-weight: 900; color: var(--v3-yellow); margin-top: 20px; }
+    .v3-manual h4 + * { margin-top: 6px; }
+    .v3-manual [tabindex="-1"] { outline: none; scroll-margin-top: calc(var(--v3-top) + 48px + 32px); }
+    .v3-manual strong { color: #fff; font-weight: 800; }
+    .v3-manual ul { list-style: disc; padding-left: 20px; }
+    .v3-manual ol { list-style: decimal; padding-left: 24px; }
+    .v3-manual li + li { margin-top: 8px; }
+    .v3-manual li::marker { color: var(--v3-yellow); font-weight: 800; }
+    .v3-manual a { color: var(--v3-yellow); text-decoration: underline; overflow-wrap: anywhere; }
+    .v3-man-mono { font-family: 'JetBrains Mono', monospace; font-size: 0.9em; }
+    .v3-man-tip { border-radius: 12px; padding: 12px 14px; background: rgba(255,180,0,0.10); border: 1px solid rgba(255,180,0,0.35); font-size: 15px; }
+    .v3-man-toc { padding: 16px 0 6px; }
+    .v3-manual .v3-man-toc-head { margin: 0 16px; }
+    .v3-man-toc button { width: 100%; min-height: 48px; margin: 0; padding: 6px 16px; display: flex; align-items: center; gap: 12px; text-align: left; font-weight: 700; color: #fff; }
+    .v3-man-toc button + button { border-top: 1px solid var(--v3-border); }
+    .v3-man-toc button:active { background: rgba(255,255,255,0.06); }
+    .v3-man-toc button span { flex: 0 0 24px; font-family: 'JetBrains Mono', monospace; font-size: 14px; font-weight: 800; color: var(--v3-yellow); }
+    .v3-manual table { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.4; }
+    .v3-manual th, .v3-manual td { padding: 10px 8px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--v3-border); }
+    .v3-manual th:first-child { padding-left: 0; } .v3-manual td:last-child, .v3-manual th:last-child { padding-right: 0; }
+    .v3-manual thead th { font-size: 12px; font-weight: 800; color: var(--v3-yellow); }
+    .v3-manual tbody th { font-weight: 800; color: #fff; }
+    .v3-man-states th:first-child { width: 25%; } .v3-man-states th:nth-child(2) { width: 32%; }
   </style>
 </head>
 <body class="bg-stone-100 text-stone-900 dark:bg-cab-950 dark:text-stone-100 min-h-screen flex flex-col transition-colors duration-200">
@@ -245,7 +278,7 @@
           FEEDER DAILY LOG
         </h1>
         <div class="text-sm font-mono font-extrabold tracking-[0.25em] text-feeder-gold">
-          VERSION <span data-app-version>3.2</span> · BUILD <span data-app-build-number>14</span>
+          VERSION <span data-app-version>3.3</span> · BUILD <span data-app-build-number>15</span>
         </div>
       </div>
 
@@ -387,8 +420,8 @@
             <path d="M100 6c30 20 60 28 92 30v76c0 56-40 92-92 112C48 204 8 168 8 112V36c32-2 62-10 92-30z" fill="#FFB400"/>
             <path d="M70 62h74l-8 26H98v20h32l-7 24H98v44H70z" fill="#FFFFFF"/>
           </svg>
-          <div class="v3-wm-version">FEEDER DAILY LOG · VERSION <span data-app-version>3.2</span></div>
-          <div class="v3-wm-build" data-app-build>3.2.0+20261221.14</div>
+          <div class="v3-wm-version">FEEDER DAILY LOG · VERSION <span data-app-version>3.3</span></div>
+          <div class="v3-wm-build" data-app-build>3.3.0+20261222.15</div>
         </div>
         <div id="v3UndoSlot" class="v3-undo-slot" aria-live="polite"></div>
       </div>
@@ -860,6 +893,189 @@
       <div id="payResultsContainer" class="space-y-3"></div>
     </section>
 
+    <!-- ==================== VERSION 3.3: DRIVER MANUAL (side menu > Help) ==================== -->
+    <section id="manualView" class="hidden v3-manual" aria-label="Driver Manual">
+      <div class="v3-man-card v3-man-cover">
+        <h2 id="manTop" class="v3-man-title" tabindex="-1">Driver Manual</h2>
+        <p class="v3-man-ver">Version <span data-app-version>3.3</span> · Build <span data-app-build>3.3.0+20261222.15</span></p>
+        <p>Quick field reference for feeder drivers.</p>
+        <p class="v3-man-flow">Log In → Pre-Trip → Depart → Arrive → Punch Out</p>
+      </div>
+
+      <nav class="v3-man-card v3-man-toc" aria-label="Manual contents">
+        <h3 class="v3-man-toc-head">Contents</h3>
+        <button type="button" onclick="v3ManualJump('man1')"><span>1</span>What the App Does</button>
+        <button type="button" onclick="v3ManualJump('man2')"><span>2</span>First Launch &amp; Home Screen</button>
+        <button type="button" onclick="v3ManualJump('man3')"><span>3</span>Starting Your Workday — LOGIN (SW)</button>
+        <button type="button" onclick="v3ManualJump('man4')"><span>4</span>Core Daily Workflow</button>
+        <button type="button" onclick="v3ManualJump('man5')"><span>5</span>Equipment Rules</button>
+        <button type="button" onclick="v3ManualJump('man6')"><span>6</span>Timers You Will See</button>
+        <button type="button" onclick="v3ManualJump('man7')"><span>7</span>Other Common Actions</button>
+        <button type="button" onclick="v3ManualJump('man8')"><span>8</span>Viewing &amp; Editing Your Data</button>
+        <button type="button" onclick="v3ManualJump('man9')"><span>9</span>Backup &amp; Safety</button>
+        <button type="button" onclick="v3ManualJump('man10')"><span>10</span>Tips for Drivers</button>
+        <button type="button" onclick="v3ManualJump('man11')"><span>11</span>Quick Reference — Allowed Actions</button>
+        <button type="button" onclick="v3ManualJump('man12')"><span>12</span>Support &amp; Version Info</button>
+      </nav>
+
+      <p class="v3-man-tip"><strong>Tip:</strong> This manual is always in the menu (☰) under Help. The big yellow button on the Home screen always shows the next recommended action.</p>
+
+      <article class="v3-man-card">
+        <h3 id="man1" tabindex="-1">1. What the App Does</h3>
+        <p>Feeder Daily Log records your entire workday with automatic date, time, and GPS for every entry. It tracks equipment (tractor, trailers, dolly), legs (trips), delays, pit stops, non-driving time, unpaid meals, on-property time, and Premium Service Pay.</p>
+        <p>The app creates a Daily ID, runs live timers, and calculates pay including overtime and premiums. Everything is stored on your device; you can also link a backup file or export JSON/CSV at any time.</p>
+      </article>
+
+      <article class="v3-man-card">
+        <h3 id="man2" tabindex="-1">2. First Launch &amp; Home Screen</h3>
+        <p>On first open you see a short gold/matrix splash (auto-dismisses in about 1.8 seconds, or tap <strong>Enter App</strong>). You then land on the single-screen <strong>Home</strong> view.</p>
+        <h4>Home screen layout</h4>
+        <ul>
+          <li><strong>Top bar</strong> — Menu (☰), title, GPS status (tap to refresh), Save/Backup status.</li>
+          <li><strong>Status strip</strong> — Current status, tractor number, timers, and key info. Tap for Shift Details.</li>
+          <li><strong>Middle area</strong> — Faded logo watermark, plus the Undo bar when available.</li>
+          <li><strong>Big yellow button</strong> — The recommended next action (LOGIN, Start Pre-Trip, Depart, Arrive, End Task, etc.).</li>
+          <li><strong>Bottom peek bar</strong> — “More actions.” Tap to open the full action sheet.</li>
+        </ul>
+        <p class="v3-man-tip"><strong>GPS tip:</strong> The GPS dot is green when the fix is fresh and accurate, amber when old or weak, and red when unavailable. Always tap the GPS icon to refresh before Depart or Arrive.</p>
+      </article>
+
+      <article class="v3-man-card">
+        <h3 id="man3" tabindex="-1">3. Starting Your Workday — LOGIN (SW)</h3>
+        <ol>
+          <li>From Home, tap the big yellow <strong>LOGIN (SW)</strong> button.</li>
+          <li>Enter your <strong>Job #</strong> (becomes part of the Daily ID), <strong>SW (Start Work) time</strong>, and <strong>Home Domicile SLIC</strong>.</li>
+          <li>Date and GPS are captured automatically. Use “Stamp Now + GPS” if you need a fresh stamp.</li>
+          <li>Save.</li>
+        </ol>
+        <p>A Daily ID is created (for example <strong class="v3-man-mono">2026-12-21_JOB123</strong>). Your shift timer starts from the SW time you entered. You are now Logged In and only allowed actions appear.</p>
+        <p>If the same Daily ID already exists, the app asks whether to reopen it — choose reopen when continuing the same workday.</p>
+      </article>
+
+      <article class="v3-man-card">
+        <h3 id="man4" tabindex="-1">4. Core Daily Workflow</h3>
+        <p>The app only shows actions that are currently allowed. Follow this sequence for a normal day:</p>
+        <ol>
+          <li><strong>LOGIN (SW)</strong> — Starts the workday and creates the Daily ID.</li>
+          <li><strong>Pre-Trip</strong> — Starts a timed Pre-Trip. Inspect tractor, trailers, SLIC, dolly, odometer, etc. When finished, tap <strong>END PRE-TRIP</strong>. If trailers are attached, an optional trailer check (inspection date MM/YY + registration verified) appears when you end Pre-Trip.</li>
+          <li><strong>Depart</strong> — Creates a new <strong>Leg</strong>. Confirm equipment (or bobtail), destination SLIC, and starting odometer. A Premium Service Pay splash appears automatically the first time you depart with a qualifying setup (Bobtail + Dolly, Tractor + Trailer + Dolly, or Tractor + Doubles).</li>
+          <li><strong>While en route</strong> — You can start a <strong>Delay</strong>, <strong>Pit Stop</strong> (restroom — keeps equipment), <strong>Break</strong> (paid), or <strong>Unpaid Meal</strong>. End any of these with the big yellow END button; the leg resumes when appropriate.</li>
+          <li><strong>Arrive</strong> — Closes the leg. Enter arrival SLIC, odometer, and decide what equipment to keep or drop.</li>
+          <li><strong>After Arrive</strong> — Depart on the next leg (a new Pre-Trip is available but not required), or do <strong>Tractor Post Trip</strong> then <strong>Punch Out (EW)</strong>.</li>
+        </ol>
+        <p class="v3-man-tip"><strong>Punch Out (EW)</strong> is available any time you are logged in. It ends the entire workday, closes any open leg, stops timers, and can auto-download a JSON backup. It cannot be undone — use Edit in the Daily Log if you need to correct something later.</p>
+      </article>
+
+      <article class="v3-man-card">
+        <h3 id="man5" tabindex="-1">5. Equipment Rules</h3>
+        <ul>
+          <li>Active equipment (tractor, trailers, dolly) carries forward automatically.</li>
+          <li>On Depart you can drop equipment at the hub if needed.</li>
+          <li>On Arrive you choose what to keep or drop.</li>
+          <li>Bobtail is detected automatically when there are no trailers and no dolly.</li>
+          <li>Premium Service Pay is calculated from the equipment on the Depart entry.</li>
+        </ul>
+      </article>
+
+      <article class="v3-man-card">
+        <h3 id="man6" tabindex="-1">6. Timers You Will See</h3>
+        <p>Live timers appear on the status strip, the status bar at the top of other pages, and action buttons:</p>
+        <table>
+          <thead><tr><th scope="col">Timer</th><th scope="col">What it measures</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">SHIFT</th><td>From your SW (Start Work) time</td></tr>
+            <tr><th scope="row">LEG</th><td>From Depart until Arrive</td></tr>
+            <tr><th scope="row">TASK</th><td>Pre-Trip, Delay, Pit Stop, Non-Driving, or Unpaid Meal</td></tr>
+            <tr><th scope="row">ON PROP</th><td>On-property time (live while open)</td></tr>
+          </tbody>
+        </table>
+      </article>
+
+      <article class="v3-man-card">
+        <h3 id="man7" tabindex="-1">7. Other Common Actions</h3>
+        <ul>
+          <li><strong>Non-Driving Activity</strong> — Shift, Break, Fuel, Wash, Clean Out, or Other (timed). While en route, only <strong>Break</strong> is available.</li>
+          <li><strong>Break</strong> — Paid on-duty break. En route, tap More actions, then Break; ending it resumes the leg. At other times, choose it under Non-Driving Activity.</li>
+          <li><strong>Unpaid Meal</strong> — Meal Start/End — explicitly unpaid, no equipment required. Available any time you are logged in, unless a meal is already running.</li>
+          <li><strong>Tractor Post Trip</strong> — End-of-shift tractor inspection (recommended before Punch Out).</li>
+          <li><strong>Delay</strong> — Can be started before you depart or while en route. Ending an en route Delay resumes the leg.</li>
+          <li><strong>Pit Stop</strong> — Can be started while en route; ending it resumes the leg.</li>
+        </ul>
+      </article>
+
+      <article class="v3-man-card">
+        <h3 id="man8" tabindex="-1">8. Viewing &amp; Editing Your Data</h3>
+        <h4>Side menu (☰)</h4>
+        <ul>
+          <li>Home</li>
+          <li>Log / Daily Workflow</li>
+          <li>View Daily Log</li>
+          <li>View Timeline</li>
+          <li>Daily Pay Calculation</li>
+          <li><strong>Backup &amp; Data</strong> — Sync File, Export JSON, Restore Backup</li>
+          <li><strong>Settings</strong> — Hourly Rate, Replay Intro</li>
+          <li><strong>Help</strong> — Driver Manual</li>
+        </ul>
+        <h4>Daily Log</h4>
+        <p>Filter by search or date, newest/oldest order, edit any entry, export CSV (choose workdays) or JSON, and import/restore a previous JSON backup (merge or replace).</p>
+        <h4>Timeline</h4>
+        <p>Visual day view with nodes, durations, mileage, and GPS trail. Copy summary or export the day as PDF.</p>
+        <h4>Pay</h4>
+        <p>Set your hourly rate once. The app applies overtime (1.5× after 8 h on 5×8 or 10 h on 4×10), double time on holidays and the 7th consecutive day, holiday pay, and the +$0.50/hr doubles premium. Switch dates to see daily or weekly totals.</p>
+      </article>
+
+      <article class="v3-man-card">
+        <h3 id="man9" tabindex="-1">9. Backup &amp; Safety</h3>
+        <ul>
+          <li>The app auto-saves to your browser/device storage.</li>
+          <li><strong>Link Backup File</strong> (where supported) writes a live JSON file every time you save.</li>
+          <li><strong>Auto-Backup on Punch Out</strong> downloads a JSON file when you end the day (recommended to leave ON).</li>
+          <li>Export JSON from the side menu, or JSON and CSV from the Daily Log, at any time.</li>
+          <li>GPS and storage status are shown as colored dots in the top bar.</li>
+          <li><strong>Undo</strong> — After most actions a green Undo bar appears for 10 seconds. Tap it immediately if you made a mistake.</li>
+        </ul>
+      </article>
+
+      <article class="v3-man-card">
+        <h3 id="man10" tabindex="-1">10. Tips for Drivers</h3>
+        <ul>
+          <li>Always check the GPS dot before Depart or Arrive.</li>
+          <li>Use the big yellow button — it is the next logical step.</li>
+          <li>Tap the status strip anytime for full Shift Details (Daily ID, equipment, odometer, on-property time, etc.).</li>
+          <li>If a shift from a previous day is still open, the app will warn you.</li>
+          <li>For multi-leg days, you can Depart straight from Arrive without a new Pre-Trip. Do another Pre-Trip when you change equipment.</li>
+          <li>Premium Service Pay is announced only once per Daily ID (first qualifying Depart).</li>
+          <li>Keep your Home Domicile accurate — it becomes the return destination for every leg.</li>
+        </ul>
+      </article>
+
+      <article class="v3-man-card">
+        <h3 id="man11" tabindex="-1">11. Quick Reference — Allowed Actions by State</h3>
+        <p>Once you are logged in, Punch Out is always available, and so is Unpaid Meal unless a meal is already running.</p>
+        <table class="v3-man-states">
+          <thead><tr><th scope="col">State</th><th scope="col">Yellow button</th><th scope="col">Also available</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Off Duty</th><td>LOGIN (SW)</td><td>—</td></tr>
+            <tr><th scope="row">Logged In</th><td>Start Pre-Trip</td><td>Delay, Non-Driving, Unpaid Meal, Punch Out</td></tr>
+            <tr><th scope="row">Pre-Trip Done</th><td>Depart</td><td>Pre-Trip other equipment, Delay, Non-Driving, Unpaid Meal, Punch Out</td></tr>
+            <tr><th scope="row">En Route</th><td>Arrive</td><td>Delay, Pit Stop, Break, Unpaid Meal, Punch Out</td></tr>
+            <tr><th scope="row">Active Task</th><td>END [Task]</td><td>Unpaid Meal, Punch Out (either one ends the task)</td></tr>
+            <tr><th scope="row">Arrived</th><td>Depart (next leg), or Punch Out after a Tractor Post Trip</td><td>Pre-Trip, Non-Driving, Unpaid Meal, Tractor Post Trip, Punch Out</td></tr>
+          </tbody>
+        </table>
+      </article>
+
+      <article class="v3-man-card">
+        <h3 id="man12" tabindex="-1">12. Support &amp; Version Info</h3>
+        <p>App version and build number appear on the splash screen, watermark, and in the side menu’s About section. Tap the build number there to copy it. For questions or feedback contact the developer.</p>
+        <p><strong>Feeder Daily Log Version <span data-app-version>3.3</span></strong><br>Build <span class="v3-man-mono" data-app-build>3.3.0+20261222.15</span><br>&copy; 2026 Michael Pyles · <a href="mailto:crlpa.feeder@gmail.com">crlpa.feeder@gmail.com</a> · All Rights Reserved</p>
+      </article>
+
+      <p class="v3-man-tip">This manual covers normal day-to-day use. The app enforces the correct sequence so you cannot log out-of-order actions, which keeps your records clean for payroll and audits.</p>
+
+      <button type="button" class="v3-btn-outline" onclick="v3ManualJump('manTop')">↑ Back to top</button>
+    </section>
+
   </main>
 
   <!-- ==================== COPYRIGHT FOOTER ==================== -->
@@ -936,9 +1152,14 @@
       <button type="button" class="v3-drawer-item" onclick="v3CloseDrawer(); replaySplashScreen()">
         <span class="v3-di-icon">▶</span><span class="v3-di-label">Replay Intro</span>
       </button>
+
+      <div class="v3-di-section">Help</div>
+      <button type="button" class="v3-drawer-item" data-v3nav="manual" onclick="v3Nav('manual')">
+        <span class="v3-di-icon" aria-hidden="true">?</span><span class="v3-di-label">Driver Manual</span>
+      </button>
       <div class="v3-drawer-about">
-        <div class="font-black text-white/80">Feeder Daily Log · Version <span data-app-version>3.2</span></div>
-        <button type="button" onclick="copyAppBuild()" title="Tap to copy the build number" class="font-mono text-[11px] text-white/55 hover:text-[#FFB400]">Build <span data-app-build>3.2.0+20261221.14</span> ⧉</button>
+        <div class="font-black text-white/80">Feeder Daily Log · Version <span data-app-version>3.3</span></div>
+        <button type="button" onclick="copyAppBuild()" title="Tap to copy the build number" class="font-mono text-[11px] text-white/55 hover:text-[#FFB400]">Build <span data-app-build>3.3.0+20261222.15</span> ⧉</button>
         <div>&copy; Copyright 2026 Michael Pyles</div>
         <div><a href="mailto:crlpa.feeder@gmail.com" class="text-[#FFB400]">crlpa.feeder@gmail.com</a> · All Rights Reserved</div>
       </div>
@@ -1127,17 +1348,17 @@
 
   <script>
     // =========================================================================
-    // Feeder Daily Log — Version 3.2
+    // Feeder Daily Log — Version 3.3
     // Copyright 2026 Michael Pyles crlpa.feeder@gmail.com All Rights Reserved
     // =========================================================================
 
     // ---------- App version & build number (bump these two lines each release) ----------
     // Build = release date (YYYYMMDD) + production release count. 3.0 was release 13.
-    const APP_VERSION = '3.2.0';
-    const APP_BUILD = '20261221.14';
-    const APP_VERSION_SHORT = APP_VERSION.split('.').slice(0, 2).join('.');   // "3.2"
-    const APP_BUILD_FULL = `${APP_VERSION}+${APP_BUILD}`;                     // "3.2.0+20261221.14"
-    const APP_BUILD_NUMBER = APP_BUILD.split('.').pop();                       // "14"
+    const APP_VERSION = '3.3.0';
+    const APP_BUILD = '20261222.15';
+    const APP_VERSION_SHORT = APP_VERSION.split('.').slice(0, 2).join('.');   // "3.3"
+    const APP_BUILD_FULL = `${APP_VERSION}+${APP_BUILD}`;                     // "3.3.0+20261222.15"
+    const APP_BUILD_NUMBER = APP_BUILD.split('.').pop();                       // "15"
 
     // Fills every on-screen version label (watermark, drawer About, intro splash, tab title).
     function applyAppVersionLabels() {
@@ -2179,6 +2400,7 @@
       const log = document.getElementById('logView');
       const timeline = document.getElementById('timelineView');
       const pay = document.getElementById('payView');
+      const manual = document.getElementById('manualView');
       const navPay = document.getElementById('navPayBtn');
       const navActions = document.getElementById('navActionsBtn');
       const navLog = document.getElementById('navLogBtn');
@@ -2193,6 +2415,7 @@
       log.classList.add('hidden');
       timeline.classList.add('hidden');
       if (pay) pay.classList.add('hidden');
+      if (manual) manual.classList.add('hidden');
 
       if (navPay) navPay.className = inactiveTabClass;
       navActions.className = inactiveTabClass;
@@ -2234,6 +2457,8 @@
         if (subNav) subNav.classList.remove('hidden');
         if (pay) pay.classList.remove('hidden');
         if (navPay) navPay.className = activeTabClass;
+      } else if (viewName === 'manual') {
+        if (manual) manual.classList.remove('hidden');
       }
       v3AfterViewChange(viewName);
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -2284,8 +2509,9 @@
       v2LoginReopenConfirmed = false;
 
       document.getElementById('activeActionType').value = actionType;
-      document.getElementById('formTitle').textContent = meta.title;
-      document.getElementById('formSubtitle').textContent = meta.subtitle;
+      const breakOnly = isEnRouteBreakOnly(actionType);
+      document.getElementById('formTitle').textContent = breakOnly ? 'Break' : meta.title;
+      document.getElementById('formSubtitle').textContent = breakOnly ? 'Paid on-duty break — the leg resumes when you end it' : meta.subtitle;
       document.getElementById('formSubmitBtn').textContent = meta.btnText;
 
       const pill = document.getElementById('formStepPill');
@@ -3247,6 +3473,24 @@
 
     // --- NON-DRIVING ACTIVITY (SHIFT, BREAK, FUEL, WASH, CLEAN OUT, OTHER) ---
     function buildNonDrivingForm(container) {
+      if (isEnRouteBreakOnly('NON_DRIVING')) {
+        selectedSubReason = 'Break';
+        selectedPhase = 'Start';
+        container.innerHTML = `
+          <div class="bg-white dark:bg-cab-900 rounded-2xl p-4 sm:p-5 border border-stone-200 dark:border-cab-700 shadow-sm space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-sm font-black text-purple-600 dark:text-purple-400">☕ On-Duty Paid Break</h3>
+              <span class="text-xs font-mono text-stone-500 dark:text-stone-400">Keeps equipment</span>
+            </div>
+            <div>
+              <label for="ndNotes" class="block text-xs font-bold text-stone-500 dark:text-stone-400 mb-1">Notes <span class="text-stone-400 font-normal">(Optional — break location or notes)</span></label>
+              <textarea id="ndNotes" rows="3" placeholder="e.g. Rest area, mile marker..."
+                class="w-full rounded-xl bg-stone-50 dark:bg-cab-800 border border-stone-300 dark:border-cab-700 px-3.5 py-2.5 text-sm focus:outline-none focus:border-feeder-gold"></textarea>
+            </div>
+          </div>
+        `;
+        return;
+      }
       selectedSubReason = 'Shift';
       selectedPhase = 'Start';
       const activities = [
@@ -3791,6 +4035,10 @@
         } else {
           entry.reason = `${selectedSubReason} (Start)`;
           appState.shiftStatus = `Non-Driving (${selectedSubReason})`;
+        }
+        if (getActiveTrip() && appState.latestDepart) {
+          entry.equipment = JSON.parse(JSON.stringify(appState.latestDepart.equipment));
+          entry.isBobtail = Boolean(appState.latestDepart.isBobtail);
         }
         entry.notes = notes;
       } else if (actionType === 'UNPAID_TIME') {
@@ -4681,7 +4929,8 @@
     const PDF_TIMELINE_TYPES = ['LOGIN_SW', 'DEPART', 'DELAY', 'PIT_STOP', 'RESUME_TRIP', 'ARRIVE', 'UNPAID_TIME', 'PUNCH_OUT_EW'];
     const PDF_COLORS = {
       LOGIN_SW: [16, 185, 129], DEPART: [255, 181, 0], ARRIVE: [5, 150, 105], DELAY: [225, 29, 72],
-      PIT_STOP: [225, 29, 72], RESUME_TRIP: [16, 185, 129], UNPAID_TIME: [234, 88, 12], PUNCH_OUT_EW: [53, 28, 21]
+      PIT_STOP: [225, 29, 72], RESUME_TRIP: [16, 185, 129], UNPAID_TIME: [234, 88, 12], PUNCH_OUT_EW: [53, 28, 21],
+      NON_DRIVING: [147, 51, 234]
     };
 
     function pdfEntryLabel(item) {
@@ -4692,6 +4941,7 @@
         case 'ARRIVE': return `Arrive${item.tripNumber ? ' - Leg ' + item.tripNumber : ''}`;
         case 'DELAY': return isEnd ? `Delay Ended${item.reason ? ' (' + item.reason.replace(/^End Delay\s*/, '').replace(/[()]/g, '') + ')' : ''}` : `Delay${item.reason ? ' - ' + item.reason : ''}`;
         case 'PIT_STOP': return 'Delay - Pit Stop (Restroom)';
+        case 'NON_DRIVING': return `Non-Driving${item.reason ? ' - ' + item.reason : ''}`;
         case 'RESUME_TRIP': return item.reason ? `${item.reason} / Resume Leg` : 'Resume Leg';
         case 'UNPAID_TIME': return (isEnd || /\(End\)/.test(item.reason || '')) ? 'Unpaid Time Ended (Meal)' : 'Unpaid Time - Meal';
         case 'PUNCH_OUT_EW': return 'Punch Out (EW)';
@@ -4846,7 +5096,8 @@
         doc.text('TIMELINE', M, y);
         y += 20;
 
-        const events = dayLogs.filter(l => PDF_TIMELINE_TYPES.includes(l.actionType));
+        const events = dayLogs.filter(l => PDF_TIMELINE_TYPES.includes(l.actionType) ||
+          (l.actionType === 'NON_DRIVING' && l.tripId));   // a Break taken during a leg
         const lineX = M + 62;
         const textX = lineX + 16;
         const textW = W - M - textX;
@@ -6806,14 +7057,15 @@
     // =========================================================================
     const HOME_DOMICILE_KEY = 'feeder_home_domicile_v1';
     const TIMED_TASK_TYPES = ['PRE_TRIP', 'DELAY', 'PIT_STOP', 'NON_DRIVING', 'UNPAID_TIME'];
-    const TRIP_EVENT_TYPES = ['DELAY', 'PIT_STOP', 'UNPAID_TIME', 'RESUME_TRIP', 'ARRIVE'];
+    const TRIP_EVENT_TYPES = ['DELAY', 'PIT_STOP', 'NON_DRIVING', 'UNPAID_TIME', 'RESUME_TRIP', 'ARRIVE'];
     const SESSION_PHASES = ['LOGGED_IN', 'PRE_TRIP_DONE', 'ARRIVED'];
 
     const STATE_ALLOWED_ACTIONS = {
       LOGGED_OUT: ['LOGIN_SW'],
       LOGGED_IN: ['PRE_TRIP', 'DELAY', 'NON_DRIVING', 'UNPAID_TIME', 'PUNCH_OUT_EW'],
       PRE_TRIP_DONE: ['PRE_TRIP', 'DEPART', 'DELAY', 'NON_DRIVING', 'UNPAID_TIME', 'PUNCH_OUT_EW'],
-      EN_ROUTE: ['ARRIVE', 'DELAY', 'PIT_STOP', 'UNPAID_TIME', 'PUNCH_OUT_EW'],
+      // En route, Non-Driving is limited to Break (see isEnRouteBreakOnly).
+      EN_ROUTE: ['ARRIVE', 'DELAY', 'PIT_STOP', 'NON_DRIVING', 'UNPAID_TIME', 'PUNCH_OUT_EW'],
       ARRIVED: ['DEPART', 'PRE_TRIP', 'NON_DRIVING', 'UNPAID_TIME', 'TRACTOR_POST_TRIP', 'PUNCH_OUT_EW'],
       // Meal and Punch Out are always available: saving either one ends the running task first.
       ACTIVE_TASK: ['UNPAID_TIME', 'PUNCH_OUT_EW']
@@ -6953,6 +7205,11 @@
       return SESSION_PHASES.includes(s.phase) ? s.phase : 'LOGGED_IN';
     }
 
+    // While a leg is active the only Non-Driving activity offered is a paid Break.
+    function isEnRouteBreakOnly(actionType) {
+      return actionType === 'NON_DRIVING' && Boolean(getActiveTrip());
+    }
+
     function isActionAllowedNow(actionType) {
       return getAllowedActions().includes(actionType);
     }
@@ -6975,7 +7232,7 @@
         case 'ACTIVE_TASK': return `In Progress: ${getTaskDisplayName(appState.activeTask)}`;
         case 'LOGGED_IN': return 'Next: Pre-Trip';
         case 'PRE_TRIP_DONE': return 'Next: Depart, Non-Driving or PT other Equipment';
-        case 'EN_ROUTE': return `Leg ${getActiveTrip().tripNumber}: Arrival (or Delay / Pit Stop / Unpaid Time)`;
+        case 'EN_ROUTE': return `Leg ${getActiveTrip().tripNumber}: Arrival (or Delay / Pit Stop / Break / Unpaid Time)`;
         case 'ARRIVED': return 'Next: Depart, Pre-Trip, Post Trip or Punch Out';
         default: return '';
       }
@@ -7016,7 +7273,7 @@
         case 'PRE_TRIP': return 'Pre-Trip';
         case 'DELAY': return base ? `Delay (${base})` : 'Delay';
         case 'PIT_STOP': return 'Pit Stop';
-        case 'NON_DRIVING': return base ? `Non-Driving: ${base}` : 'Non-Driving Activity';
+        case 'NON_DRIVING': return base === 'Break' ? 'Break' : (base ? `Non-Driving: ${base}` : 'Non-Driving Activity');
         case 'UNPAID_TIME': return 'Unpaid Meal';
         default: return (ACTION_META[task.actionType] && ACTION_META[task.actionType].title) || 'Task';
       }
@@ -7030,7 +7287,7 @@
         case 'PRE_TRIP': return 'END PRE-TRIP';
         case 'DELAY': return enRoute ? 'END DELAY AND RESUME LEG' : 'END DELAY';
         case 'PIT_STOP': return enRoute ? 'END PIT STOP AND RESUME LEG' : 'END PIT STOP';
-        case 'NON_DRIVING': return base ? `END ${base.toUpperCase()}` : 'END NON-DRIVING';
+        case 'NON_DRIVING': return `END ${base ? base.toUpperCase() : 'NON-DRIVING'}${enRoute ? ' AND RESUME LEG' : ''}`;
         case 'UNPAID_TIME': return enRoute ? 'END UNPAID MEAL AND RESUME LEG' : 'END UNPAID MEAL';
         default: return 'END TASK';
       }
@@ -7457,8 +7714,8 @@
         const durText = formatDurationHuman(durationSec);
         const trip = getActiveTrip();
         const enRoute = task.context === 'enroute' && trip;
-        // En-route Delay, Pit Stop and Unpaid Meal all end by resuming the same leg.
-        const resumesTrip = enRoute && (task.actionType === 'DELAY' || task.actionType === 'PIT_STOP' || task.actionType === 'UNPAID_TIME');
+        // En-route Delay, Pit Stop, Break and Unpaid Meal all end by resuming the same leg.
+        const resumesTrip = enRoute && (task.actionType === 'DELAY' || task.actionType === 'PIT_STOP' || task.actionType === 'NON_DRIVING' || task.actionType === 'UNPAID_TIME');
         const actionType = resumesTrip ? 'RESUME_TRIP' : task.actionType;
         const baseReason = (task.reason || '').replace(/\s*\(Start\)\s*$/, '');
 
@@ -7673,10 +7930,12 @@
     function decorateV2Form(actionType, container) {
       const submitBtn = document.getElementById('formSubmitBtn');
       if (submitBtn && V2_START_BTN_TEXT[actionType]) submitBtn.textContent = V2_START_BTN_TEXT[actionType];
+      const breakOnly = isEnRouteBreakOnly(actionType);
+      if (submitBtn && breakOnly) submitBtn.textContent = 'SAVE & START BREAK TIMER';
 
       if (TIMED_TASK_TYPES.includes(actionType)) {
-        const taskName = { PRE_TRIP: 'Pre-Trip', DELAY: 'Delay', PIT_STOP: 'Pit Stop', NON_DRIVING: 'Non-Driving', UNPAID_TIME: 'Unpaid Meal' }[actionType];
-        const endLabel = getEndTaskButtonLabel({ actionType, context: getActiveTrip() ? 'enroute' : 'pre' });
+        const taskName = breakOnly ? 'Break' : { PRE_TRIP: 'Pre-Trip', DELAY: 'Delay', PIT_STOP: 'Pit Stop', NON_DRIVING: 'Non-Driving', UNPAID_TIME: 'Unpaid Meal' }[actionType];
+        const endLabel = getEndTaskButtonLabel({ actionType, reason: breakOnly ? 'Break' : '', context: getActiveTrip() ? 'enroute' : 'pre' });
         container.insertAdjacentHTML('afterbegin', `
           <div class="rounded-2xl bg-feeder-gold/15 border-2 border-feeder-gold/60 px-4 py-3 text-xs text-stone-700 dark:text-amber-100/90">
             <strong class="text-feeder-brown dark:text-feeder-gold">⏱ Timed Task:</strong>
@@ -8083,7 +8342,7 @@
         case 'ARRIVE': return 'Arrive';
         case 'DELAY': return 'Delay';
         case 'PIT_STOP': return 'Pit Stop';
-        case 'NON_DRIVING': return 'Non-Driving Activity';
+        case 'NON_DRIVING': return state === 'EN_ROUTE' ? 'Break' : 'Non-Driving Activity';
         case 'UNPAID_TIME': return 'Unpaid Meal';
         case 'TRACTOR_POST_TRIP': return 'Tractor Post Trip';
         case 'PUNCH_OUT_EW': return 'Punch Out (EW)';
@@ -8207,7 +8466,8 @@
       const task = appState.activeTask;
       if (state === 'LOGGED_OUT') return '<span class="v3-badge v3-badge-off">Off Duty</span>';
       if (state === 'ACTIVE_TASK') {
-        const name = V3_TASK_BADGE[task && task.actionType] || 'TASK';
+        const isBreak = task && task.actionType === 'NON_DRIVING' && /^Break\b/.test(task.reason || '');
+        const name = isBreak ? 'BREAK' : (V3_TASK_BADGE[task && task.actionType] || 'TASK');
         return `<span class="v3-badge v3-badge-task">${escapeHtml(name)}${trip ? ' · Leg ' + escapeHtml(trip.tripNumber) : ''}</span>`;
       }
       if (state === 'EN_ROUTE') return `<span class="v3-badge">En Route · Leg ${escapeHtml(trip ? trip.tripNumber : '')}</span>`;
@@ -8395,7 +8655,7 @@
         else if (action === 'UNPAID_TIME') tag = '<span class="v3-sb-tag text-[#FF9F1C]">UNPAID</span>';
         else if (action === 'TRACTOR_POST_TRIP' && postDone) tag = `<span class="v3-sb-tag text-[#3DDC84]">✓ ${escapeHtml(v3HM(postDone.time))}</span>`;
         return `<button type="button" class="v3-sheet-btn ${isNext ? 'v3-is-next' : ''}" onclick="v3Act('${action}')">
-          <span class="v3-sb-icon" aria-hidden="true">${V3_ICONS[action] || '•'}</span>
+          <span class="v3-sb-icon" aria-hidden="true">${action === 'NON_DRIVING' && plan.state === 'EN_ROUTE' ? '☕' : (V3_ICONS[action] || '•')}</span>
           <span class="v3-sb-label">${escapeHtml(v3ActionLabel(action, plan.state))}</span>${tag}
         </button>`;
       };
@@ -8556,7 +8816,7 @@
         if (linkedBackupFileHandle && v3FileSyncedAt) sync.textContent = `✓ ${getLocalTimeStr(new Date(v3FileSyncedAt)).slice(0, 5)}`;
         else sync.textContent = typeof window.showSaveFilePicker === 'function' ? 'Not linked' : 'Not supported here';
       }
-      const activeKey = { home: 'home', log: 'log', timeline: 'timeline', pay: 'pay' }[v3CurrentView] || '';
+      const activeKey = { home: 'home', log: 'log', timeline: 'timeline', pay: 'pay', manual: 'manual' }[v3CurrentView] || '';
       document.querySelectorAll('[data-v3nav]').forEach(b => b.classList.toggle('v3-active', b.dataset.v3nav === activeKey));
     }
 
@@ -8601,6 +8861,11 @@
         v3OpenSheet();
         return;
       }
+      if (target === 'manual') {
+        // v3AfterViewChange closes the drawer, so its history entry is reused by the manual.
+        switchView('manual');
+        return;
+      }
       v3CloseDrawer();
       if (target === 'home') switchView('home');
       else if (target === 'log') switchView('log');
@@ -8608,8 +8873,17 @@
       else if (target === 'pay') openDailyPay();
     }
 
-    // ---------- Android back button closes overlays ----------
-    function v3AnyOverlayOpen() { return v3SheetOpen || v3DrawerOpen || v3DetailsOpen || v3SavePopOpen; }
+    // ---------- Driver Manual (Version 3.3) ----------
+    function v3ManualJump(id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      const calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      el.focus({ preventScroll: true });
+      el.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
+    }
+
+    // ---------- Android back button closes overlays, and returns Home from the manual ----------
+    function v3AnyOverlayOpen() { return v3SheetOpen || v3DrawerOpen || v3DetailsOpen || v3SavePopOpen || v3CurrentView === 'manual'; }
 
     function v3PushHistory() {
       if (v3HistoryPushed) return;
@@ -8626,6 +8900,12 @@
       if (v3IgnorePops > 0) { v3IgnorePops--; return; }
       if (!v3HistoryPushed) return;
       v3HistoryPushed = false;
+      if (v3CurrentView === 'manual') {
+        // Backup menu open over the manual: Back closes only the menu.
+        if (v3SavePopOpen) { v3CloseSavePopover(true); v3PushHistory(); }
+        else switchView('home');
+        return;
+      }
       v3CloseSheet(true);
       v3CloseDrawer(true);
       v3CloseDetails(true);
@@ -8840,6 +9120,7 @@
 
     // ---------- View changes & master render ----------
     function v3AfterViewChange(viewName) {
+      const leavingManual = v3CurrentView === 'manual' && viewName !== 'manual';
       v3CurrentView = viewName;
       document.body.classList.toggle('v3-on-home', viewName === 'home');
       const menuBtn = document.getElementById('v3MenuBtn');
@@ -8848,7 +9129,7 @@
       if (title) {
         const formTitle = document.getElementById('formTitle');
         title.textContent = {
-          home: 'Feeder Daily Log', log: 'Daily Log', timeline: 'Timeline', pay: 'Daily Pay',
+          home: 'Feeder Daily Log', log: 'Daily Log', timeline: 'Timeline', pay: 'Daily Pay', manual: 'Driver Manual',
           form: formTitle ? formTitle.textContent : 'Feeder Daily Log'
         }[viewName] || 'Feeder Daily Log';
       }
@@ -8857,6 +9138,8 @@
         if (v3DetailsOpen) v3CloseDetails();
       }
       if (v3DrawerOpen) v3CloseDrawer();
+      if (viewName === 'manual') v3PushHistory();
+      else if (leavingManual) v3PopHistory();
       v3Render();
     }
 
