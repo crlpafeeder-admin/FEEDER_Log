@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   =============================================================================
-  Feeder Daily Log — Version 3.3 (build 3.3.0+20261222.15)
+  Feeder Daily Log — Version 3.4 (build 3.4.0+20261222.16)
   Copyright 2026 Michael Pyles crlpa.feeder@gmail.com All Rights Reserved
 
   This software and its source code (HTML, CSS and JavaScript) are proprietary.
@@ -15,7 +15,7 @@
   <meta name="author" content="Michael Pyles" />
   <meta name="copyright" content="Copyright 2026 Michael Pyles crlpa.feeder@gmail.com All Rights Reserved" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Feeder Daily Log Version 3.3</title>
+  <title>Feeder Daily Log Version 3.4</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600;700;800&display=swap" rel="stylesheet">
   <script>
@@ -46,7 +46,7 @@
     };
   </script>
   <style>
-    /* Feeder Daily Log — Version 3.3 | Copyright 2026 Michael Pyles crlpa.feeder@gmail.com All Rights Reserved */
+    /* Feeder Daily Log — Version 3.4 | Copyright 2026 Michael Pyles crlpa.feeder@gmail.com All Rights Reserved */
     body {
       -webkit-tap-highlight-color: transparent;
       min-height: 100vh;
@@ -278,7 +278,7 @@
           FEEDER DAILY LOG
         </h1>
         <div class="text-sm font-mono font-extrabold tracking-[0.25em] text-feeder-gold">
-          VERSION <span data-app-version>3.3</span> · BUILD <span data-app-build-number>15</span>
+          VERSION <span data-app-version>3.4</span> · BUILD <span data-app-build-number>16</span>
         </div>
       </div>
 
@@ -331,9 +331,11 @@
       </div>
       <ul id="departConfirmList" class="grid grid-cols-2 gap-2"></ul>
 
+      <div id="departCertNotice" class="hidden space-y-2"></div>
+
       <div id="departConfirmActions" class="space-y-2">
-        <button type="button" onclick="confirmDepartFromSplash()"
-          class="w-full py-3 px-4 rounded-2xl bg-feeder-gold hover:bg-amber-400 active:scale-[0.98] text-feeder-darkbrown font-black text-base tracking-wide shadow-lg shadow-amber-500/25 transition">
+        <button type="button" id="departYesBtn" onclick="confirmDepartFromSplash()"
+          class="disabled:opacity-40 disabled:pointer-events-none w-full py-3 px-4 rounded-2xl bg-feeder-gold hover:bg-amber-400 active:scale-[0.98] text-feeder-darkbrown font-black text-base tracking-wide shadow-lg shadow-amber-500/25 transition">
           YES, DEPART →
         </button>
         <div class="grid grid-cols-[1fr_auto] gap-2">
@@ -420,8 +422,8 @@
             <path d="M100 6c30 20 60 28 92 30v76c0 56-40 92-92 112C48 204 8 168 8 112V36c32-2 62-10 92-30z" fill="#FFB400"/>
             <path d="M70 62h74l-8 26H98v20h32l-7 24H98v44H70z" fill="#FFFFFF"/>
           </svg>
-          <div class="v3-wm-version">FEEDER DAILY LOG · VERSION <span data-app-version>3.3</span></div>
-          <div class="v3-wm-build" data-app-build>3.3.0+20261222.15</div>
+          <div class="v3-wm-version">FEEDER DAILY LOG · VERSION <span data-app-version>3.4</span></div>
+          <div class="v3-wm-build" data-app-build>3.4.0+20261222.16</div>
         </div>
         <div id="v3UndoSlot" class="v3-undo-slot" aria-live="polite"></div>
       </div>
@@ -897,7 +899,7 @@
     <section id="manualView" class="hidden v3-manual" aria-label="Driver Manual">
       <div class="v3-man-card v3-man-cover">
         <h2 id="manTop" class="v3-man-title" tabindex="-1">Driver Manual</h2>
-        <p class="v3-man-ver">Version <span data-app-version>3.3</span> · Build <span data-app-build>3.3.0+20261222.15</span></p>
+        <p class="v3-man-ver">Version <span data-app-version>3.4</span> · Build <span data-app-build>3.4.0+20261222.16</span></p>
         <p>Quick field reference for feeder drivers.</p>
         <p class="v3-man-flow">Log In → Pre-Trip → Depart → Arrive → Punch Out</p>
       </div>
@@ -908,14 +910,15 @@
         <button type="button" onclick="v3ManualJump('man2')"><span>2</span>First Launch &amp; Home Screen</button>
         <button type="button" onclick="v3ManualJump('man3')"><span>3</span>Starting Your Workday — LOGIN (SW)</button>
         <button type="button" onclick="v3ManualJump('man4')"><span>4</span>Core Daily Workflow</button>
-        <button type="button" onclick="v3ManualJump('man5')"><span>5</span>Equipment Rules</button>
-        <button type="button" onclick="v3ManualJump('man6')"><span>6</span>Timers You Will See</button>
-        <button type="button" onclick="v3ManualJump('man7')"><span>7</span>Other Common Actions</button>
-        <button type="button" onclick="v3ManualJump('man8')"><span>8</span>Viewing &amp; Editing Your Data</button>
-        <button type="button" onclick="v3ManualJump('man9')"><span>9</span>Backup &amp; Safety</button>
-        <button type="button" onclick="v3ManualJump('man10')"><span>10</span>Tips for Drivers</button>
-        <button type="button" onclick="v3ManualJump('man11')"><span>11</span>Quick Reference — Allowed Actions</button>
-        <button type="button" onclick="v3ManualJump('man12')"><span>12</span>Support &amp; Version Info</button>
+        <button type="button" onclick="v3ManualJump('man5')"><span>5</span>Equipment Certification</button>
+        <button type="button" onclick="v3ManualJump('man6')"><span>6</span>Equipment Rules</button>
+        <button type="button" onclick="v3ManualJump('man7')"><span>7</span>Timers You Will See</button>
+        <button type="button" onclick="v3ManualJump('man8')"><span>8</span>Other Common Actions</button>
+        <button type="button" onclick="v3ManualJump('man9')"><span>9</span>Viewing &amp; Editing Your Data</button>
+        <button type="button" onclick="v3ManualJump('man10')"><span>10</span>Backup &amp; Safety</button>
+        <button type="button" onclick="v3ManualJump('man11')"><span>11</span>Tips for Drivers</button>
+        <button type="button" onclick="v3ManualJump('man12')"><span>12</span>Quick Reference — Allowed Actions</button>
+        <button type="button" onclick="v3ManualJump('man13')"><span>13</span>Support &amp; Version Info</button>
       </nav>
 
       <p class="v3-man-tip"><strong>Tip:</strong> This manual is always in the menu (☰) under Help. The big yellow button on the Home screen always shows the next recommended action.</p>
@@ -957,7 +960,7 @@
         <p>The app only shows actions that are currently allowed. Follow this sequence for a normal day:</p>
         <ol>
           <li><strong>LOGIN (SW)</strong> — Starts the workday and creates the Daily ID.</li>
-          <li><strong>Pre-Trip</strong> — Starts a timed Pre-Trip. Inspect tractor, trailers, SLIC, dolly, odometer, etc. When finished, tap <strong>END PRE-TRIP</strong>. If trailers are attached, an optional trailer check (inspection date MM/YY + registration verified) appears when you end Pre-Trip.</li>
+          <li><strong>Pre-Trip</strong> — Starts a timed Pre-Trip. Inspect tractor, trailers, SLIC, dolly, odometer, etc. When finished, tap <strong>END PRE-TRIP</strong> and certify each piece of equipment (see section 5). For trailers you can also record the inspection date (MM/YY) and registration.</li>
           <li><strong>Depart</strong> — Creates a new <strong>Leg</strong>. Confirm equipment (or bobtail), destination SLIC, and starting odometer. A Premium Service Pay splash appears automatically the first time you depart with a qualifying setup (Bobtail + Dolly, Tractor + Trailer + Dolly, or Tractor + Doubles).</li>
           <li><strong>While en route</strong> — You can start a <strong>Delay</strong>, <strong>Pit Stop</strong> (restroom — keeps equipment), <strong>Break</strong> (paid), or <strong>Unpaid Meal</strong>. End any of these with the big yellow END button; the leg resumes when appropriate.</li>
           <li><strong>Arrive</strong> — Closes the leg. Enter arrival SLIC, odometer, and decide what equipment to keep or drop.</li>
@@ -967,7 +970,19 @@
       </article>
 
       <article class="v3-man-card">
-        <h3 id="man5" tabindex="-1">5. Equipment Rules</h3>
+        <h3 id="man5" tabindex="-1">5. Equipment Certification</h3>
+        <p>Every Pre-Trip ends with a certification for the tractor, each trailer, and the dolly. Choose one for each:</p>
+        <ul>
+          <li><strong>✅ Legal</strong> — Clear to depart.</li>
+          <li><strong>🔧 Fixable: Shop Delay</strong> — Describe the defect. The app offers to start a Mechanical Delay. When you end that delay, certify the repaired equipment again.</li>
+          <li><strong>⛔ Red Tag</strong> — Describe the defect. This equipment cannot depart. Drop a red-tagged trailer or dolly on the Depart screen; for a red-tagged tractor, do a new Pre-Trip with the replacement.</li>
+        </ul>
+        <p>Depart stays locked until everything attached is certified Legal. If Unpaid Meal ends your Pre-Trip early, Depart asks for the missing certifications. If Punch Out ends it, the log shows Not certified.</p>
+        <p class="v3-man-tip">To correct a certification, edit that entry in the Daily Log. The change is kept in its edit history. Certifying here does not notify the shop or dispatch, and does not replace a required DVIR or a physical red tag.</p>
+      </article>
+
+      <article class="v3-man-card">
+        <h3 id="man6" tabindex="-1">6. Equipment Rules</h3>
         <ul>
           <li>Active equipment (tractor, trailers, dolly) carries forward automatically.</li>
           <li>On Depart you can drop equipment at the hub if needed.</li>
@@ -978,7 +993,7 @@
       </article>
 
       <article class="v3-man-card">
-        <h3 id="man6" tabindex="-1">6. Timers You Will See</h3>
+        <h3 id="man7" tabindex="-1">7. Timers You Will See</h3>
         <p>Live timers appear on the status strip, the status bar at the top of other pages, and action buttons:</p>
         <table>
           <thead><tr><th scope="col">Timer</th><th scope="col">What it measures</th></tr></thead>
@@ -992,7 +1007,7 @@
       </article>
 
       <article class="v3-man-card">
-        <h3 id="man7" tabindex="-1">7. Other Common Actions</h3>
+        <h3 id="man8" tabindex="-1">8. Other Common Actions</h3>
         <ul>
           <li><strong>Non-Driving Activity</strong> — Shift, Break, Fuel, Wash, Clean Out, or Other (timed). While en route, only <strong>Break</strong> is available.</li>
           <li><strong>Break</strong> — Paid on-duty break. En route, tap More actions, then Break; ending it resumes the leg. At other times, choose it under Non-Driving Activity.</li>
@@ -1004,7 +1019,7 @@
       </article>
 
       <article class="v3-man-card">
-        <h3 id="man8" tabindex="-1">8. Viewing &amp; Editing Your Data</h3>
+        <h3 id="man9" tabindex="-1">9. Viewing &amp; Editing Your Data</h3>
         <h4>Side menu (☰)</h4>
         <ul>
           <li>Home</li>
@@ -1025,7 +1040,7 @@
       </article>
 
       <article class="v3-man-card">
-        <h3 id="man9" tabindex="-1">9. Backup &amp; Safety</h3>
+        <h3 id="man10" tabindex="-1">10. Backup &amp; Safety</h3>
         <ul>
           <li>The app auto-saves to your browser/device storage.</li>
           <li><strong>Link Backup File</strong> (where supported) writes a live JSON file every time you save.</li>
@@ -1037,7 +1052,7 @@
       </article>
 
       <article class="v3-man-card">
-        <h3 id="man10" tabindex="-1">10. Tips for Drivers</h3>
+        <h3 id="man11" tabindex="-1">11. Tips for Drivers</h3>
         <ul>
           <li>Always check the GPS dot before Depart or Arrive.</li>
           <li>Use the big yellow button — it is the next logical step.</li>
@@ -1050,14 +1065,14 @@
       </article>
 
       <article class="v3-man-card">
-        <h3 id="man11" tabindex="-1">11. Quick Reference — Allowed Actions by State</h3>
+        <h3 id="man12" tabindex="-1">12. Quick Reference — Allowed Actions by State</h3>
         <p>Once you are logged in, Punch Out is always available, and so is Unpaid Meal unless a meal is already running.</p>
         <table class="v3-man-states">
           <thead><tr><th scope="col">State</th><th scope="col">Yellow button</th><th scope="col">Also available</th></tr></thead>
           <tbody>
             <tr><th scope="row">Off Duty</th><td>LOGIN (SW)</td><td>—</td></tr>
             <tr><th scope="row">Logged In</th><td>Start Pre-Trip</td><td>Delay, Non-Driving, Unpaid Meal, Punch Out</td></tr>
-            <tr><th scope="row">Pre-Trip Done</th><td>Depart</td><td>Pre-Trip other equipment, Delay, Non-Driving, Unpaid Meal, Punch Out</td></tr>
+            <tr><th scope="row">Pre-Trip Done</th><td>Depart (once all equipment is certified Legal)</td><td>Pre-Trip other equipment, Delay, Non-Driving, Unpaid Meal, Punch Out</td></tr>
             <tr><th scope="row">En Route</th><td>Arrive</td><td>Delay, Pit Stop, Break, Unpaid Meal, Punch Out</td></tr>
             <tr><th scope="row">Active Task</th><td>END [Task]</td><td>Unpaid Meal, Punch Out (either one ends the task)</td></tr>
             <tr><th scope="row">Arrived</th><td>Depart (next leg), or Punch Out after a Tractor Post Trip</td><td>Pre-Trip, Non-Driving, Unpaid Meal, Tractor Post Trip, Punch Out</td></tr>
@@ -1066,9 +1081,9 @@
       </article>
 
       <article class="v3-man-card">
-        <h3 id="man12" tabindex="-1">12. Support &amp; Version Info</h3>
+        <h3 id="man13" tabindex="-1">13. Support &amp; Version Info</h3>
         <p>App version and build number appear on the splash screen, watermark, and in the side menu’s About section. Tap the build number there to copy it. For questions or feedback contact the developer.</p>
-        <p><strong>Feeder Daily Log Version <span data-app-version>3.3</span></strong><br>Build <span class="v3-man-mono" data-app-build>3.3.0+20261222.15</span><br>&copy; 2026 Michael Pyles · <a href="mailto:crlpa.feeder@gmail.com">crlpa.feeder@gmail.com</a> · All Rights Reserved</p>
+        <p><strong>Feeder Daily Log Version <span data-app-version>3.4</span></strong><br>Build <span class="v3-man-mono" data-app-build>3.4.0+20261222.16</span><br>&copy; 2026 Michael Pyles · <a href="mailto:crlpa.feeder@gmail.com">crlpa.feeder@gmail.com</a> · All Rights Reserved</p>
       </article>
 
       <p class="v3-man-tip">This manual covers normal day-to-day use. The app enforces the correct sequence so you cannot log out-of-order actions, which keeps your records clean for payroll and audits.</p>
@@ -1158,8 +1173,8 @@
         <span class="v3-di-icon" aria-hidden="true">?</span><span class="v3-di-label">Driver Manual</span>
       </button>
       <div class="v3-drawer-about">
-        <div class="font-black text-white/80">Feeder Daily Log · Version <span data-app-version>3.3</span></div>
-        <button type="button" onclick="copyAppBuild()" title="Tap to copy the build number" class="font-mono text-[11px] text-white/55 hover:text-[#FFB400]">Build <span data-app-build>3.3.0+20261222.15</span> ⧉</button>
+        <div class="font-black text-white/80">Feeder Daily Log · Version <span data-app-version>3.4</span></div>
+        <button type="button" onclick="copyAppBuild()" title="Tap to copy the build number" class="font-mono text-[11px] text-white/55 hover:text-[#FFB400]">Build <span data-app-build>3.4.0+20261222.16</span> ⧉</button>
         <div>&copy; Copyright 2026 Michael Pyles</div>
         <div><a href="mailto:crlpa.feeder@gmail.com" class="text-[#FFB400]">crlpa.feeder@gmail.com</a> · All Rights Reserved</div>
       </div>
@@ -1178,18 +1193,30 @@
     </div>
   </div>
 
-  <!-- ==================== VERSION 3.2: END PRE-TRIP TRAILER CHECK ==================== -->
-  <div id="ptTrailerCheckModal" class="fixed inset-0 z-[55] hidden items-center justify-center bg-black/80 p-4" role="dialog" aria-modal="true" aria-labelledby="ptTrailerCheckTitle">
+  <!-- ==================== VERSION 3.4: EQUIPMENT CERTIFICATION ==================== -->
+  <div id="certModal" class="fixed inset-0 z-[55] hidden items-center justify-center bg-black/80 p-4" role="dialog" aria-modal="true" aria-labelledby="certTitle">
     <div class="v3-modal-card max-h-[92vh] overflow-y-auto">
       <div>
-        <div class="text-[11px] font-mono font-bold tracking-[0.25em] text-[#FFB400]/80 uppercase">End Pre-Trip</div>
-        <h3 id="ptTrailerCheckTitle" class="text-xl font-black text-white">Trailer Check</h3>
-        <p class="text-[13px] text-white/60 mt-0.5">Optional — leave blank if not checked.</p>
+        <div id="certEyebrow" class="text-[11px] font-mono font-bold tracking-[0.25em] text-[#FFB400]/80 uppercase">End Pre-Trip</div>
+        <h3 id="certTitle" class="text-xl font-black text-white">Certify Equipment</h3>
+        <p id="certIntro" class="text-[13px] text-white/60 mt-0.5"></p>
       </div>
-      <div id="ptTrailerCheckList" class="space-y-3"></div>
+      <div id="certList" class="space-y-3"></div>
       <div class="grid grid-cols-2 gap-3 pt-1">
-        <button type="button" onclick="closePreTripTrailerCheck()" class="v3-btn-outline">Back</button>
-        <button type="button" id="ptTrailerCheckSaveBtn" onclick="savePreTripTrailerCheck()" class="v3-btn-yellow">Save &amp; End Pre-Trip</button>
+        <button type="button" onclick="cancelCertification()" class="v3-btn-outline">Back</button>
+        <button type="button" id="certSaveBtn" onclick="saveCertification()" class="v3-btn-yellow">Save &amp; End Pre-Trip</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== VERSION 3.4: SHOP DELAY OFFER ==================== -->
+  <div id="shopDelayModal" class="fixed inset-0 z-[55] hidden items-center justify-center bg-black/80 p-4" role="dialog" aria-modal="true" aria-labelledby="shopDelayTitle">
+    <div class="v3-modal-card max-h-[92vh] overflow-y-auto">
+      <h3 id="shopDelayTitle" class="text-xl font-black text-white">🔧 Start Shop Delay?</h3>
+      <div id="shopDelayBody" class="space-y-2 text-[14px] text-white/80"></div>
+      <div class="grid grid-cols-2 gap-3 pt-1">
+        <button type="button" onclick="closeShopDelayOffer()" class="v3-btn-outline">Not Now</button>
+        <button type="button" onclick="startShopDelay()" class="v3-btn-yellow">Start Shop Delay</button>
       </div>
     </div>
   </div>
@@ -1348,17 +1375,17 @@
 
   <script>
     // =========================================================================
-    // Feeder Daily Log — Version 3.3
+    // Feeder Daily Log — Version 3.4
     // Copyright 2026 Michael Pyles crlpa.feeder@gmail.com All Rights Reserved
     // =========================================================================
 
     // ---------- App version & build number (bump these two lines each release) ----------
     // Build = release date (YYYYMMDD) + production release count. 3.0 was release 13.
-    const APP_VERSION = '3.3.0';
-    const APP_BUILD = '20261222.15';
-    const APP_VERSION_SHORT = APP_VERSION.split('.').slice(0, 2).join('.');   // "3.3"
-    const APP_BUILD_FULL = `${APP_VERSION}+${APP_BUILD}`;                     // "3.3.0+20261222.15"
-    const APP_BUILD_NUMBER = APP_BUILD.split('.').pop();                       // "15"
+    const APP_VERSION = '3.4.0';
+    const APP_BUILD = '20261222.16';
+    const APP_VERSION_SHORT = APP_VERSION.split('.').slice(0, 2).join('.');   // "3.4"
+    const APP_BUILD_FULL = `${APP_VERSION}+${APP_BUILD}`;                     // "3.4.0+20261222.16"
+    const APP_BUILD_NUMBER = APP_BUILD.split('.').pop();                       // "16"
 
     // Fills every on-screen version label (watermark, drawer About, intro splash, tab title).
     function applyAppVersionLabels() {
@@ -2640,10 +2667,13 @@
       const hasPrevTrailers = prevEq.trailers && prevEq.trailers.length > 0;
       const hasPrevDolly = Boolean(prevEq.dollyId);
 
+      // Version 3.4: red-tagged equipment is not kept by default.
+      const isRed = (type, id) => Boolean(id) && getUnitCertStatus(certKey(type, id)) === 'RED_TAG';
+      const redTractor = isRed('tractor', prevEq.tractorId);
       formDraftCarryOver = hasPrevTrailers
-        ? prevEq.trailers.map(t => ({ ...t, keep: true }))
+        ? prevEq.trailers.map(t => ({ ...t, keep: !isRed('trailer', t.id) }))
         : [];
-      formDraftKeepDolly = hasPrevDolly;
+      formDraftKeepDolly = hasPrevDolly && !isRed('dolly', prevEq.dollyId);
 
       formDraftTrailers = hasPrevTrailers
         ? []
@@ -2657,8 +2687,9 @@
           </div>
           <div>
             <label for="ptTractorId" class="block text-xs font-bold text-stone-500 dark:text-stone-400 mb-1">Tractor ID # *</label>
-            <input type="text" id="ptTractorId" required value="${escapeHtml(prevEq.tractorId || '')}" oninput="updatePreTripOdometerRequirement()" placeholder="e.g. 284910" autocapitalize="characters"
+            <input type="text" id="ptTractorId" required value="${redTractor ? '' : escapeHtml(prevEq.tractorId || '')}" oninput="updatePreTripOdometerRequirement()" placeholder="e.g. 284910" autocapitalize="characters"
               class="w-full rounded-xl bg-stone-50 dark:bg-cab-800 border border-stone-300 dark:border-cab-700 px-3.5 py-3 font-mono text-base font-extrabold uppercase focus:outline-none focus:border-feeder-gold" />
+            ${redTractor ? `<p class="text-xs mt-1.5 font-bold text-rose-600 dark:text-rose-400">⛔ Tractor #${escapeHtml(prevEq.tractorId)} is red-tagged. Enter the replacement tractor.</p>` : ''}
           </div>
           <div>
             <label for="ptOdometer" id="ptOdometerLabel" class="block text-xs font-bold text-stone-500 dark:text-stone-400 mb-1">Tractor Odometer *</label>
@@ -2700,7 +2731,7 @@
           </div>
           <div>
             <label for="ptDollyId" class="block text-xs font-bold text-stone-500 dark:text-stone-400 mb-1">Dolly ID #</label>
-            <input type="text" id="ptDollyId" value="${hasPrevDolly ? escapeHtml(prevEq.dollyId) : ''}" placeholder="e.g. 881787 (leave blank if single/bobtail)" autocapitalize="characters"
+            <input type="text" id="ptDollyId" value="${formDraftKeepDolly ? escapeHtml(prevEq.dollyId) : ''}" placeholder="e.g. 881787 (leave blank if single/bobtail)" autocapitalize="characters"
               class="w-full rounded-xl bg-stone-50 dark:bg-cab-800 border border-stone-300 dark:border-cab-700 px-3.5 py-3 font-mono text-base font-extrabold uppercase focus:outline-none focus:border-feeder-gold" />
           </div>
         </div>
@@ -2994,7 +3025,7 @@
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             <div>
               <label for="depTractorId" class="block text-[11px] font-bold text-stone-500 dark:text-stone-400 mb-1">Tractor ID # *</label>
-              <input type="text" id="depTractorId" required value="${escapeHtml(eq.tractorId || '')}" placeholder="Enter Tractor ID #" autocapitalize="characters"
+              <input type="text" id="depTractorId" required ${eq.tractorId ? 'readonly title="Change the tractor in Pre-Trip so it gets certified"' : ''} value="${escapeHtml(eq.tractorId || '')}" placeholder="Enter Tractor ID #" autocapitalize="characters"
                 class="w-full rounded-xl bg-stone-50 dark:bg-cab-800 border border-stone-300 dark:border-cab-700 px-3 py-2.5 font-mono text-sm font-extrabold uppercase focus:outline-none focus:border-feeder-gold" />
             </div>
             <div>
@@ -3102,11 +3133,16 @@
       const trailers = (eq.trailers || []).filter(t => t && t.id);
       const isBobtail = trailers.length === 0 && !eq.dollyId;
       // Compact tiles so tractor, both trailers and the dolly fit on one phone screen with full IDs.
-      const tile = (icon, label, value, extra = '', wide = false) => `
+      const certLine = (type, id) => {
+        const st = getUnitCertStatus(certKey(type, id));
+        return `<div class="text-[11px] font-extrabold leading-snug ${certMeta(st).dark}">${certMeta(st).icon} ${certMeta(st).label}</div>`;
+      };
+      const tile = (icon, label, value, extra = '', wide = false, cert = '') => `
         <li class="${wide ? 'col-span-2 ' : ''}rounded-xl bg-black/35 border border-feeder-gold/30 px-3 py-2 min-w-0">
           <div class="text-[10px] font-mono font-bold uppercase tracking-wider text-amber-200/75">${icon} ${label}</div>
           <div class="font-mono text-xl font-black text-white leading-tight break-all">${value}</div>
           ${extra ? `<div class="font-mono text-[11px] text-amber-100/85 leading-snug">${extra}</div>` : ''}
+          ${cert}
         </li>`;
       const trailerExtra = t => [
         (t.currentSlic || t.destSlic) ? `${escapeHtml(t.currentSlic || '—')}${t.destSlic ? ` → ${escapeHtml(t.destSlic)}` : ''}` : '',
@@ -3114,9 +3150,9 @@
         escapeHtml(trailerInspectionText(t))
       ].filter(Boolean).join(' • ');
       const items = [
-        tile('🚛', 'Tractor', eq.tractorId ? `#${escapeHtml(eq.tractorId)}` : '<span class="text-amber-200/70 text-base">Not entered</span>', '', !eq.dollyId),
-        ...(eq.dollyId ? [tile('🔗', 'Dolly', `#${escapeHtml(eq.dollyId)}`)] : []),
-        ...trailers.map(t => tile('📦', `Trailer • ${escapeHtml(t.position || 'Single')}`, `#${escapeHtml(t.id)}`, trailerExtra(t), true))
+        tile('🚛', 'Tractor', eq.tractorId ? `#${escapeHtml(eq.tractorId)}` : '<span class="text-amber-200/70 text-base">Not entered</span>', '', !eq.dollyId, eq.tractorId ? certLine('tractor', eq.tractorId) : ''),
+        ...(eq.dollyId ? [tile('🔗', 'Dolly', `#${escapeHtml(eq.dollyId)}`, '', false, certLine('dolly', eq.dollyId))] : []),
+        ...trailers.map(t => tile('📦', `Trailer • ${escapeHtml(t.position || 'Single')}`, `#${escapeHtml(t.id)}`, trailerExtra(t), true, certLine('trailer', t.id)))
       ];
       if (isBobtail) {
         items.push(`
@@ -3131,6 +3167,7 @@
       }
       document.getElementById('departConfirmList').innerHTML = items.join('');
       document.getElementById('departDropBtn').classList.toggle('hidden', isBobtail);
+      renderDepartCertNotice(eq);
       hideDepartDropPicker();
       overlay.classList.remove('hidden');
       overlay.classList.add('flex');
@@ -3151,6 +3188,7 @@
     }
 
     function confirmDepartFromSplash() {   // "Yes, Depart"
+      if (getUnclearedUnits(getDepartEquipmentView()).length) { showDepartConfirmSplash(); return; }
       closeDepartConfirmSplash(true);        // carry the pending drops into the Depart form
       openActionForm('DEPART', { equipmentConfirmed: true });
       const eq = getDepartEquipmentView();
@@ -3920,6 +3958,13 @@
         const hasDolly = Boolean(departEq.dollyId);
         const isBobtail = !hasTrailers && !hasDolly;
 
+        // Version 3.4: every unit leaving must be certified Legal since the latest Pre-Trip.
+        const uncleared = getUnclearedUnits({ ...departEq, tractorId });
+        if (uncleared.length) {
+          showToast(`Can't depart — ${uncleared.map(u => `${unitLabel(u)}: ${certMeta(u.status).label}`).join(', ')}.`, 'error');
+          return;
+        }
+
         if (isBobtail && !bobtailConfirmed) {
           showToast('Please confirm "Depart Bobtail" (or add trailers in Pre-Trip).', 'error');
           return;
@@ -3951,6 +3996,12 @@
         if (tripRef) entry.equipment = JSON.parse(JSON.stringify(tripRef.equipment));
         entry.reason = selectedSubReason;
         entry.notes = notes;
+        // Version 3.4: a Mechanical delay before departure covers the units waiting on the shop.
+        // They are re-certified when it ends.
+        if (!tripRef && selectedSubReason === 'Mechanical') {
+          const shopUnits = getUnclearedUnits(appState.activeEquipment).filter(u => u.status === 'FIXABLE');
+          if (shopUnits.length) entry.shopRepairs = shopUnits.map(u => u.key);
+        }
         appState.activeDelay = entry;
         appState.shiftStatus = `Delayed (${selectedSubReason})`;
       } else if (actionType === 'PIT_STOP') {
@@ -4809,6 +4860,8 @@
                   </div>
                 ` : ''}
 
+                ${renderCertificationsHTML(item)}
+
                 ${renderAdditionalInfoHTML(item)}
 
                 <div class="text-[11px] font-mono">
@@ -4887,6 +4940,7 @@
         if (item.notes) {
           lines.push(`    Notes: ${item.notes}`);
         }
+        lines.push(...certificationTexts(item).map(t => `    ${t}`));
         lines.push(...additionalInfoTextLines(item, '    '));
         if (idx < r.segments.length) {
           const seg = r.segments[idx];
@@ -4937,6 +4991,7 @@
       const isEnd = item.taskPhase === 'End';
       switch (item.actionType) {
         case 'LOGIN_SW': return 'Login (SW)';
+        case 'PRE_TRIP': return isEnd ? 'Pre-Trip Ended' : 'Pre-Trip';
         case 'DEPART': return `Depart${item.tripNumber ? ' - Leg ' + item.tripNumber : ''}${item.isBobtail ? ' (Bobtail)' : ''}`;
         case 'ARRIVE': return `Arrive${item.tripNumber ? ' - Leg ' + item.tripNumber : ''}`;
         case 'DELAY': return isEnd ? `Delay Ended${item.reason ? ' (' + item.reason.replace(/^End Delay\s*/, '').replace(/[()]/g, '') + ')' : ''}` : `Delay${item.reason ? ' - ' + item.reason : ''}`;
@@ -4972,6 +5027,7 @@
       if (end) parts.push(`ended ${end.time.slice(0, 5)} (${formatDurationHuman(computeDurationSeconds(item, end))})`);
       if (item.taskPhase === 'End') parts.push(`duration ${formatDurationHuman(getTaskDurationSec(item))}`);
       if (item.notes) parts.push(item.notes);
+      parts.push(...certificationTexts(item));
       return parts.filter(Boolean).join('  |  ');
     }
 
@@ -5097,7 +5153,8 @@
         y += 20;
 
         const events = dayLogs.filter(l => PDF_TIMELINE_TYPES.includes(l.actionType) ||
-          (l.actionType === 'NON_DRIVING' && l.tripId));   // a Break taken during a leg
+          (l.actionType === 'NON_DRIVING' && l.tripId) ||   // a Break taken during a leg
+          getEntryCertRows(l).length > 0);                  // equipment certifications (Pre-Trip end)
         const lineX = M + 62;
         const textX = lineX + 16;
         const textW = W - M - textX;
@@ -5823,7 +5880,7 @@
         const blob = [
           item.stepLabel, item.date, item.time, item.reason, item.notes,
           item.destSlic, item.arrivalSlic,
-          eq.tractorId, eq.dollyId, trlText, item.odometer
+          eq.tractorId, eq.dollyId, trlText, item.odometer, ...certificationTexts(item)
         ].filter(Boolean).join(' ').toLowerCase();
 
         return blob.includes(query);
@@ -5923,6 +5980,8 @@
               </div>
             ` : ''}
 
+            ${renderCertificationsHTML(item)}
+
             ${renderAdditionalInfoHTML(item)}
 
             <div class="pt-1.5 border-t border-stone-100 dark:border-cab-800 flex flex-wrap items-center justify-between gap-2">
@@ -5994,6 +6053,7 @@
         if (item.notes) {
           lines.push(`   Notes: ${item.notes}`);
         }
+        lines.push(...certificationTexts(item).map(t => `   ${t}`));
         lines.push(...additionalInfoTextLines(item, '   '));
       });
 
@@ -6155,7 +6215,8 @@
         'Daily_ID', 'Job_Number', 'Leg_Number', 'Home_Domicile', 'Return_Destination',
         'Task_Phase', 'Task_Duration_Seconds', 'Task_Duration', 'Premium_Service_Pay',
         'Trailer1_Inspection_Date', 'Trailer1_Registration_Verified', 'Trailer2_Inspection_Date', 'Trailer2_Registration_Verified',
-        'On_Property_Seconds', 'On_Property'
+        'On_Property_Seconds', 'On_Property',
+        'Tractor_Certification', 'Trailer1_Certification', 'Trailer2_Certification', 'Dolly_Certification', 'Certification_Details'
       ];
 
       const esc = (v) => `"${(v === null || v === undefined ? '' : String(v)).replace(/"/g, '""')}"`;
@@ -6184,7 +6245,10 @@
           toInspMmYy(t1.inspectionDate), t1.id ? (t1.registrationVerified ? 'YES' : 'NO') : '',
           toInspMmYy(t2.inspectionDate), t2.id ? (t2.registrationVerified ? 'YES' : 'NO') : '',
           Number.isFinite(item.onPropertySec) ? item.onPropertySec : '',
-          Number.isFinite(item.onPropertySec) ? formatDurationHuman(item.onPropertySec) : ''
+          Number.isFinite(item.onPropertySec) ? formatDurationHuman(item.onPropertySec) : '',
+          entryUnitCertText(item, 'tractor', eq.tractorId), entryUnitCertText(item, 'trailer', t1.id),
+          entryUnitCertText(item, 'trailer', t2.id), entryUnitCertText(item, 'dolly', eq.dollyId),
+          certificationTexts(item).join(' | ')
         ].map(esc).join(',');
       });
 
@@ -6720,6 +6784,8 @@
           </div>
         ` : ''}
 
+        ${renderEditCertificationsHTML(item)}
+
         <div>
           ${editLabel('editNotes', 'Notes')}
           <textarea id="editNotes" rows="2" class="${editInputClass()}">${escapeHtml(item.notes || '')}</textarea>
@@ -6823,6 +6889,17 @@
         showToast('Please describe the defects found.', 'error');
         return;
       }
+      // Version 3.4: equipment certifications (Fixable and Red Tag always need the defect).
+      const certRows = getEntryCertRows(item);
+      const certEdits = certRows.map((c, i) => ({
+        result: val(`editCertResult_${i}`) || '',
+        note: val(`editCertNote_${i}`) || ''
+      }));
+      const certNoNote = certEdits.findIndex(c => (c.result === 'FIXABLE' || c.result === 'RED_TAG') && !c.note);
+      if (certNoNote >= 0) {
+        showToast(`Please describe the defect on ${unitLabel(certRows[certNoNote])}.`, 'error');
+        return;
+      }
 
       let newOdo = item.odometer;
       if (EDIT_ODOMETER_ACTIONS.includes(type)) {
@@ -6880,6 +6957,15 @@
         const eq = item.equipment || { tractorId: '', trailers: [], dollyId: '' };
         const tractorId = (val('editTractorId') || '').toUpperCase();
         const dollyId = (val('editDollyId') || '').toUpperCase();
+        // A corrected ID also corrects the certification shown for that unit.
+        certRows.forEach(c => {
+          if (c.type === 'tractor' && c.id === eq.tractorId && tractorId) c.id = tractorId;
+          else if (c.type === 'dolly' && c.id === eq.dollyId && dollyId) c.id = dollyId;
+          else if (c.type === 'trailer') {
+            const ti = (eq.trailers || []).findIndex(t => t && t.id === c.id);
+            if (ti >= 0) c.id = (val(`editTrlId_${ti}`) || '').toUpperCase() || c.id;
+          }
+        });
         track('Tractor', eq.tractorId, tractorId);
         track('Dolly', eq.dollyId, dollyId);
         eq.tractorId = tractorId;
@@ -6921,6 +7007,23 @@
         item.arrivalSlic = arrivalSlic;
         rememberSlic('arrival', arrivalSlic);
       }
+
+      certRows.forEach((c, i) => {
+        const next = certEdits[i];
+        if (!CERT_RESULTS[next.result]) return;          // still "Not certified"
+        const name = `${unitLabel(c)} certification`;
+        track(name, certMeta(c.result).label, certMeta(next.result).label);
+        if (c.result) track(`${name} note`, c.note, next.note);
+        const isNew = !c.result;
+        c.result = next.result;
+        c.note = next.note;
+        if (isNew) {
+          // Belongs to this Pre-Trip, so it never outranks a later one.
+          c.at = item.createdAt || new Date().toISOString();
+          if (!Array.isArray(item.certifications)) item.certifications = [];
+          item.certifications.push(c);
+        }
+      });
 
       if ((item.notes || '') !== newNotes) changes.push('Notes updated');
       item.notes = newNotes;
@@ -7606,89 +7709,389 @@
     }
 
     // ---------- END [TASK] ----------
-    // ---------- End Pre-Trip: optional trailer check (Version 3.2) ----------
-    // Inspection Date (MM/YY) and Registration Verified are asked here instead of in the
-    // Pre-Trip form, for every trailer attached when the Pre-Trip ends (earlier values prefilled).
-    let ptTrailerCheckDraft = [];
+    // ---------- Equipment certification (Version 3.4) ----------
+    // Ending any Pre-Trip certifies the tractor, every trailer and the dolly as Legal,
+    // Fixable (shop delay) or Red Tag. Certifications are saved on the log entries
+    // (entry.certifications) and the current status is always worked out from them, so
+    // Undo, Edit, Delete and Restore stay in step. Starting a Pre-Trip voids earlier ones.
+    const CERT_RESULTS = {
+      LEGAL: { label: 'Legal', short: 'Legal', icon: '✅', badge: '', dark: 'text-emerald-300',
+        light: 'text-emerald-700 dark:text-emerald-400', on: 'bg-emerald-500/25 border-emerald-400 text-emerald-200' },
+      FIXABLE: { label: 'Fixable: Shop Delay', short: 'Shop', icon: '🔧', badge: '', dark: 'text-amber-300',
+        light: 'text-amber-700 dark:text-amber-300', on: 'bg-amber-500/25 border-amber-400 text-amber-200' },
+      RED_TAG: { label: 'Red Tag', short: 'Red Tag', icon: '⛔', badge: '!bg-rose-600 !text-white', dark: 'text-rose-300',
+        light: 'text-rose-700 dark:text-rose-400', on: 'bg-rose-600/40 border-rose-400 text-rose-100' }
+    };
+    const CERT_NONE = { label: 'Not certified', short: 'Certify', icon: '❔', badge: '', dark: 'text-white/70', light: 'text-stone-500 dark:text-stone-400', on: '' };
+    const CERT_UNIT_NAMES = { tractor: 'Tractor', trailer: 'Trailer', dolly: 'Dolly' };
+
+    function certMeta(result) { return CERT_RESULTS[result] || CERT_NONE; }
+    function certKey(type, id) { return `${type}:${id}`; }
+    function unitLabel(u) { return `${CERT_UNIT_NAMES[u.type] || 'Unit'} #${u.id}`; }
+
+    function getEquipmentUnits(eq) {
+      const units = [];
+      const add = (type, id, position) => {
+        if (id && !units.some(u => u.key === certKey(type, id))) units.push({ type, id, key: certKey(type, id), position: position || '' });
+      };
+      if (!eq) return units;
+      add('tractor', eq.tractorId);
+      (eq.trailers || []).forEach(t => t && add('trailer', t.id, t.position || 'Single'));
+      add('dolly', eq.dollyId);
+      return units;
+    }
+
+    // Latest certification of a unit in this workday, ignoring any from before the latest Pre-Trip start.
+    function getUnitCert(key) {
+      const s = appState.session;
+      if (!s || !s.dailyId) return null;
+      const logs = appState.logs.filter(l => l.dailyId === s.dailyId);
+      const since = logs.reduce((max, l) =>
+        l.actionType === 'PRE_TRIP' && l.taskPhase !== 'End' && String(l.createdAt || '') > max ? String(l.createdAt) : max, '');
+      let latest = null;
+      logs.forEach(l => (Array.isArray(l.certifications) ? l.certifications : []).forEach(c => {
+        if (!c || c.key !== key || !CERT_RESULTS[c.result] || String(c.at || '') < since) return;
+        if (!latest || String(c.at || '') >= String(latest.at || '')) latest = c;
+      }));
+      return latest;
+    }
+
+    function getUnitCertStatus(key) {
+      const c = getUnitCert(key);
+      return c ? c.result : '';
+    }
+
+    // Attached units that may not depart (red-tagged, waiting on the shop, or not certified).
+    function getUnclearedUnits(eq) {
+      return getEquipmentUnits(eq)
+        .map(u => { const c = getUnitCert(u.key); return { ...u, status: c ? c.result : '', note: c ? c.note : '' }; })
+        .filter(u => u.status !== 'LEGAL');
+    }
+
+    function worstCertStatus(units) {
+      if (!units.length) return null;
+      return ['RED_TAG', 'FIXABLE'].find(r => units.some(u => u.status === r)) || 'NONE';
+    }
+
+    // ---------- Certifications on a log entry ----------
+    // Saved certifications, then any unit the Pre-Trip ended without certifying (no result).
+    function getEntryCertRows(item) {
+      const saved = (Array.isArray(item.certifications) ? item.certifications : []).filter(c => c && CERT_RESULTS[c.result]);
+      if (!item.certRequired) return saved;
+      const missing = getEquipmentUnits(item.equipment)
+        .filter(u => !saved.some(c => c.type === u.type && c.id === u.id))
+        .map(u => ({ type: u.type, id: u.id, key: u.key, result: '', note: '', at: '' }));
+      return [...saved, ...missing];
+    }
+
+    function certTimeText(c) {
+      const d = c.at ? new Date(c.at) : null;
+      return d && !isNaN(d) ? getLocalTimeStr(d).slice(0, 5) : '';
+    }
+
+    function certificationTexts(item) {
+      return getEntryCertRows(item).map(c =>
+        `${unitLabel(c)}: ${certMeta(c.result).label.toUpperCase()}${c.note ? ` - ${c.note}` : ''}${c.result && certTimeText(c) ? ` (${certTimeText(c)})` : ''}`);
+    }
+
+    function entryUnitCertText(item, type, id) {
+      const row = id ? getEntryCertRows(item).filter(c => c.type === type && c.id === id).pop() : null;
+      return row ? certMeta(row.result).label.toUpperCase() : '';
+    }
+
+    function renderCertificationsHTML(item) {
+      const rows = getEntryCertRows(item);
+      if (!rows.length) return '';
+      return `
+        <div class="rounded-lg px-3 py-2 border border-stone-200 dark:border-cab-700 bg-stone-50 dark:bg-cab-800/40 space-y-1">
+          <div class="font-bold text-stone-400 uppercase text-[10px] tracking-wider">Equipment Certification</div>
+          ${rows.map(c => `
+            <div class="text-xs">
+              <span class="font-mono font-extrabold">${escapeHtml(unitLabel(c))}</span>
+              <span class="font-extrabold ${certMeta(c.result).light}">${certMeta(c.result).icon} ${certMeta(c.result).label}</span>
+              ${c.result && certTimeText(c) ? `<span class="font-mono text-[11px] text-stone-400">${certTimeText(c)}</span>` : ''}
+              ${c.note ? `<div class="text-stone-600 dark:text-stone-300 break-words">${escapeHtml(c.note)}</div>` : ''}
+            </div>`).join('')}
+        </div>`;
+    }
+
+    function renderEditCertificationsHTML(item) {
+      const rows = getEntryCertRows(item);
+      if (!rows.length) return '';
+      return `
+        <div class="space-y-2">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-stone-500 dark:text-stone-400">Equipment Certification</div>
+          ${rows.map((c, i) => `
+            <div class="rounded-xl border border-stone-200 dark:border-cab-700 p-2.5 space-y-2">
+              ${editLabel(`editCertResult_${i}`, escapeHtml(unitLabel(c)) + (certTimeText(c) ? ` · ${certTimeText(c)}` : ''))}
+              <select id="editCertResult_${i}" class="${editInputClass('font-bold')}">
+                ${c.result ? '' : '<option value="" selected>Not certified</option>'}
+                ${Object.keys(CERT_RESULTS).map(r => `<option value="${r}" ${r === c.result ? 'selected' : ''}>${CERT_RESULTS[r].icon} ${CERT_RESULTS[r].label}</option>`).join('')}
+              </select>
+              <input type="text" id="editCertNote_${i}" aria-label="${escapeHtml(unitLabel(c))} defect or note" placeholder="Defect (required for Fixable / Red Tag)" value="${escapeHtml(c.note || '')}" class="${editInputClass()}" />
+            </div>`).join('')}
+        </div>`;
+    }
+
+    // ---------- Certification screen ----------
+    // mode 'pretrip': END PRE-TRIP · 'shop': end of a shop delay · 'depart': asked from the Depart screen
+    let certDraft = null;
 
     function requestEndActiveTask() {
       const task = appState.activeTask;
-      const trailers = ((appState.activeEquipment && appState.activeEquipment.trailers) || []).filter(t => t && t.id);
-      if (task && task.actionType === 'PRE_TRIP' && trailers.length > 0) {
-        openPreTripTrailerCheck();
-        return;
+      if (task && task.actionType === 'PRE_TRIP') {
+        const units = getEquipmentUnits(appState.activeEquipment);
+        if (units.length) { openCertification('pretrip', units); return; }
+      }
+      if (task && task.actionType === 'DELAY') {
+        const start = appState.logs.find(l => l.id === task.entryId);
+        const inShop = start && Array.isArray(start.shopRepairs) ? start.shopRepairs : [];
+        const units = getUnclearedUnits(appState.activeEquipment).filter(u => u.status === 'FIXABLE' && inShop.includes(u.key));
+        if (units.length) { openCertification('shop', units); return; }
       }
       endActiveTask();
     }
 
-    function openPreTripTrailerCheck() {
-      const trailers = (appState.activeEquipment.trailers || []).filter(t => t && t.id);
-      ptTrailerCheckDraft = trailers.map(t => ({
-        id: t.id,
-        position: t.position || 'Single',
-        inspectionDate: toInspMmYy(t.inspectionDate),
-        registrationVerified: Boolean(t.registrationVerified)
+    function openCertification(mode, units) {
+      const trailers = (appState.activeEquipment && appState.activeEquipment.trailers) || [];
+      certDraft = {
+        mode,
+        units: units.map(u => {
+          const t = u.type === 'trailer' ? trailers.find(x => x && x.id === u.id) : null;
+          return {
+            type: u.type, id: u.id, key: u.key, position: u.position,
+            result: '', note: '', error: '',
+            prevNote: u.status === 'FIXABLE' ? (u.note || '') : '',
+            askTrailerCheck: Boolean(t) && u.status !== 'FIXABLE',
+            inspectionDate: t ? toInspMmYy(t.inspectionDate) : '',
+            registrationVerified: Boolean(t && t.registrationVerified)
+          };
+        })
+      };
+      document.getElementById('certEyebrow').textContent = { pretrip: 'End Pre-Trip', shop: 'End Shop Delay', depart: 'Before You Depart' }[mode];
+      document.getElementById('certTitle').textContent = mode === 'shop' ? 'Re-Certify After Repair' : 'Certify Equipment';
+      document.getElementById('certIntro').textContent = mode === 'shop'
+        ? 'Choose the result for each piece of equipment that went to the shop.'
+        : 'Choose one for each piece of equipment.';
+      document.getElementById('certSaveBtn').textContent = { pretrip: 'Save & End Pre-Trip', shop: 'Save & End Delay', depart: 'Save' }[mode];
+      document.getElementById('certList').innerHTML = certDraft.units.map((u, i) => `<div id="certCard_${i}"></div>`).join('');
+      certDraft.units.forEach((u, i) => renderCertCard(i));
+      const modal = document.getElementById('certModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      modal.firstElementChild.scrollTop = 0;
+    }
+
+    function renderCertCard(i) {
+      const u = certDraft && certDraft.units[i];
+      const el = document.getElementById(`certCard_${i}`);
+      if (!u || !el) return;
+      const icon = { tractor: '🚛', trailer: '📦', dolly: '🔗' }[u.type];
+      const needsNote = u.result === 'FIXABLE' || u.result === 'RED_TAG';
+      const choice = (r) => `
+        <button type="button" id="certBtn_${i}_${r}" onclick="setCertResult(${i}, '${r}')" aria-pressed="${u.result === r}"
+          class="w-full min-h-[48px] px-3 rounded-xl border-2 text-left text-[15px] font-extrabold flex items-center gap-2.5 transition ${
+            u.result === r ? CERT_RESULTS[r].on : 'bg-black/40 border-white/20 text-white/80'}">
+          <span aria-hidden="true">${CERT_RESULTS[r].icon}</span><span>${CERT_RESULTS[r].label}</span>
+        </button>`;
+      el.className = `rounded-2xl bg-black/30 border p-3.5 space-y-2.5 ${u.error ? 'border-rose-400' : 'border-white/15'}`;
+      el.innerHTML = `
+        <div class="flex items-center justify-between gap-2">
+          <span class="font-mono text-lg font-black text-white break-all">${icon} ${escapeHtml(unitLabel(u))}</span>
+          ${u.type === 'trailer' ? `<span class="px-2 py-0.5 rounded-lg bg-white/10 text-[11px] font-mono font-bold text-white/70">${escapeHtml(u.position)}</span>` : ''}
+        </div>
+        ${u.prevNote ? `<p class="text-[13px] text-amber-200 break-words">Sent to shop for: ${escapeHtml(u.prevNote)}</p>` : ''}
+        <div class="space-y-2" role="group" aria-label="${escapeHtml(unitLabel(u))} certification">
+          ${choice('LEGAL')}${choice('FIXABLE')}${choice('RED_TAG')}
+        </div>
+        ${u.result ? `
+          <div>
+            <label for="certNote_${i}" class="block text-[12px] font-bold text-white/70 mb-1">${needsNote ? 'Describe the defect (required)' : 'Note (optional)'}</label>
+            <textarea id="certNote_${i}" rows="2" oninput="certDraft.units[${i}].note = this.value"
+              class="w-full rounded-xl bg-black/40 border border-white/20 px-3 py-2.5 text-base text-white focus:outline-none focus:border-[#FFB400]">${escapeHtml(u.note)}</textarea>
+          </div>` : ''}
+        ${u.error ? `<p role="alert" class="text-[13px] font-bold text-rose-300">${escapeHtml(u.error)}</p>` : ''}
+        ${u.askTrailerCheck ? `
+          <div class="grid grid-cols-2 gap-2.5 pt-1">
+            <div>
+              <label for="certInsp_${i}" class="block text-[11px] font-bold text-white/60 mb-1">Inspection Date (MM/YY)</label>
+              <input type="text" inputmode="numeric" maxlength="5" autocomplete="off" placeholder="MM/YY" id="certInsp_${i}" value="${escapeHtml(u.inspectionDate)}"
+                oninput="this.value = formatInspMmYyTyping(this.value); certDraft.units[${i}].inspectionDate = this.value"
+                class="w-full rounded-xl bg-black/40 border border-white/20 px-3 py-2.5 font-mono text-base font-bold text-white focus:outline-none focus:border-[#FFB400]" />
+            </div>
+            <div>
+              <span class="block text-[11px] font-bold text-white/60 mb-1">Registration</span>
+              <button type="button" onclick="toggleCertRegistration(${i})" aria-pressed="${u.registrationVerified}" id="certReg_${i}"
+                class="w-full py-2.5 px-2 rounded-xl text-sm font-extrabold border flex items-center justify-center gap-1.5 transition ${
+                  u.registrationVerified ? 'bg-emerald-500/20 border-emerald-500 text-emerald-300' : 'bg-black/40 border-white/20 text-white/60'}">
+                <span>${u.registrationVerified ? '☑' : '☐'}</span><span>${u.registrationVerified ? 'Verified' : 'Not checked'}</span>
+              </button>
+            </div>
+          </div>` : ''}`;
+    }
+
+    function setCertResult(i, result) {
+      const u = certDraft && certDraft.units[i];
+      if (!u || !CERT_RESULTS[result]) return;
+      // Still not fixed after the shop: start from the same defect. Repaired: don't carry it along.
+      if (result !== 'LEGAL' && !u.note.trim()) u.note = u.prevNote;
+      else if (result === 'LEGAL' && u.prevNote && u.note === u.prevNote) u.note = '';
+      u.result = result;
+      u.error = '';
+      renderCertCard(i);
+      const btn = document.getElementById(`certBtn_${i}_${result}`);
+      if (btn) btn.focus({ preventScroll: true });
+    }
+
+    function toggleCertRegistration(i) {
+      const u = certDraft && certDraft.units[i];
+      if (!u) return;
+      u.registrationVerified = !u.registrationVerified;
+      renderCertCard(i);
+      const btn = document.getElementById(`certReg_${i}`);
+      if (btn) btn.focus({ preventScroll: true });
+    }
+
+    function closeCertification() {
+      const modal = document.getElementById('certModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      certDraft = null;
+    }
+
+    function cancelCertification() {               // Back: a running Pre-Trip / Delay keeps running
+      const mode = certDraft && certDraft.mode;
+      closeCertification();
+      if (mode === 'depart') showDepartConfirmSplash();
+    }
+
+    function saveCertification() {
+      if (!certDraft) return;
+      const { mode, units } = certDraft;
+      const expected = { pretrip: 'PRE_TRIP', shop: 'DELAY' }[mode];
+      if (expected && (!appState.activeTask || appState.activeTask.actionType !== expected)) { closeCertification(); return; }
+
+      let firstError = -1;
+      units.forEach((u, i) => {
+        u.error = !u.result ? 'Choose Legal, Fixable or Red Tag.'
+          : (u.result !== 'LEGAL' && !u.note.trim() ? 'Describe the defect.' : '');
+        if (u.error && firstError < 0) firstError = i;
+        renderCertCard(i);
+      });
+      if (firstError >= 0) {
+        document.getElementById(`certCard_${firstError}`).scrollIntoView({ block: 'center', behavior: 'smooth' });
+        return;
+      }
+
+      const undoSnap = v3Snapshot();                // Undo also reverses the certification
+      const at = new Date().toISOString();
+      const certifications = units.map(u => ({ type: u.type, id: u.id, key: u.key, result: u.result, note: u.note.trim(), at }));
+      const attached = appState.activeEquipment.trailers || [];
+      units.filter(u => u.askTrailerCheck).forEach(u => attached.filter(t => t && t.id === u.id).forEach(t => {
+        t.inspectionDate = toInspMmYy(u.inspectionDate);
+        t.registrationVerified = u.registrationVerified;
       }));
-      renderPreTripTrailerCheck();
-      const modal = document.getElementById('ptTrailerCheckModal');
+      closeCertification();
+
+      if (mode === 'depart') {
+        const home = getCertificationEntry();
+        if (home) home.certifications = [...(Array.isArray(home.certifications) ? home.certifications : []), ...certifications];
+        saveState();
+        showDepartConfirmSplash();
+        return;
+      }
+      endActiveTask({ undoSnap, certifications });
+      offerShopDelay();
+    }
+
+    // Certifications made from the Depart screen are saved on the latest Pre-Trip.
+    function getCertificationEntry() {
+      const logs = appState.logs.filter(l => l.dailyId === appState.session.dailyId);
+      const newest = (list) => list.reduce((a, b) => (!a || String(b.createdAt || '') >= String(a.createdAt || '')) ? b : a, null);
+      return newest(logs.filter(l => l.actionType === 'PRE_TRIP')) || newest(logs);
+    }
+
+    // ---------- Shop delay ----------
+    function getShopUnits() {
+      return getUnclearedUnits(appState.activeEquipment).filter(u => u.status === 'FIXABLE');
+    }
+
+    function offerShopDelay() {
+      const units = getShopUnits();
+      if (!units.length || !isActionAllowedNow('DELAY')) return;
+      const red = getUnclearedUnits(appState.activeEquipment).filter(u => u.status === 'RED_TAG');
+      document.getElementById('shopDelayBody').innerHTML = `
+        ${units.map(u => `<div class="rounded-xl bg-black/30 border border-amber-400/40 px-3 py-2 break-words"><strong class="font-mono text-white">${escapeHtml(unitLabel(u))}</strong><br>${escapeHtml(u.note)}</div>`).join('')}
+        <p>You will certify it again when the delay ends.</p>
+        ${red.length ? `<p class="text-rose-300 font-bold">⛔ Red-tagged and can't depart: ${escapeHtml(red.map(unitLabel).join(', '))}</p>` : ''}`;
+      const modal = document.getElementById('shopDelayModal');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
     }
 
-    function renderPreTripTrailerCheck() {
-      document.getElementById('ptTrailerCheckList').innerHTML = ptTrailerCheckDraft.map((t, i) => `
-        <div class="rounded-2xl bg-black/30 border border-white/15 p-3.5 space-y-2.5">
-          <div class="flex items-center justify-between gap-2">
-            <span class="font-mono text-lg font-black text-white">📦 #${escapeHtml(t.id)}</span>
-            <span class="px-2 py-0.5 rounded-lg bg-white/10 text-[11px] font-mono font-bold text-white/70">${escapeHtml(t.position)}</span>
-          </div>
-          <div class="grid grid-cols-2 gap-2.5">
-            <div>
-              <label for="ptChkInsp_${i}" class="block text-[11px] font-bold text-white/60 mb-1">Inspection Date (MM/YY)</label>
-              <input type="text" inputmode="numeric" maxlength="5" autocomplete="off" placeholder="MM/YY" id="ptChkInsp_${i}" value="${escapeHtml(t.inspectionDate)}"
-                oninput="this.value = formatInspMmYyTyping(this.value); ptTrailerCheckDraft[${i}].inspectionDate = this.value"
-                class="w-full rounded-xl bg-black/40 border border-white/20 px-3 py-2.5 font-mono text-base font-bold text-white focus:outline-none focus:border-[#FFB400]" />
-            </div>
-            <div>
-              <span class="block text-[11px] font-bold text-white/60 mb-1">Registration Verified</span>
-              <button type="button" onclick="togglePreTripCheckRegistration(${i})" aria-pressed="${t.registrationVerified ? 'true' : 'false'}" id="ptChkReg_${i}"
-                class="w-full py-2.5 px-2 rounded-xl text-sm font-extrabold border flex items-center justify-center gap-1.5 transition ${
-                  t.registrationVerified ? 'bg-emerald-500/20 border-emerald-500 text-emerald-300' : 'bg-black/40 border-white/20 text-white/60'}">
-                <span>${t.registrationVerified ? '☑' : '☐'}</span><span>${t.registrationVerified ? 'Verified' : 'Not checked'}</span>
-              </button>
-            </div>
-          </div>
-        </div>`).join('');
-    }
-
-    function togglePreTripCheckRegistration(i) {
-      const t = ptTrailerCheckDraft[i];
-      if (!t) return;
-      // Keep whatever was typed in the inspection boxes before re-rendering.
-      ptTrailerCheckDraft.forEach((d, j) => { const el = document.getElementById(`ptChkInsp_${j}`); if (el) d.inspectionDate = el.value; });
-      t.registrationVerified = !t.registrationVerified;
-      renderPreTripTrailerCheck();
-    }
-
-    function closePreTripTrailerCheck() {           // Back: the Pre-Trip timer keeps running
-      const modal = document.getElementById('ptTrailerCheckModal');
+    function closeShopDelayOffer() {
+      const modal = document.getElementById('shopDelayModal');
       modal.classList.add('hidden');
       modal.classList.remove('flex');
-      ptTrailerCheckDraft = [];
     }
 
-    function savePreTripTrailerCheck() {
-      if (!appState.activeTask || appState.activeTask.actionType !== 'PRE_TRIP') { closePreTripTrailerCheck(); return; }
-      const undoSnap = v3Snapshot();                // Undo also reverses the trailer check
-      const trailers = appState.activeEquipment.trailers || [];
-      ptTrailerCheckDraft.forEach((d, i) => {
-        const el = document.getElementById(`ptChkInsp_${i}`);
-        const insp = toInspMmYy(el ? el.value : d.inspectionDate);
-        const target = trailers.find(t => t && t.id === d.id);
-        if (target) { target.inspectionDate = insp; target.registrationVerified = Boolean(d.registrationVerified); }
+    function startShopDelay() {
+      closeShopDelayOffer();
+      closeDepartConfirmSplash();
+      const units = getShopUnits();
+      openActionForm('DELAY');
+      if (!document.getElementById('delayNotes')) return;
+      selectDelayReason('Mechanical');
+      document.getElementById('delayNotes').value = units.map(u => `Shop repair: ${unitLabel(u)} - ${u.note}`).join('\n');
+    }
+
+    // ---------- Depart screen: what still has to be cleared ----------
+    function renderDepartCertNotice(eq) {
+      const box = document.getElementById('departCertNotice');
+      const held = getUnclearedUnits(eq);
+      document.getElementById('departYesBtn').disabled = held.length > 0;
+      document.getElementById('departConfirmTitle').textContent = held.length ? "Can't Depart Yet" : 'Depart with This Equipment?';
+      box.classList.toggle('hidden', !held.length);
+      const by = (status) => held.filter(u => u.status === status);
+      const names = (list) => escapeHtml(list.map(unitLabel).join(', '));
+      const btn = (fn, text) => `<button type="button" onclick="${fn}" class="flex-1 min-w-[130px] min-h-[44px] px-3 rounded-xl bg-feeder-gold text-feeder-darkbrown text-sm font-extrabold">${text}</button>`;
+      const panel = (cls, text, buttons) => `
+        <div class="rounded-2xl border-2 ${cls} px-3.5 py-3 space-y-2.5">
+          <p class="text-sm font-bold text-amber-50 break-words">${text}</p>
+          <div class="flex flex-wrap gap-2">${buttons}</div>
+        </div>`;
+      const red = by('RED_TAG');
+      const redTractor = red.filter(u => u.type === 'tractor');
+      const redOther = red.filter(u => u.type !== 'tractor');
+      const shop = by('FIXABLE');
+      const none = by('');
+      box.innerHTML = [
+        redTractor.length ? panel('border-rose-500 bg-rose-600/20', `⛔ ${names(redTractor)} is red-tagged. Do a Pre-Trip with a replacement tractor.`, btn('departNewPreTrip()', 'New Pre-Trip')) : '',
+        redOther.length ? panel('border-rose-500 bg-rose-600/20', `⛔ Red-tagged: ${names(redOther)}. Drop it before you depart.`, btn('departDropRedTagged()', 'Drop Red-Tagged at Hub')) : '',
+        shop.length ? panel('border-amber-400 bg-amber-500/15', `🔧 Waiting on the shop: ${names(shop)}. Certify again after the repair.`,
+          (isActionAllowedNow('DELAY') ? btn('startShopDelay()', 'Start Shop Delay') : '') + btn("departCertify('FIXABLE')", 'Repaired: Certify')) : '',
+        none.length ? panel('border-white/40 bg-white/5', `❔ Not certified: ${names(none)}.`, btn("departCertify('')", 'Certify Now')) : ''
+      ].join('');
+    }
+
+    function departNewPreTrip() {
+      closeDepartConfirmSplash();
+      openActionForm('PRE_TRIP');
+    }
+
+    function departDropRedTagged() {
+      getUnclearedUnits(getDepartEquipmentView()).filter(u => u.status === 'RED_TAG').forEach(u => {
+        if (u.type === 'dolly') departPendingDrops.dolly = true;
+        else if (u.type === 'trailer' && !departPendingDrops.trailerIds.includes(u.id)) departPendingDrops.trailerIds.push(u.id);
       });
-      closePreTripTrailerCheck();
-      endActiveTask({ undoSnap });
+      showDepartConfirmSplash();
+    }
+
+    function departCertify(status) {
+      const units = getUnclearedUnits(getDepartEquipmentView()).filter(u => u.status === status);
+      closeDepartConfirmSplash(true);               // keep pending drops
+      if (units.length) openCertification('depart', units);
+      else showDepartConfirmSplash();
     }
 
     // opts.silent: used when Meal / Punch Out interrupts a task — no Undo toast (the caller
@@ -7772,6 +8175,11 @@
           entry.reason = 'Meal (End)';
           appState.shiftStatus = 'Unpaid Time: Meal (Ended)';
         }
+
+        // Version 3.4: every Pre-Trip end needs a certification for each unit; one cut short by
+        // Meal / Punch Out shows "Not certified" until the driver certifies it.
+        if (task.actionType === 'PRE_TRIP') entry.certRequired = true;
+        if (Array.isArray(opts.certifications) && opts.certifications.length) entry.certifications = opts.certifications;
 
         tagEntryWithSession(entry);
         if (enRoute) tagEntryWithTrip(entry, trip);
@@ -8475,7 +8883,11 @@
         const last = v3LastClosedTrip();
         return `<span class="v3-badge">Arrived${last ? ' · Leg ' + escapeHtml(last.tripNumber) : ''}</span>`;
       }
-      if (state === 'PRE_TRIP_DONE') return '<span class="v3-badge">Pre-Trip Done</span>';
+      if (state === 'PRE_TRIP_DONE') {
+        const worst = worstCertStatus(getUnclearedUnits(appState.activeEquipment));
+        if (worst) return `<span class="v3-badge ${certMeta(worst).badge}">${certMeta(worst).icon} ${certMeta(worst).short}</span>`;
+        return '<span class="v3-badge">Pre-Trip Done</span>';
+      }
       return '<span class="v3-badge">Logged In</span>';
     }
 
@@ -8548,7 +8960,10 @@
         } else if (state === 'ACTIVE_TASK') {
           line3 = `Started ${escapeHtml(v3HM(task && task.startTime))}${task && task.reason ? ' · ' + escapeHtml(String(task.reason).replace(/\s*\(Start\)\s*$/, '')) : ''}`;
         } else if (state === 'PRE_TRIP_DONE') {
-          line3 = `Ready for Leg ${(Number(s.tripCounter) || 0) + 1}`;
+          const held = getUnclearedUnits(eq);
+          line3 = held.length
+            ? `Can't depart: ${escapeHtml(held.map(unitLabel).join(', '))}`
+            : `Ready for Leg ${(Number(s.tripCounter) || 0) + 1}`;
         } else {
           line3 = 'Pre-Trip next';
         }
@@ -8721,7 +9136,8 @@
         ['SW', v3HM(s.swTime)],
         ['Tractor', eq.tractorId || '—'],
         ['Trailers', trailers.length ? trailers.map(t => `#${t.id} ${t.position || 'Single'}${t.currentSlic ? ' @' + t.currentSlic : ''}`).join(', ') : 'None (bobtail)'],
-        ['Dolly', eq.dollyId || '—']
+        ['Dolly', eq.dollyId || '—'],
+        ...getEquipmentUnits(eq).map(u => [`${CERT_UNIT_NAMES[u.type]} #${u.id}`, certMeta(getUnitCertStatus(u.key)).label])
       ];
       if (trip) {
         rows.push(['Leg', `${trip.tripNumber} · → ${trip.destSlic || '—'} · Return ${trip.returnDestination || '—'}`]);
