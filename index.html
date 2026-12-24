@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   =============================================================================
-  Feeder Daily Log — Version 3.4 (build 3.4.0+20261222.16)
+  Feeder Daily Log — Version 3.5 (build 3.5.0+20261224.18)
   Copyright 2026 Michael Pyles crlpa.feeder@gmail.com All Rights Reserved
 
   This software and its source code (HTML, CSS and JavaScript) are proprietary.
@@ -15,7 +15,7 @@
   <meta name="author" content="Michael Pyles" />
   <meta name="copyright" content="Copyright 2026 Michael Pyles crlpa.feeder@gmail.com All Rights Reserved" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Feeder Daily Log Version 3.4</title>
+  <title>Feeder Daily Log Version 3.5</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600;700;800&display=swap" rel="stylesheet">
   <script>
@@ -46,7 +46,7 @@
     };
   </script>
   <style>
-    /* Feeder Daily Log — Version 3.4 | Copyright 2026 Michael Pyles crlpa.feeder@gmail.com All Rights Reserved */
+    /* Feeder Daily Log — Version 3.5 | Copyright 2026 Michael Pyles crlpa.feeder@gmail.com All Rights Reserved */
     body {
       -webkit-tap-highlight-color: transparent;
       min-height: 100vh;
@@ -278,7 +278,7 @@
           FEEDER DAILY LOG
         </h1>
         <div class="text-sm font-mono font-extrabold tracking-[0.25em] text-feeder-gold">
-          VERSION <span data-app-version>3.4</span> · BUILD <span data-app-build-number>16</span>
+          VERSION <span data-app-version>3.5</span> · BUILD <span data-app-build-number>18</span>
         </div>
       </div>
 
@@ -422,8 +422,8 @@
             <path d="M100 6c30 20 60 28 92 30v76c0 56-40 92-92 112C48 204 8 168 8 112V36c32-2 62-10 92-30z" fill="#FFB400"/>
             <path d="M70 62h74l-8 26H98v20h32l-7 24H98v44H70z" fill="#FFFFFF"/>
           </svg>
-          <div class="v3-wm-version">FEEDER DAILY LOG · VERSION <span data-app-version>3.4</span></div>
-          <div class="v3-wm-build" data-app-build>3.4.0+20261222.16</div>
+          <div class="v3-wm-version">FEEDER DAILY LOG · VERSION <span data-app-version>3.5</span></div>
+          <div class="v3-wm-build" data-app-build>3.5.0+20261224.18</div>
         </div>
         <div id="v3UndoSlot" class="v3-undo-slot" aria-live="polite"></div>
       </div>
@@ -869,7 +869,7 @@
               </span>
               <h2 class="text-base sm:text-lg font-black tracking-tight">Pay — Daily &amp; Weekly</h2>
             </div>
-            <p class="text-xs text-stone-500 dark:text-stone-400 mt-0.5">Paid on-duty time × hourly rate • 1.5× after 8 h (5×8) or 10 h (4×10) • 2× on holidays &amp; the 7th consecutive day • holiday pay • +$0.50/hr doubles</p>
+            <p class="text-xs text-stone-500 dark:text-stone-400 mt-0.5">Paid on-duty time × hourly rate • 1.5× after 8 h (5×8) or 10 h (4×10) • 2× on holidays &amp; the 7th consecutive day • holiday pay • doubles (+$0.50/hr) or triples premium</p>
           </div>
 
           <button type="button" onclick="openHourlyRatePrompt()"
@@ -899,7 +899,7 @@
     <section id="manualView" class="hidden v3-manual" aria-label="Driver Manual">
       <div class="v3-man-card v3-man-cover">
         <h2 id="manTop" class="v3-man-title" tabindex="-1">Driver Manual</h2>
-        <p class="v3-man-ver">Version <span data-app-version>3.4</span> · Build <span data-app-build>3.4.0+20261222.16</span></p>
+        <p class="v3-man-ver">Version <span data-app-version>3.5</span> · Build <span data-app-build>3.5.0+20261224.18</span></p>
         <p>Quick field reference for feeder drivers.</p>
         <p class="v3-man-flow">Log In → Pre-Trip → Depart → Arrive → Punch Out</p>
       </div>
@@ -948,6 +948,7 @@
         <ol>
           <li>From Home, tap the big yellow <strong>LOGIN (SW)</strong> button.</li>
           <li>Enter your <strong>Job #</strong> (becomes part of the Daily ID), <strong>SW (Start Work) time</strong>, and <strong>Home Domicile SLIC</strong>.</li>
+          <li>Answer <strong>Triples Certified?</strong> Yes or No. The app remembers your answer for the next login. Yes does not add pay by itself: the triples premium applies only when you depart with three trailers.</li>
           <li>Date and GPS are captured automatically. Use “Stamp Now + GPS” if you need a fresh stamp.</li>
           <li>Save.</li>
         </ol>
@@ -961,7 +962,7 @@
         <ol>
           <li><strong>LOGIN (SW)</strong> — Starts the workday and creates the Daily ID.</li>
           <li><strong>Pre-Trip</strong> — Starts a timed Pre-Trip. Inspect tractor, trailers, SLIC, dolly, odometer, etc. When finished, tap <strong>END PRE-TRIP</strong> and certify each piece of equipment (see section 5). For trailers you can also record the inspection date (MM/YY) and registration.</li>
-          <li><strong>Depart</strong> — Creates a new <strong>Leg</strong>. Confirm equipment (or bobtail), destination SLIC, and starting odometer. A Premium Service Pay splash appears automatically the first time you depart with a qualifying setup (Bobtail + Dolly, Tractor + Trailer + Dolly, or Tractor + Doubles).</li>
+          <li><strong>Depart</strong> — Creates a new <strong>Leg</strong>. Confirm equipment (or bobtail), destination SLIC, and starting odometer. A Premium Service Pay splash appears automatically the first time you depart with a qualifying setup (Bobtail + Dolly, Tractor + Trailer + Dolly, Tractor + Doubles, or Tractor + Triples).</li>
           <li><strong>While en route</strong> — You can start a <strong>Delay</strong>, <strong>Pit Stop</strong> (restroom — keeps equipment), <strong>Break</strong> (paid), or <strong>Unpaid Meal</strong>. End any of these with the big yellow END button; the leg resumes when appropriate.</li>
           <li><strong>Arrive</strong> — Closes the leg. Enter arrival SLIC, odometer, and decide what equipment to keep or drop.</li>
           <li><strong>After Arrive</strong> — Depart on the next leg (a new Pre-Trip is available but not required), or do <strong>Tractor Post Trip</strong> then <strong>Punch Out (EW)</strong>.</li>
@@ -971,7 +972,7 @@
 
       <article class="v3-man-card">
         <h3 id="man5" tabindex="-1">5. Equipment Certification</h3>
-        <p>Every Pre-Trip ends with a certification for the tractor, each trailer, and the dolly. Choose one for each:</p>
+        <p>Every Pre-Trip ends with a certification for the tractor, each trailer, and each dolly. Choose one for each:</p>
         <ul>
           <li><strong>✅ Legal</strong> — Clear to depart.</li>
           <li><strong>🔧 Fixable: Shop Delay</strong> — Describe the defect. The app offers to start a Mechanical Delay. When you end that delay, certify the repaired equipment again.</li>
@@ -988,6 +989,8 @@
           <li>On Depart you can drop equipment at the hub if needed.</li>
           <li>On Arrive you choose what to keep or drop.</li>
           <li>Bobtail is detected automatically when there are no trailers and no dolly.</li>
+          <li><strong>Triples</strong> — Choose <strong>Middle</strong> or add a third trailer in Pre-Trip. The app then asks for Dolly #1 and Dolly #2; both are required. You must be Triples Certified for the workday.</li>
+          <li>If you drop a trailer from a set of triples, the Middle trailer becomes Lead or Tail automatically.</li>
           <li>Premium Service Pay is calculated from the equipment on the Depart entry.</li>
         </ul>
       </article>
@@ -1036,7 +1039,7 @@
         <h4>Timeline</h4>
         <p>Visual day view with nodes, durations, mileage, and GPS trail. Copy summary or export the day as PDF.</p>
         <h4>Pay</h4>
-        <p>Set your hourly rate once. The app applies overtime (1.5× after 8 h on 5×8 or 10 h on 4×10), double time on holidays and the 7th consecutive day, holiday pay, and the +$0.50/hr doubles premium. Switch dates to see daily or weekly totals.</p>
+        <p>Set your hourly rate once. The app applies overtime (1.5× after 8 h on 5×8 or 10 h on 4×10), double time on holidays and the 7th consecutive day, holiday pay, and the equipment premium: +$0.50/hr for doubles, or the triples premium (+$0.85/hr unless you change it) for triples. A premium covers the entire shift. The two do not stack; if you pull both in one shift, triples applies. Each workday keeps the triples premium it was logged with. Switch dates to see daily or weekly totals.</p>
       </article>
 
       <article class="v3-man-card">
@@ -1083,7 +1086,7 @@
       <article class="v3-man-card">
         <h3 id="man13" tabindex="-1">13. Support &amp; Version Info</h3>
         <p>App version and build number appear on the splash screen, watermark, and in the side menu’s About section. Tap the build number there to copy it. For questions or feedback contact the developer.</p>
-        <p><strong>Feeder Daily Log Version <span data-app-version>3.4</span></strong><br>Build <span class="v3-man-mono" data-app-build>3.4.0+20261222.16</span><br>&copy; 2026 Michael Pyles · <a href="mailto:crlpa.feeder@gmail.com">crlpa.feeder@gmail.com</a> · All Rights Reserved</p>
+        <p><strong>Feeder Daily Log Version <span data-app-version>3.5</span></strong><br>Build <span class="v3-man-mono" data-app-build>3.5.0+20261224.18</span><br>&copy; 2026 Michael Pyles · <a href="mailto:crlpa.feeder@gmail.com">crlpa.feeder@gmail.com</a> · All Rights Reserved</p>
       </article>
 
       <p class="v3-man-tip">This manual covers normal day-to-day use. The app enforces the correct sequence so you cannot log out-of-order actions, which keeps your records clean for payroll and audits.</p>
@@ -1173,8 +1176,8 @@
         <span class="v3-di-icon" aria-hidden="true">?</span><span class="v3-di-label">Driver Manual</span>
       </button>
       <div class="v3-drawer-about">
-        <div class="font-black text-white/80">Feeder Daily Log · Version <span data-app-version>3.4</span></div>
-        <button type="button" onclick="copyAppBuild()" title="Tap to copy the build number" class="font-mono text-[11px] text-white/55 hover:text-[#FFB400]">Build <span data-app-build>3.4.0+20261222.16</span> ⧉</button>
+        <div class="font-black text-white/80">Feeder Daily Log · Version <span data-app-version>3.5</span></div>
+        <button type="button" onclick="copyAppBuild()" title="Tap to copy the build number" class="font-mono text-[11px] text-white/55 hover:text-[#FFB400]">Build <span data-app-build>3.5.0+20261224.18</span> ⧉</button>
         <div>&copy; Copyright 2026 Michael Pyles</div>
         <div><a href="mailto:crlpa.feeder@gmail.com" class="text-[#FFB400]">crlpa.feeder@gmail.com</a> · All Rights Reserved</div>
       </div>
@@ -1266,7 +1269,7 @@
         </span>
         <h3 class="text-base font-black mt-1">What is your current Hourly Rate?</h3>
         <p class="text-xs text-stone-500 dark:text-stone-400 mt-1">
-          Enter your base pay per hour. Overtime (1.5×), double time (2×), holiday pay and the +$0.50/hr doubles premium are applied automatically.
+          Enter your base pay per hour. Overtime (1.5×), double time (2×), holiday pay and the doubles (+$0.50/hr) or triples premium are applied automatically.
         </p>
       </div>
       <div>
@@ -1276,6 +1279,15 @@
           <input type="number" id="hourlyRateInput" inputmode="decimal" step="0.01" min="0.01" required placeholder="e.g. 45.50"
             class="w-full rounded-xl bg-stone-50 dark:bg-cab-800 border border-stone-300 dark:border-cab-700 pl-7 pr-3 py-2.5 font-mono text-lg font-black focus:outline-none focus:border-feeder-gold" />
         </div>
+      </div>
+      <div>
+        <label for="triplesPremiumInput" class="block text-xs font-bold text-stone-500 dark:text-stone-400 mb-1">Triples Premium (extra $/hr, added to your rate)</label>
+        <div class="relative">
+          <span class="absolute left-3 top-1/2 -translate-y-1/2 font-mono font-black text-stone-400">$</span>
+          <input type="number" id="triplesPremiumInput" inputmode="decimal" step="0.01" min="0.01" required aria-describedby="triplesPremiumHint"
+            class="w-full rounded-xl bg-stone-50 dark:bg-cab-800 border border-stone-300 dark:border-cab-700 pl-7 pr-3 py-2.5 font-mono text-base font-black focus:outline-none focus:border-feeder-gold" />
+        </div>
+        <p id="triplesPremiumHint" class="text-[11px] text-stone-500 dark:text-stone-400 mt-1.5">A change applies from your next LOGIN. To correct a day already logged, edit its Login entry.</p>
       </div>
       <div class="flex justify-end gap-2">
         <button type="button" onclick="closeHourlyRatePrompt()"
@@ -1375,17 +1387,17 @@
 
   <script>
     // =========================================================================
-    // Feeder Daily Log — Version 3.4
+    // Feeder Daily Log — Version 3.5
     // Copyright 2026 Michael Pyles crlpa.feeder@gmail.com All Rights Reserved
     // =========================================================================
 
     // ---------- App version & build number (bump these two lines each release) ----------
     // Build = release date (YYYYMMDD) + production release count. 3.0 was release 13.
-    const APP_VERSION = '3.4.0';
-    const APP_BUILD = '20261222.16';
-    const APP_VERSION_SHORT = APP_VERSION.split('.').slice(0, 2).join('.');   // "3.4"
-    const APP_BUILD_FULL = `${APP_VERSION}+${APP_BUILD}`;                     // "3.4.0+20261222.16"
-    const APP_BUILD_NUMBER = APP_BUILD.split('.').pop();                       // "16"
+    const APP_VERSION = '3.5.0';
+    const APP_BUILD = '20261224.18';
+    const APP_VERSION_SHORT = APP_VERSION.split('.').slice(0, 2).join('.');   // "3.5"
+    const APP_BUILD_FULL = `${APP_VERSION}+${APP_BUILD}`;                     // "3.5.0+20261224.18"
+    const APP_BUILD_NUMBER = APP_BUILD.split('.').pop();                       // "18"
 
     // Fills every on-screen version label (watermark, drawer About, intro splash, tab title).
     function applyAppVersionLabels() {
@@ -1425,7 +1437,7 @@
       PRE_TRIP: {
         step: 2,
         title: 'Pre-Trip',
-        subtitle: 'Inspect & configure Tractor, Odometer, Trailer(s), SLIC, and Dolly',
+        subtitle: 'Inspect & configure Tractor, Odometer, Trailer(s), SLIC, and Dollies',
         btnText: 'SAVE PRE-TRIP',
         badgeColor: 'bg-feeder-gold/20 text-feeder-brown dark:text-feeder-gold border-feeder-gold/45'
       },
@@ -1501,7 +1513,8 @@
         activeEquipment: {
           tractorId: '',
           trailers: [],
-          dollyId: ''
+          dollyId: '',
+          dolly2Id: ''
         },
         latestPreTrip: null,
         latestDepart: null,
@@ -1519,13 +1532,64 @@
 
     let appState = createDefaultState();
 
+    // =========================================================================
+    // DOLLIES & TRIPLES (Version 3.5)
+    // Triples = three trailers on two converter dollies. The second dolly is saved as
+    // equipment.dolly2Id and is only ever filled when dollyId is filled too.
+    // =========================================================================
+    const TRAILER_POSITIONS = ['Lead', 'Middle', 'Tail', 'Single'];
+    const TRIPLES_TRAILER_COUNT = 3;
+
+    function getDollyIds(eq) {
+      return [eq?.dollyId, eq?.dolly2Id].filter(Boolean);
+    }
+
+    function dollyText(eq, separator = ' + ') {
+      return getDollyIds(eq).join(separator);
+    }
+
+    function countTrailers(eq) {
+      return (eq?.trailers || []).filter(t => t && t.id).length;
+    }
+
+    function isTriplesEquipment(eq) {
+      return countTrailers(eq) >= TRIPLES_TRAILER_COUNT;
+    }
+
+    // "Middle" only exists in triples: with fewer trailers it becomes the open Lead / Tail spot.
+    function normalizeTrailerPositions(trailers) {
+      const list = trailers || [];
+      const attached = list.filter(t => t && t.id);
+      if (attached.length >= TRIPLES_TRAILER_COUNT) {
+        // Triples are listed front to back: Lead, Middle, Tail.
+        return [...list].sort((a, b) => TRAILER_POSITIONS.indexOf(a.position) - TRAILER_POSITIONS.indexOf(b.position));
+      }
+      return list.map(t => {
+        if (!t || t.position !== 'Middle') return t;
+        if (attached.length <= 1) return { ...t, position: 'Single' };
+        return { ...t, position: attached.some(o => o !== t && o.position === 'Lead') ? 'Tail' : 'Lead' };
+      });
+    }
+
+    // Equipment left after a drop: positions still make sense and the first dolly slot is used first.
+    function normalizeEquipment({ tractorId, trailers, dollyIds }) {
+      const dollies = (dollyIds || []).filter(Boolean);
+      return {
+        tractorId: tractorId || '',
+        trailers: normalizeTrailerPositions(trailers),
+        dollyId: dollies[0] || '',
+        dolly2Id: dollies[1] || ''
+      };
+    }
+
     // Ephemeral UI & form draft state
     let currentGPS = { lat: null, lng: null, accuracy: null, status: 'pending' };
     let formDraftCarryOver = [];
     let formDraftTrailers = [];
     let formDraftKeepDolly = true;
+    let formDraftKeepDolly2 = true;
     let arriveDraftTrailers = [];
-    let arriveDraftKeepDolly = true;
+    let arriveDraftDollies = [];
     let bobtailConfirmed = false;
     let selectedSubReason = '';
     let selectedPhase = 'Start';
@@ -1895,7 +1959,8 @@
         base.activeEquipment = {
           tractorId: typeof raw.activeEquipment.tractorId === 'string' ? raw.activeEquipment.tractorId : '',
           trailers: Array.isArray(raw.activeEquipment.trailers) ? raw.activeEquipment.trailers : [],
-          dollyId: typeof raw.activeEquipment.dollyId === 'string' ? raw.activeEquipment.dollyId : ''
+          dollyId: typeof raw.activeEquipment.dollyId === 'string' ? raw.activeEquipment.dollyId : '',
+          dolly2Id: typeof raw.activeEquipment.dolly2Id === 'string' ? raw.activeEquipment.dolly2Id : ''
         };
       }
 
@@ -1906,6 +1971,7 @@
       base.autoBackupOnPunchOut = typeof raw.autoBackupOnPunchOut === 'boolean' ? raw.autoBackupOnPunchOut : true;
 
       sanitizeV2State(raw, base);
+      refreshPremiumLabels(base);
       return base;
     }
 
@@ -2329,7 +2395,7 @@
         const trlSummary = eq.trailers.map(t => `#${t.id}[${t.position || 'Single'}${t.currentSlic ? '@' + t.currentSlic : ''}]`).join('+');
         parts.push(`TRL:${trlSummary}`);
       }
-      if (eq.dollyId) parts.push(`DLY:${eq.dollyId}`);
+      if (eq.dollyId) parts.push(`DLY:${dollyText(eq, '+')}`);
       if (eqStrip) {
         eqStrip.textContent = parts.length > 0 ? parts.join(' | ') : 'No active equipment';
       }
@@ -2618,6 +2684,14 @@
             </div>
             <p id="loginScheduleHint" class="text-[11px] mt-1.5 text-stone-500 dark:text-stone-400"></p>
           </div>
+          <div role="group" aria-labelledby="loginTriplesLabel" aria-describedby="loginTriplesHint">
+            <span id="loginTriplesLabel" class="block text-xs font-bold text-stone-500 dark:text-stone-400 mb-1">Triples Certified? *</span>
+            <div class="grid grid-cols-2 gap-2" id="loginTriplesButtons">
+              <button type="button" data-triples="yes" onclick="setLoginTriplesCertified(true)">Yes</button>
+              <button type="button" data-triples="no" onclick="setLoginTriplesCertified(false)">No</button>
+            </div>
+            <p id="loginTriplesHint" class="text-[11px] mt-1.5 text-stone-500 dark:text-stone-400">(Triples are paid at a higher rate than doubles)</p>
+          </div>
           <div>
             <label for="loginHomeDomicile" class="block text-xs font-bold text-stone-500 dark:text-stone-400 mb-1">Home Domicile SLIC *</label>
             <input type="text" id="loginHomeDomicile" required value="${escapeHtml(savedDomicile)}" placeholder="e.g. SUNPA" autocapitalize="characters" list="slicSuggestions" autocomplete="off"
@@ -2639,7 +2713,21 @@
         </div>
       `;
       setLoginSchedule(loadScheduleDefault());
+      setLoginTriplesCertified(loadTriplesCertifiedDefault());
       updateLoginPreview();
+    }
+
+    // true / false, or null until the driver answers for the first time.
+    let loginTriplesCertified = null;
+    function setLoginTriplesCertified(answer) {
+      loginTriplesCertified = answer;
+      document.querySelectorAll('#loginTriplesButtons [data-triples]').forEach(btn => {
+        const on = answer !== null && (btn.dataset.triples === 'yes') === answer;
+        btn.className = `py-2.5 rounded-xl border-2 text-sm font-black transition ${on
+          ? 'bg-feeder-gold text-feeder-darkbrown border-feeder-gold shadow-sm'
+          : 'bg-stone-50 dark:bg-cab-800 text-stone-600 dark:text-stone-300 border-stone-300 dark:border-cab-700 hover:border-feeder-gold'}`;
+        btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
     }
 
     let loginSelectedSchedule = '5x8';
@@ -2671,9 +2759,10 @@
       const isRed = (type, id) => Boolean(id) && getUnitCertStatus(certKey(type, id)) === 'RED_TAG';
       const redTractor = isRed('tractor', prevEq.tractorId);
       formDraftCarryOver = hasPrevTrailers
-        ? prevEq.trailers.map(t => ({ ...t, keep: !isRed('trailer', t.id) }))
+        ? prevEq.trailers.map(t => ({ ...t, chosenPosition: t.position, keep: !isRed('trailer', t.id) }))
         : [];
       formDraftKeepDolly = hasPrevDolly && !isRed('dolly', prevEq.dollyId);
+      formDraftKeepDolly2 = Boolean(prevEq.dolly2Id) && !isRed('dolly', prevEq.dolly2Id);
 
       formDraftTrailers = hasPrevTrailers
         ? []
@@ -2722,25 +2811,119 @@
             </button>
           </div>
           <div id="preTripTrailersContainer" class="space-y-3"></div>
+          <div id="ptTriplesNotice" class="hidden" role="status"></div>
         </div>
 
         <div class="bg-white dark:bg-cab-900 rounded-2xl p-4 sm:p-5 border border-stone-200 dark:border-cab-700 shadow-sm space-y-3">
           <div class="flex items-center justify-between">
             <h3 class="text-xs font-black uppercase tracking-wider text-feeder-brown dark:text-feeder-gold">Converter Dolly</h3>
-            <span class="text-[11px] text-stone-400">Optional / Doubles</span>
+            <span id="ptDollyBadge" class="text-[11px] text-stone-400">Optional / Doubles</span>
           </div>
           <div>
-            <label for="ptDollyId" class="block text-xs font-bold text-stone-500 dark:text-stone-400 mb-1">Dolly ID #</label>
+            <label for="ptDollyId" id="ptDollyLabel" class="block text-xs font-bold text-stone-500 dark:text-stone-400 mb-1">Dolly ID #</label>
             <input type="text" id="ptDollyId" value="${formDraftKeepDolly ? escapeHtml(prevEq.dollyId) : ''}" placeholder="e.g. 881787 (leave blank if single/bobtail)" autocapitalize="characters"
+              class="w-full rounded-xl bg-stone-50 dark:bg-cab-800 border border-stone-300 dark:border-cab-700 px-3.5 py-3 font-mono text-base font-extrabold uppercase focus:outline-none focus:border-feeder-gold" />
+          </div>
+          <div id="ptDolly2Box" class="hidden">
+            <label for="ptDolly2Id" id="ptDolly2Label" class="block text-xs font-bold text-stone-500 dark:text-stone-400 mb-1">Dolly #2 ID #</label>
+            <input type="text" id="ptDolly2Id" value="${formDraftKeepDolly2 ? escapeHtml(prevEq.dolly2Id) : ''}" placeholder="e.g. 881912" autocapitalize="characters"
               class="w-full rounded-xl bg-stone-50 dark:bg-cab-800 border border-stone-300 dark:border-cab-700 px-3.5 py-3 font-mono text-base font-extrabold uppercase focus:outline-none focus:border-feeder-gold" />
           </div>
         </div>
       `;
 
+      syncCarryOverPositions();
       renderCarryOverList();
       renderPreTripTrailerRows();
       updatePreTripOdometerRequirement();
     }
+
+    // Trailers that will be attached, in order: kept from the prior leg, then newly added rows.
+    function getPreTripDraftTrailers() {
+      return [...formDraftCarryOver.filter(t => t.keep), ...formDraftTrailers];
+    }
+
+    // The driver is setting up triples: "Middle" is chosen or a third trailer is on the form.
+    function isPreTripTriplesDraft() {
+      const rows = getPreTripDraftTrailers();
+      return rows.length >= TRIPLES_TRAILER_COUNT || rows.some(t => t.position === 'Middle');
+    }
+
+    // Dropping a trailer from triples turns "Middle" into Lead / Tail; keeping it again restores it.
+    function syncCarryOverPositions() {
+      formDraftCarryOver.forEach(t => { t.position = t.chosenPosition; });
+      const kept = formDraftCarryOver.filter(t => t.keep);
+      if (kept.length + formDraftTrailers.length >= TRIPLES_TRAILER_COUNT) return;
+      const others = formDraftTrailers.map(t => ({ ...t, id: t.id || 'pending' }));
+      normalizeTrailerPositions([...kept, ...others]).slice(0, kept.length)
+        .forEach((t, i) => { kept[i].position = t.position; });
+    }
+
+    // Shows and requires both dollies for triples, and checks the login "Triples Certified?" answer.
+    function updatePreTripTriplesUI() {
+      const box = document.getElementById('ptDolly2Box');
+      if (!box) return;
+      const triples = isPreTripTriplesDraft();
+      box.classList.toggle('hidden', !triples && !formDraftKeepDolly2);
+      document.getElementById('ptDollyId').required = triples;
+      document.getElementById('ptDolly2Id').required = triples;
+      document.getElementById('ptDollyLabel').textContent = triples ? 'Dolly #1 ID # *' : 'Dolly ID #';
+      document.getElementById('ptDolly2Label').textContent = triples ? 'Dolly #2 ID # *' : 'Dolly #2 ID # (Optional)';
+      document.getElementById('ptDollyBadge').textContent = triples ? 'Required / Triples (2 dollies)' : 'Optional / Doubles';
+
+      const notice = document.getElementById('ptTriplesNotice');
+      const certified = appState.session.triplesCertified;
+      const blocked = triples && certified !== true;
+      notice.classList.toggle('hidden', !blocked);
+      notice.innerHTML = blocked ? `
+        <div class="rounded-xl bg-amber-500/15 border-2 border-amber-500/70 px-3.5 py-3 space-y-2.5">
+          <p class="text-xs font-bold text-amber-800 dark:text-amber-200">
+            ⚠️ ${certified === false
+              ? 'You answered No to Triples Certified. Change to Yes, or correct your trailers.'
+              : 'This looks like triples. Confirm you are Triples Certified, or correct your trailers.'}
+          </p>
+          <button type="button" onclick="confirmTriplesCertified()"
+            class="px-3.5 py-2.5 rounded-xl text-xs font-extrabold bg-feeder-gold text-feeder-darkbrown hover:bg-amber-400 transition">
+            ${certified === false ? 'Change to Yes' : 'Yes, I’m Triples Certified'}
+          </button>
+        </div>` : '';
+    }
+
+    function confirmTriplesCertified() {
+      const s = appState.session;
+      if (!s || !s.active) return;
+      const login = appState.logs.find(l => l.id === s.loginEntryId);
+      if (login) {
+        const nowIso = new Date().toISOString();
+        const before = login.triplesCertified === false ? 'No' : '(blank)';
+        if (!Array.isArray(login.editHistory)) login.editHistory = [];
+        login.editHistory.push({ at: nowIso, changes: [`Triples Certified ${before} → Yes (changed in Pre-Trip)`] });
+        login.editedAt = nowIso;
+      }
+      setWorkdayTriples(s.dailyId, { certified: true });
+      saveTriplesCertifiedDefault(true);
+      saveState();
+      updatePreTripTriplesUI();
+      showToast('Triples Certified set to Yes for this workday.', 'success');
+    }
+
+    const trailerPositionButtons = (current, handler) => `
+      <div class="grid grid-cols-2 min-[370px]:grid-cols-4 gap-1.5" role="group" aria-label="Trailer position">
+        ${TRAILER_POSITIONS.map(pos => {
+          const isChecked = current === pos;
+          return `
+            <button type="button" onclick="${handler(pos)}" aria-pressed="${isChecked}"
+              class="py-2.5 px-1 rounded-xl text-xs font-extrabold border flex items-center justify-center gap-1 transition ${
+                isChecked
+                  ? 'bg-feeder-gold/25 border-feeder-gold text-feeder-brown dark:text-feeder-gold'
+                  : 'bg-white dark:bg-cab-900 border-stone-300 dark:border-cab-700 text-stone-600 dark:text-stone-400'
+              }">
+              <span>${isChecked ? '☑' : '☐'}</span>
+              <span>${pos}</span>
+            </button>
+          `;
+        }).join('')}
+      </div>`;
 
     function renderCarryOverList() {
       const listEl = document.getElementById('carryOverList');
@@ -2768,29 +2951,34 @@
               Drop at Hub
             </button>
           </div>
+          ${trl.keep && getPreTripDraftTrailers().length > 1 ? `<div class="w-full">${trailerPositionButtons(trl.position || 'Single', pos => `setCarryOverPosition(${idx}, '${pos}')`)}</div>` : ''}
         </div>
       `).join('');
 
-      if (appState.activeEquipment.dollyId) {
+      const priorDollies = [
+        { slot: 1, id: appState.activeEquipment.dollyId, keep: formDraftKeepDolly },
+        { slot: 2, id: appState.activeEquipment.dolly2Id, keep: formDraftKeepDolly2 }
+      ].filter(d => d.id);
+      priorDollies.forEach(d => {
         html += `
           <div class="rounded-xl bg-white dark:bg-cab-900 p-3 border border-stone-200 dark:border-cab-700 flex flex-wrap items-center justify-between gap-2">
             <div>
-              <div class="font-mono text-sm font-extrabold">Dolly #${escapeHtml(appState.activeEquipment.dollyId)}</div>
+              <div class="font-mono text-sm font-extrabold">Dolly #${escapeHtml(d.id)}</div>
               <div class="text-xs text-stone-500 dark:text-stone-400">Converter dolly from prior leg</div>
             </div>
             <div class="flex items-center gap-1.5">
-              <button type="button" onclick="toggleCarryOverDolly(true)"
-                class="px-3 py-1.5 rounded-lg text-xs font-extrabold transition ${formDraftKeepDolly ? 'bg-emerald-600 text-white' : 'bg-stone-200 dark:bg-cab-800 text-stone-500'}">
+              <button type="button" onclick="toggleCarryOverDolly(true, ${d.slot})"
+                class="px-3 py-1.5 rounded-lg text-xs font-extrabold transition ${d.keep ? 'bg-emerald-600 text-white' : 'bg-stone-200 dark:bg-cab-800 text-stone-500'}">
                 Keep
               </button>
-              <button type="button" onclick="toggleCarryOverDolly(false)"
-                class="px-3 py-1.5 rounded-lg text-xs font-extrabold transition ${!formDraftKeepDolly ? 'bg-rose-600 text-white' : 'bg-stone-200 dark:bg-cab-800 text-stone-500'}">
+              <button type="button" onclick="toggleCarryOverDolly(false, ${d.slot})"
+                class="px-3 py-1.5 rounded-lg text-xs font-extrabold transition ${!d.keep ? 'bg-rose-600 text-white' : 'bg-stone-200 dark:bg-cab-800 text-stone-500'}">
                 Drop at Hub
               </button>
             </div>
           </div>
         `;
-      }
+      });
 
       listEl.innerHTML = html;
     }
@@ -2798,37 +2986,60 @@
     function toggleCarryOverTrailer(index, keepVal) {
       if (formDraftCarryOver[index]) {
         formDraftCarryOver[index].keep = keepVal;
-        renderCarryOverList();
+        refreshPreTripTrailers();
       }
     }
 
-    function toggleCarryOverDolly(keepVal) {
-      formDraftKeepDolly = keepVal;
-      const dollyInput = document.getElementById('ptDollyId');
+    function setCarryOverPosition(index, pos) {
+      const target = formDraftCarryOver[index];
+      if (!target) return;
+      // Keep what is shown for the other trailers; only this one changes.
+      formDraftCarryOver.filter(t => t.keep).forEach(t => { t.chosenPosition = t.position; });
+      target.chosenPosition = pos;
+      target.position = pos;
+      renderCarryOverList();
+      updatePreTripTriplesUI();
+    }
+
+    function toggleCarryOverDolly(keepVal, slot = 1) {
+      if (slot === 2) formDraftKeepDolly2 = keepVal;
+      else formDraftKeepDolly = keepVal;
+      const dollyInput = document.getElementById(slot === 2 ? 'ptDolly2Id' : 'ptDollyId');
       if (dollyInput) {
-        dollyInput.value = keepVal ? (appState.activeEquipment.dollyId || '') : '';
+        const priorId = slot === 2 ? appState.activeEquipment.dolly2Id : appState.activeEquipment.dollyId;
+        dollyInput.value = keepVal ? (priorId || '') : '';
       }
       renderCarryOverList();
+      updatePreTripTriplesUI();
+    }
+
+    function refreshPreTripTrailers() {
+      syncCarryOverPositions();
+      renderCarryOverList();
+      renderPreTripTrailerRows();
     }
 
     function addPreTripTrailerRow() {
-      const existingCount = formDraftCarryOver.filter(t => t.keep).length + formDraftTrailers.length;
-      const defaultPos = existingCount >= 1 ? 'Tail' : 'Single';
-
-      formDraftTrailers.push({
+      const row = {
         uid: 'trl_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
         id: '',
         currentSlic: slicMemory.last.location || '',
         destSlic: slicMemory.last.trailerDest || '',
         vol: '',
-        position: defaultPos
-      });
+        position: 'Single'
+      };
+      formDraftTrailers.push(row);
+      syncCarryOverPositions();              // a third trailer brings back a kept "Middle"
+      const others = getPreTripDraftTrailers().filter(t => t !== row).map(t => t.position);
+      if (others.length === 1) row.position = 'Tail';
+      else if (others.length >= 2) row.position = ['Middle', 'Tail', 'Lead'].find(p => !others.includes(p)) || 'Tail';
+      renderCarryOverList();
       renderPreTripTrailerRows();
     }
 
     function removePreTripTrailerRow(uid) {
       formDraftTrailers = formDraftTrailers.filter(t => t.uid !== uid);
-      renderPreTripTrailerRows();
+      refreshPreTripTrailers();
     }
 
     function updateDraftTrailerField(uid, field, value) {
@@ -2884,6 +3095,7 @@
     function renderPreTripTrailerRows() {
       const container = document.getElementById('preTripTrailersContainer');
       if (!container) return;
+      updatePreTripTriplesUI();
 
       if (formDraftTrailers.length === 0) {
         container.innerHTML = `
@@ -2945,22 +3157,7 @@
 
           <div>
             <label class="block text-[11px] font-bold text-stone-500 dark:text-stone-400 mb-1.5">Configuration Position</label>
-            <div class="grid grid-cols-3 gap-2">
-              ${['Lead', 'Tail', 'Single'].map(pos => {
-                const isChecked = trl.position === pos;
-                return `
-                  <button type="button" onclick="setDraftTrailerPosition('${trl.uid}', '${pos}')"
-                    class="py-2 px-2.5 rounded-xl text-xs font-extrabold border flex items-center justify-center gap-1.5 transition ${
-                      isChecked
-                        ? 'bg-feeder-gold/25 border-feeder-gold text-feeder-brown dark:text-feeder-gold'
-                        : 'bg-white dark:bg-cab-900 border-stone-300 dark:border-cab-700 text-stone-600 dark:text-stone-400'
-                    }">
-                    <span>${isChecked ? '☑' : '☐'}</span>
-                    <span>${pos}</span>
-                  </button>
-                `;
-              }).join('')}
-            </div>
+            ${trailerPositionButtons(trl.position, pos => `setDraftTrailerPosition('${trl.uid}', '${pos}')`)}
           </div>
         </div>
       `).join('');
@@ -3029,8 +3226,8 @@
                 class="w-full rounded-xl bg-stone-50 dark:bg-cab-800 border border-stone-300 dark:border-cab-700 px-3 py-2.5 font-mono text-sm font-extrabold uppercase focus:outline-none focus:border-feeder-gold" />
             </div>
             <div>
-              <label class="block text-[11px] font-bold text-stone-500 dark:text-stone-400 mb-1">Dolly ID #</label>
-              <input type="text" id="depDollyId" value="${escapeHtml(eq.dollyId || '')}" readonly placeholder="None"
+              <label for="depDollyId" class="block text-[11px] font-bold text-stone-500 dark:text-stone-400 mb-1">${eq.dolly2Id ? 'Dolly ID #s' : 'Dolly ID #'}</label>
+              <input type="text" id="depDollyId" value="${escapeHtml(dollyText(eq))}" readonly placeholder="None"
                 class="w-full rounded-xl bg-stone-100 dark:bg-cab-800/60 border border-stone-200 dark:border-cab-700 px-3 py-2.5 font-mono text-sm font-bold text-stone-600 dark:text-stone-300" />
             </div>
           </div>
@@ -3102,28 +3299,28 @@
     // Equipment checked as "Drop at Hub" here is only PENDING: it is removed from the
     // attached equipment when the Depart is actually saved. Cancelling the splash or the
     // Depart form (or leaving it unsaved) keeps everything attached.
-    let departPendingDrops = { trailerIds: [], dolly: false };
+    let departPendingDrops = { trailerIds: [], dollyIds: [] };
 
     function clearDepartPendingDrops() {
-      departPendingDrops = { trailerIds: [], dolly: false };
+      departPendingDrops = { trailerIds: [], dollyIds: [] };
     }
 
     // Active equipment as it will be after the pending drops (a copy — never saved here).
     function getDepartEquipmentView() {
       const eq = appState.activeEquipment || { tractorId: '', trailers: [], dollyId: '' };
       const dropIds = departPendingDrops.trailerIds;
-      return {
-        tractorId: eq.tractorId || '',
+      return normalizeEquipment({
+        tractorId: eq.tractorId,
         trailers: (eq.trailers || []).filter(t => !(t && dropIds.includes(t.id))).map(t => ({ ...t })),
-        dollyId: departPendingDrops.dolly ? '' : (eq.dollyId || '')
-      };
+        dollyIds: getDollyIds(eq).filter(id => !departPendingDrops.dollyIds.includes(id))
+      });
     }
 
     function getDepartDropNotes() {
-      const eq = appState.activeEquipment || {};
-      const notes = departPendingDrops.trailerIds.map(id => `#${id}`);
-      if (departPendingDrops.dolly && eq.dollyId) notes.push(`Dolly #${eq.dollyId}`);
-      return notes;
+      return [
+        ...departPendingDrops.trailerIds.map(id => `#${id}`),
+        ...departPendingDrops.dollyIds.map(id => `Dolly #${id}`)
+      ];
     }
 
     function showDepartConfirmSplash() {
@@ -3132,7 +3329,7 @@
       const eq = getDepartEquipmentView();
       const trailers = (eq.trailers || []).filter(t => t && t.id);
       const isBobtail = trailers.length === 0 && !eq.dollyId;
-      // Compact tiles so tractor, both trailers and the dolly fit on one phone screen with full IDs.
+      // Compact tiles so the tractor, trailers and dollies fit on one phone screen with full IDs.
       const certLine = (type, id) => {
         const st = getUnitCertStatus(certKey(type, id));
         return `<div class="text-[11px] font-extrabold leading-snug ${certMeta(st).dark}">${certMeta(st).icon} ${certMeta(st).label}</div>`;
@@ -3150,8 +3347,8 @@
         escapeHtml(trailerInspectionText(t))
       ].filter(Boolean).join(' • ');
       const items = [
-        tile('🚛', 'Tractor', eq.tractorId ? `#${escapeHtml(eq.tractorId)}` : '<span class="text-amber-200/70 text-base">Not entered</span>', '', !eq.dollyId, eq.tractorId ? certLine('tractor', eq.tractorId) : ''),
-        ...(eq.dollyId ? [tile('🔗', 'Dolly', `#${escapeHtml(eq.dollyId)}`, '', false, certLine('dolly', eq.dollyId))] : []),
+        tile('🚛', 'Tractor', eq.tractorId ? `#${escapeHtml(eq.tractorId)}` : '<span class="text-amber-200/70 text-base">Not entered</span>', '', getDollyIds(eq).length !== 1, eq.tractorId ? certLine('tractor', eq.tractorId) : ''),
+        ...getDollyIds(eq).map((id, i) => tile('🔗', eq.dolly2Id ? `Dolly #${i + 1}` : 'Dolly', `#${escapeHtml(id)}`, '', false, certLine('dolly', id))),
         ...trailers.map(t => tile('📦', `Trailer • ${escapeHtml(t.position || 'Single')}`, `#${escapeHtml(t.id)}`, trailerExtra(t), true, certLine('trailer', t.id)))
       ];
       if (isBobtail) {
@@ -3188,7 +3385,8 @@
     }
 
     function confirmDepartFromSplash() {   // "Yes, Depart"
-      if (getUnclearedUnits(getDepartEquipmentView()).length) { showDepartConfirmSplash(); return; }
+      const view = getDepartEquipmentView();
+      if (getUnclearedUnits(view).length || getTriplesProblem(view)) { showDepartConfirmSplash(); return; }
       closeDepartConfirmSplash(true);        // carry the pending drops into the Depart form
       openActionForm('DEPART', { equipmentConfirmed: true });
       const eq = getDepartEquipmentView();
@@ -3208,7 +3406,7 @@
         </label>`;
       document.getElementById('departDropChecks').innerHTML = [
         ...trailers.map((t, i) => t && t.id ? chk(`data-trl="${i}"`, `Trailer #${escapeHtml(t.id)}`, escapeHtml(t.position || 'Single')) : ''),
-        ...(eq.dollyId ? [chk('data-dolly="1"', `Dolly #${escapeHtml(eq.dollyId)}`, '')] : [])
+        ...getDollyIds(eq).map(id => chk(`data-dolly="${escapeHtml(id)}"`, `Dolly #${escapeHtml(id)}`, ''))
       ].join('');
       document.getElementById('departConfirmActions').classList.add('hidden');
       document.getElementById('departDropPicker').classList.remove('hidden');
@@ -3225,8 +3423,8 @@
       const eq = getDepartEquipmentView();
       const box = document.getElementById('departDropChecks');
       const dropIdx = [...box.querySelectorAll('[data-trl]:checked')].map(c => Number(c.dataset.trl));
-      const dropDolly = Boolean(box.querySelector('[data-dolly]:checked'));
-      if (!dropIdx.length && !dropDolly) {
+      const dropDollies = [...box.querySelectorAll('[data-dolly]:checked')].map(c => c.dataset.dolly);
+      if (!dropIdx.length && !dropDollies.length) {
         showToast('Check the equipment to drop, or tap Back.', 'error');
         return;
       }
@@ -3235,7 +3433,7 @@
         const t = eq.trailers[i];
         if (t && t.id && !departPendingDrops.trailerIds.includes(t.id)) departPendingDrops.trailerIds.push(t.id);
       });
-      if (dropDolly && eq.dollyId) departPendingDrops.dolly = true;
+      departPendingDrops.dollyIds.push(...dropDollies.filter(id => !departPendingDrops.dollyIds.includes(id)));
       showToast(`Will drop at hub when Depart is saved: ${getDepartDropNotes().join(', ')}`, 'info');
       showDepartConfirmSplash();             // review what is left (may now be Bobtail)
     }
@@ -3375,7 +3573,7 @@
       const defaultArrSlic = tripRef?.destSlic || (eq.trailers || []).find(t => t.destSlic)?.destSlic || slicMemory.last.arrival || '';
 
       arriveDraftTrailers = (eq.trailers || []).map(t => ({ ...t, keep: true }));
-      arriveDraftKeepDolly = Boolean(eq.dollyId);
+      arriveDraftDollies = getDollyIds(eq).map(id => ({ id, keep: true }));
 
       container.innerHTML = `
         ${renderActiveTripContextBanner(tripRef, 'Arriving Equipment (From Depart)')}
@@ -3418,7 +3616,7 @@
                 Equipment Keep / Drop Status Review
               </h3>
               <p class="text-xs text-stone-600 dark:text-stone-300 mt-0.5">
-                Mark trailers or dolly as <strong>Keep</strong> (stay hooked) or <strong>Drop at Hub</strong> upon arrival.
+                Mark trailers or dollies as <strong>Keep</strong> (stay hooked) or <strong>Drop at Hub</strong> upon arrival.
               </p>
             </div>
             <div id="arriveEquipmentReviewList" class="space-y-2"></div>
@@ -3426,10 +3624,10 @@
         ` : ''}
       `;
 
-      renderArriveEquipmentReviewList(eq.dollyId);
+      renderArriveEquipmentReviewList();
     }
 
-    function renderArriveEquipmentReviewList(dollyId) {
+    function renderArriveEquipmentReviewList() {
       const listEl = document.getElementById('arriveEquipmentReviewList');
       if (!listEl) return;
 
@@ -3457,26 +3655,26 @@
         </div>
       `).join('');
 
-      if (dollyId) {
+      arriveDraftDollies.forEach((d, idx) => {
         html += `
           <div class="rounded-xl bg-white dark:bg-cab-900 p-3 border border-stone-200 dark:border-cab-700 flex flex-wrap items-center justify-between gap-2">
             <div>
-              <div class="font-mono text-sm font-extrabold">Dolly #${escapeHtml(dollyId)}</div>
+              <div class="font-mono text-sm font-extrabold">Dolly #${escapeHtml(d.id)}</div>
               <div class="text-xs text-stone-500 dark:text-stone-400">Converter dolly status</div>
             </div>
             <div class="flex items-center gap-1.5">
-              <button type="button" onclick="toggleArriveDollyKeep(true, '${escapeHtml(dollyId)}')"
-                class="px-3 py-1.5 rounded-lg text-xs font-extrabold transition ${arriveDraftKeepDolly ? 'bg-emerald-600 text-white' : 'bg-stone-200 dark:bg-cab-800 text-stone-500'}">
+              <button type="button" onclick="toggleArriveDollyKeep(${idx}, true)"
+                class="px-3 py-1.5 rounded-lg text-xs font-extrabold transition ${d.keep ? 'bg-emerald-600 text-white' : 'bg-stone-200 dark:bg-cab-800 text-stone-500'}">
                 Keep
               </button>
-              <button type="button" onclick="toggleArriveDollyKeep(false, '${escapeHtml(dollyId)}')"
-                class="px-3 py-1.5 rounded-lg text-xs font-extrabold transition ${!arriveDraftKeepDolly ? 'bg-rose-600 text-white' : 'bg-stone-200 dark:bg-cab-800 text-stone-500'}">
+              <button type="button" onclick="toggleArriveDollyKeep(${idx}, false)"
+                class="px-3 py-1.5 rounded-lg text-xs font-extrabold transition ${!d.keep ? 'bg-rose-600 text-white' : 'bg-stone-200 dark:bg-cab-800 text-stone-500'}">
                 Drop at Hub
               </button>
             </div>
           </div>
         `;
-      }
+      });
 
       listEl.innerHTML = html;
     }
@@ -3484,14 +3682,15 @@
     function toggleArriveTrailerKeep(idx, keepVal) {
       if (arriveDraftTrailers[idx]) {
         arriveDraftTrailers[idx].keep = keepVal;
-        const eq = (appState.latestDepart?.equipment || appState.activeEquipment);
-        renderArriveEquipmentReviewList(eq?.dollyId || '');
+        renderArriveEquipmentReviewList();
       }
     }
 
-    function toggleArriveDollyKeep(keepVal, dollyId) {
-      arriveDraftKeepDolly = keepVal;
-      renderArriveEquipmentReviewList(dollyId);
+    function toggleArriveDollyKeep(idx, keepVal) {
+      if (arriveDraftDollies[idx]) {
+        arriveDraftDollies[idx].keep = keepVal;
+        renderArriveEquipmentReviewList();
+      }
     }
 
     function updateLiveLegMiles() {
@@ -3800,7 +3999,7 @@
           </div>
           <div class="font-mono text-xs sm:text-sm font-bold flex flex-wrap gap-x-4 gap-y-1">
             <span>Tractor: <strong class="text-stone-900 dark:text-white">${escapeHtml(eq?.tractorId || 'Not Set')}</strong></span>
-            ${eq?.dollyId ? `<span>Dolly: <strong>${escapeHtml(eq.dollyId)}</strong></span>` : ''}
+            ${eq?.dollyId ? `<span>${eq.dolly2Id ? 'Dollies' : 'Dolly'}: <strong>${escapeHtml(dollyText(eq))}</strong></span>` : ''}
             ${tripRef?.odometer ? `<span>Start Odo: <strong>${escapeHtml(String(tripRef.odometer))}</strong></span>` : ''}
             ${tripRef?.destSlic ? `<span>Dest SLIC: <strong class="text-feeder-brown dark:text-feeder-gold">${escapeHtml(tripRef.destSlic)}</strong></span>` : ''}
           </div>
@@ -3908,7 +4107,7 @@
 
         const keptTrailers = formDraftCarryOver
           .filter(t => t.keep)
-          .map(({ keep, ...rest }) => rest);
+          .map(({ keep, chosenPosition, ...rest }) => rest);
 
         const newTrailers = formDraftTrailers
           .filter(t => t.id && t.id.trim() !== '')
@@ -3923,22 +4122,39 @@
             registrationVerified: Boolean(t.registrationVerified)
           }));
 
+        const combinedTrailers = [...keptTrailers, ...newTrailers];
+        const dolly2Shown = !document.getElementById('ptDolly2Box')?.classList.contains('hidden');
+        const dollyIds = ['ptDollyId', ...(dolly2Shown ? ['ptDolly2Id'] : [])]
+          .map(id => (document.getElementById(id)?.value || '').trim().toUpperCase())
+          .filter(Boolean);
+        if (new Set(dollyIds).size < dollyIds.length) {
+          showToast('Dolly #1 and Dolly #2 have the same ID #. Enter each dolly’s own number.', 'error');
+          return;
+        }
+        if (formDraftTrailers.some(t => t.position === 'Middle' && !(t.id || '').trim())) {
+          showToast('Enter the Middle trailer’s ID #, or remove that trailer.', 'error');
+          return;
+        }
+        if (combinedTrailers.length < TRIPLES_TRAILER_COUNT && combinedTrailers.some(t => t.position === 'Middle')) {
+          showToast('Middle is only for triples. Add the third trailer, or change the position.', 'error');
+          return;
+        }
+        const preTripEquipment = normalizeEquipment({ tractorId, trailers: combinedTrailers, dollyIds });
+        const triplesProblem = getTriplesProblem(preTripEquipment);
+        if (triplesProblem) {
+          showToast(triplesProblem, 'error');
+          return;
+        }
+
         newTrailers.forEach(t => {
           rememberSlic('location', t.currentSlic);
           rememberSlic('trailerDest', t.destSlic);
         });
 
-        const combinedTrailers = [...keptTrailers, ...newTrailers];
-        const dollyId = (document.getElementById('ptDollyId')?.value || '').trim().toUpperCase();
-
-        appState.activeEquipment = {
-          tractorId,
-          trailers: combinedTrailers,
-          dollyId
-        };
+        appState.activeEquipment = preTripEquipment;
 
         entry.equipment = JSON.parse(JSON.stringify(appState.activeEquipment));
-        entry.isBobtail = combinedTrailers.length === 0 && !dollyId;
+        entry.isBobtail = combinedTrailers.length === 0 && !preTripEquipment.dollyId;
         entry.odometer = ptOdometer ? Number(ptOdometer) : null;
         appState.latestPreTrip = entry;
         appState.shiftStatus = 'On Duty (Pre-Trip Complete)';
@@ -3962,6 +4178,12 @@
         const uncleared = getUnclearedUnits({ ...departEq, tractorId });
         if (uncleared.length) {
           showToast(`Can't depart — ${uncleared.map(u => `${unitLabel(u)}: ${certMeta(u.status).label}`).join(', ')}.`, 'error');
+          return;
+        }
+
+        const triplesProblem = getTriplesProblem(departEq);
+        if (triplesProblem) {
+          showToast(triplesProblem, 'error');
           return;
         }
 
@@ -4043,17 +4265,13 @@
             currentSlic: arrivalSlic || rest.currentSlic
           }));
 
-        const oldDolly = appState.activeEquipment.dollyId;
-        const keptDolly = arriveDraftKeepDolly ? oldDolly : '';
-        if (oldDolly && !arriveDraftKeepDolly) {
-          droppedIds.push(`Dolly #${oldDolly}`);
-        }
+        droppedIds.push(...arriveDraftDollies.filter(d => !d.keep).map(d => `Dolly #${d.id}`));
 
-        appState.activeEquipment = {
+        appState.activeEquipment = normalizeEquipment({
           tractorId: appState.activeEquipment.tractorId,
           trailers: keptTrailers,
-          dollyId: keptDolly
-        };
+          dollyIds: arriveDraftDollies.filter(d => d.keep).map(d => d.id)
+        });
 
         entry.equipment = JSON.parse(JSON.stringify(appState.activeEquipment));
         entry.odometer = Number(odometer);
@@ -4139,6 +4357,7 @@
         formDraftCarryOver = [];
         formDraftTrailers = [];
         arriveDraftTrailers = [];
+        arriveDraftDollies = [];
         clearDepartPendingDrops();
       }
       saveState();
@@ -4559,7 +4778,7 @@
         const matchingLog = [...appState.logs].reverse().find(item => {
           const eq = item.equipment || {};
           const trlText = (eq.trailers || []).map(t => `${t.id} ${t.currentSlic} ${t.destSlic}`).join(' ');
-          const blob = `${item.stepLabel} ${item.date} ${item.reason} ${item.notes} ${item.destSlic} ${item.arrivalSlic} ${eq.tractorId} ${eq.dollyId} ${trlText}`.toLowerCase();
+          const blob = `${item.stepLabel} ${item.date} ${item.reason} ${item.notes} ${item.destSlic} ${item.arrivalSlic} ${eq.tractorId} ${dollyText(eq, ' ')} ${trlText}`.toLowerCase();
           return blob.includes(searchText.toLowerCase());
         });
         if (matchingLog) resolvedDate = matchingLog.date;
@@ -4638,7 +4857,7 @@
         (eq.trailers || []).forEach(t => {
           if (t.id) equipmentSummarySet.add(`TRL #${t.id}`);
         });
-        if (eq.dollyId) equipmentSummarySet.add(`DLY #${eq.dollyId}`);
+        getDollyIds(eq).forEach(id => equipmentSummarySet.add(`DLY #${id}`));
       });
 
       const segments = [];
@@ -4837,7 +5056,7 @@
                   <div class="font-mono text-[11px] text-stone-700 dark:text-stone-300 flex flex-wrap gap-x-3 gap-y-1">
                     ${eq.tractorId ? `<span>TRK: <strong>${escapeHtml(eq.tractorId)}</strong></span>` : ''}
                     ${trailers.map(t => `<span>TRL: <strong>#${escapeHtml(t.id)}</strong>[${escapeHtml(t.position || 'Single')}]</span>`).join('')}
-                    ${eq.dollyId ? `<span>DLY: <strong>${escapeHtml(eq.dollyId)}</strong></span>` : ''}
+                    ${eq.dollyId ? `<span>DLY: <strong>${escapeHtml(dollyText(eq))}</strong></span>` : ''}
                     ${item.odometer !== null && item.odometer !== undefined ? `<span>ODO: <strong class="text-feeder-brown dark:text-feeder-gold">${Number(item.odometer).toLocaleString()}</strong></span>` : ''}
                     ${item.legMiles !== null && item.legMiles !== undefined ? `<span class="text-emerald-600 dark:text-emerald-400 font-bold">(+${Number(item.legMiles).toLocaleString()} mi)</span>` : ''}
                   </div>
@@ -4927,7 +5146,7 @@
         const trls = (eq.trailers || []).map(t => `#${t.id}[${t.position || 'Single'}${t.currentSlic ? '@' + t.currentSlic : ''}]`).join(', ');
         lines.push(`${idx + 1}. [${item.time}] ${item.stepLabel}${item.reason ? ' (' + item.reason + ')' : ''}${item.tripNumber ? ' [Leg ' + item.tripNumber + ']' : ''}${item.taskPhase === 'End' ? ' — duration ' + formatDurationHuman(getTaskDurationSec(item)) : ''}`);
         if (eq.tractorId || trls || eq.dollyId) {
-          lines.push(`    Equip: TRK ${eq.tractorId || '-'} | TRL ${trls || (item.isBobtail ? 'BOBTAIL' : '-')} | DLY ${eq.dollyId || '-'}`);
+          lines.push(`    Equip: TRK ${eq.tractorId || '-'} | TRL ${trls || (item.isBobtail ? 'BOBTAIL' : '-')} | DLY ${dollyText(eq) || '-'}`);
         }
         if (item.destSlic) lines.push(`    Dest SLIC: ${item.destSlic}`);
         if (item.arrivalSlic) lines.push(`    Arrival SLIC: ${item.arrivalSlic}`);
@@ -5012,12 +5231,13 @@
         if (item.jobNumber) parts.push(`Job # ${item.jobNumber}`);
         if (item.homeDomicile) parts.push(`Home ${item.homeDomicile}`);
         parts.push(SCHEDULES[getEntrySchedule(item)].label);
+        if (item.triplesCertified === true) parts.push('Triples Certified');
       }
       if (item.actionType === 'DEPART') {
         const leg = legByDepartId[item.id];
         if (leg) parts.push(formatLegRoute(leg));
         const trls = (eq.trailers || []).filter(t => t && t.id).map(t => `#${t.id}${t.position && t.position !== 'Single' ? ' ' + t.position : ''}`);
-        parts.push([eq.tractorId ? `Tractor #${eq.tractorId}` : '', trls.length ? `Trailers ${trls.join(', ')}` : '', eq.dollyId ? `Dolly #${eq.dollyId}` : ''].filter(Boolean).join(', '));
+        parts.push([eq.tractorId ? `Tractor #${eq.tractorId}` : '', trls.length ? `Trailers ${trls.join(', ')}` : '', eq.dollyId ? `${eq.dolly2Id ? 'Dollies' : 'Dolly'} #${dollyText(eq, ', #')}` : ''].filter(Boolean).join(', '));
       }
       if (item.arrivalSlic) parts.push(`At ${item.arrivalSlic}`);
       if (item.odometer !== null && item.odometer !== undefined && item.odometer !== '') parts.push(`Odo ${Number(item.odometer).toLocaleString()}`);
@@ -5234,12 +5454,17 @@
     //   worked. Holidays on a Sunday move to Monday (Section 6). Paid once per date.
     // - Pulling doubles (two trailers, a trailer + dolly, or a bobtail with a dolly)
     //   adds $0.50/hr to the straight-time rate for the entire shift.
+    // - Pulling triples (three trailers) adds the triples premium instead ($0.85/hr unless
+    //   changed) for the entire shift. The premiums never stack: triples wins.
     // - A shift counts toward its SW (begin pay) date and is never split at midnight.
     // Hourly rate lives under its own key so it survives a Daily Log reset.
     // =========================================================================
     const HOURLY_RATE_KEY = 'feeder_hourly_rate_v1';
     const LEGACY_HOURLY_RATE_KEY = 'ups_feeder_hourly_rate_v1';
     const DOUBLES_PREMIUM_PER_HOUR = 0.5;
+    const TRIPLES_PREMIUM_DEFAULT = 0.85;
+    const TRIPLES_PREMIUM_KEY = 'feeder_triples_premium_v1';
+    const TRIPLES_CERTIFIED_KEY = 'feeder_triples_certified_v1';
     const OVERTIME_AFTER_SECONDS = 8 * 3600;
     const OVERTIME_MULTIPLIER = 1.5;
     const DOUBLE_TIME_MULTIPLIER = 2;
@@ -5366,24 +5591,114 @@
     }
 
     function isDoublesEquipment(eq) {
-      if (!eq) return false;
-      const trailerCount = (eq.trailers || []).filter(t => t && t.id).length;
-      const hasDolly = Boolean(eq.dollyId);
+      if (!eq || isTriplesEquipment(eq)) return false;
       // Two trailers, a trailer + dolly, or bobtail with a dolly.
-      return trailerCount >= 2 || hasDolly;
+      return countTrailers(eq) >= 2 || getDollyIds(eq).length > 0;
     }
 
-    function findDoublesDepart(dayLogs) {
-      return dayLogs.find(l => l.actionType === 'DEPART' && isDoublesEquipment(l.equipment)) || null;
+    // ---------- Triples certification & premium rate ----------
+    function isValidTriplesPremium(rate) {
+      return typeof rate === 'number' && isFinite(rate) && rate > 0;
+    }
+
+    // Current rate setting, used for new workdays.
+    function loadTriplesPremium() {
+      try {
+        const rate = Number(window.localStorage ? localStorage.getItem(TRIPLES_PREMIUM_KEY) : null);
+        return isValidTriplesPremium(rate) ? rate : TRIPLES_PREMIUM_DEFAULT;
+      } catch (err) {
+        return TRIPLES_PREMIUM_DEFAULT;
+      }
+    }
+
+    function saveTriplesPremium(rate) {
+      try {
+        if (window.localStorage) localStorage.setItem(TRIPLES_PREMIUM_KEY, String(rate));
+      } catch (err) {
+        console.warn('Could not persist triples premium:', err);
+      }
+    }
+
+    // Last "Triples Certified?" answer: true, false, or null before the first answer.
+    function loadTriplesCertifiedDefault() {
+      try {
+        const v = window.localStorage ? localStorage.getItem(TRIPLES_CERTIFIED_KEY) : null;
+        return v === 'yes' ? true : (v === 'no' ? false : null);
+      } catch (err) {
+        return null;
+      }
+    }
+
+    function saveTriplesCertifiedDefault(certified) {
+      try {
+        if (window.localStorage) localStorage.setItem(TRIPLES_CERTIFIED_KEY, certified ? 'yes' : 'no');
+      } catch (err) {
+        console.warn('Could not persist triples certification:', err);
+      }
+    }
+
+    // Reads a typed premium. Returns null (after telling the driver why) when it can't be right.
+    function parseTriplesPremium(text, hourlyRate) {
+      const rate = Math.round(Number(text) * 100) / 100;
+      if (!isValidTriplesPremium(rate)) {
+        showToast('Please enter a valid triples premium, such as 0.85.', 'error');
+        return null;
+      }
+      if (hourlyRate && rate >= hourlyRate) {
+        showToast('The triples premium is only the extra amount per hour (such as 0.85), not your full wage.', 'error');
+        return null;
+      }
+      return rate;
+    }
+
+    // Rate saved with a workday. Days logged before triples support use the contract default,
+    // not the current setting, so changing the setting never alters past pay.
+    function getWorkdayTriplesRate(dailyId, logs) {
+      const login = (logs || []).find(l => l.actionType === 'LOGIN_SW' &&
+        (!dailyId || l.dailyId === dailyId) && isValidTriplesPremium(l.triplesPremiumRate));
+      return login ? login.triplesPremiumRate : TRIPLES_PREMIUM_DEFAULT;
+    }
+
+    // Updates every place a workday keeps its triples answer / rate (a reopened day has several logins).
+    function setWorkdayTriples(dailyId, { certified, rate }) {
+      if (!dailyId) return;
+      const targets = appState.logs.filter(l => l.actionType === 'LOGIN_SW' && l.dailyId === dailyId);
+      if (appState.dailyRecords[dailyId]) targets.push(appState.dailyRecords[dailyId]);
+      targets.forEach(t => {
+        if (certified !== undefined) t.triplesCertified = certified;
+        if (rate !== undefined) t.triplesPremiumRate = rate;
+      });
+      const s = appState.session;
+      if (certified !== undefined && s && s.active && s.dailyId === dailyId) s.triplesCertified = certified;
+    }
+
+    // Why triples can't be saved / departed yet ('' when fine or not triples).
+    function getTriplesProblem(eq) {
+      if (!isTriplesEquipment(eq)) return '';
+      const certified = appState.session.triplesCertified;
+      if (certified === false) return 'You answered No to Triples Certified. Change to Yes, or correct your trailers.';
+      if (certified !== true) return 'Confirm you are Triples Certified, or correct your trailers.';
+      if (getDollyIds(eq).length < 2) return 'Triples need two converter dollies. Enter Dolly #1 and Dolly #2.';
+      return '';
+    }
+
+    // The one equipment premium for a day. Any triples Depart outranks doubles for the whole shift.
+    function getDayPremium(dayLogs) {
+      const departs = dayLogs.filter(l => l.actionType === 'DEPART');
+      const triples = departs.find(l => isTriplesEquipment(l.equipment));
+      if (triples) return { type: 'triples', label: 'Triples', depart: triples, perHour: getWorkdayTriplesRate(triples.dailyId, dayLogs) };
+      const doubles = departs.find(l => isDoublesEquipment(l.equipment));
+      if (doubles) return { type: 'doubles', label: 'Doubles', depart: doubles, perHour: DOUBLES_PREMIUM_PER_HOUR };
+      return null;
     }
 
     // Worked-time pay for one shift date (no holiday pay).
     function computeDayWorkPay(dateStr, hourlyRate, worked) {
       const dayLogs = getDayLogsSorted(dateStr);
       const totals = computeShiftTotals(dayLogs, dateStr);
-      const doublesDepart = findDoublesDepart(dayLogs);
+      const premium = getDayPremium(dayLogs);
       const rate = Number(hourlyRate) || 0;
-      const baseRate = rate + (doublesDepart ? DOUBLES_PREMIUM_PER_HOUR : 0);
+      const baseRate = rate + (premium ? premium.perHour : 0);
       const overtimeRate = baseRate * OVERTIME_MULTIPLIER;
       const doubleTimeRate = baseRate * DOUBLE_TIME_MULTIPLIER;
       const schedule = getDaySchedule(dayLogs);
@@ -5414,7 +5729,7 @@
         totals,
         isLive: totals.isLive,
         hourlyRate: rate,
-        doublesDepart,
+        premium,
         baseRate,
         overtimeRate,
         doubleTimeRate,
@@ -5539,6 +5854,7 @@
       if (!modal || !input) return;
       const saved = loadHourlyRate();
       input.value = saved ? saved.toFixed(2) : '';
+      document.getElementById('triplesPremiumInput').value = loadTriplesPremium().toFixed(2);
       modal.classList.remove('hidden');
       modal.classList.add('flex');
       setTimeout(() => { input.focus(); input.select(); }, 50);
@@ -5560,7 +5876,10 @@
         return;
       }
       const rounded = Math.round(rate * 100) / 100;
+      const triplesRate = parseTriplesPremium(document.getElementById('triplesPremiumInput')?.value, rounded);
+      if (triplesRate === null) return;
       saveHourlyRate(rounded);
+      saveTriplesPremium(triplesRate);
       closeHourlyRatePrompt();
       renderDailyPay(currentPayDate || getLocalDateStr());
       updateHomePayBadge();
@@ -5574,13 +5893,18 @@
       renderDailyPay(getLocalDateStr(dt));
     }
 
-    function describeDoublesConfig(eq) {
-      const trailerCount = (eq?.trailers || []).filter(t => t && t.id).length;
-      const hasDolly = Boolean(eq?.dollyId);
-      if (trailerCount >= 2) return `${trailerCount} trailers${hasDolly ? ' + dolly' : ''}`;
-      if (trailerCount === 1 && hasDolly) return 'Trailer + dolly';
-      if (hasDolly) return 'Bobtail with dolly';
-      return 'Doubles';
+    function describePremiumConfig(eq) {
+      const trailerCount = countTrailers(eq);
+      const dollyCount = getDollyIds(eq).length;
+      const dollies = dollyCount > 1 ? `${dollyCount} dollies` : 'dolly';
+      if (trailerCount >= 2) return `${trailerCount} trailers${dollyCount ? ` + ${dollies}` : ''}`;
+      if (trailerCount === 1 && dollyCount) return `Trailer + ${dollies}`;
+      return `Bobtail with ${dollies}`;
+    }
+
+    // Overtime can land on a fraction of a cent (1.5 × $46.35 = $69.525); show it exactly.
+    function formatRate(amount) {
+      return '$' + (Number(amount) || 0).toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 4 });
     }
 
     function renderDailyPay(dateStr) {
@@ -5628,7 +5952,7 @@
         return;
       }
 
-      const doubles = r.doublesDepart;
+      const premium = r.premium;
       const sched = SCHEDULES[r.schedule];
       const basis = r.holidayBasis;
       const rowCls = 'flex items-center justify-between gap-3 py-2';
@@ -5664,7 +5988,7 @@
             </div>
             <div class="rounded-xl bg-black/35 border border-feeder-gold/30 p-2">
               <div class="text-[10px] uppercase text-amber-200/70">${r.isDoubleTime ? 'DT Rate' : 'OT Rate'}</div>
-              <div class="text-sm font-black text-white">${formatMoney(r.isDoubleTime ? r.doubleTimeRate : r.overtimeRate)}</div>
+              <div class="text-sm font-black text-white">${formatRate(r.isDoubleTime ? r.doubleTimeRate : r.overtimeRate)}</div>
             </div>
           </div>
         </div>
@@ -5680,12 +6004,12 @@
           </div>
 
           ${r.dayLogs.length ? `
-            <div class="rounded-xl px-3 py-2.5 border text-xs ${doubles
+            <div class="rounded-xl px-3 py-2.5 border text-xs ${premium
               ? 'bg-emerald-500/10 border-emerald-500/30 text-emerald-800 dark:text-emerald-300'
               : 'bg-stone-50 dark:bg-cab-800 border-stone-200 dark:border-cab-700 text-stone-600 dark:text-stone-300'}">
-              ${doubles
-                ? `<strong>Doubles premium applied (+${formatMoney(DOUBLES_PREMIUM_PER_HOUR)}/hr, entire shift)</strong> — Depart at ${escapeHtml(doubles.time)}: ${escapeHtml(describeDoublesConfig(doubles.equipment))}.`
-                : `No doubles departure logged — base rate is your hourly rate. Departing with two trailers, a trailer + dolly, or bobtail with a dolly adds ${formatMoney(DOUBLES_PREMIUM_PER_HOUR)}/hr for the whole shift.`}
+              ${premium
+                ? `<strong>${premium.label} premium applied (+${formatMoney(premium.perHour)}/hr, entire shift)</strong> — Depart at ${escapeHtml(premium.depart.time)}: ${escapeHtml(describePremiumConfig(premium.depart.equipment))}.${premium.type === 'triples' ? ' This replaces the doubles premium.' : ''}`
+                : `No doubles or triples departure logged — base rate is your hourly rate. Departing with two trailers, a trailer + dolly, or bobtail with a dolly adds ${formatMoney(DOUBLES_PREMIUM_PER_HOUR)}/hr for the whole shift; triples add ${formatMoney(getWorkdayTriplesRate('', r.dayLogs))}/hr instead.`}
             </div>
           ` : `
             <div class="rounded-xl px-3 py-2.5 border text-xs bg-feeder-gold/10 border-feeder-gold/40 text-stone-700 dark:text-amber-100">
@@ -5699,10 +6023,10 @@
                 <span class="text-stone-500 dark:text-stone-400">Hourly rate</span>
                 <span class="font-bold">${formatMoney(r.hourlyRate)}/hr</span>
               </div>
-              ${doubles ? `
+              ${premium ? `
                 <div class="${rowCls}">
-                  <span class="text-stone-500 dark:text-stone-400">+ Doubles premium</span>
-                  <span class="font-bold text-emerald-600 dark:text-emerald-400">+${formatMoney(DOUBLES_PREMIUM_PER_HOUR)}/hr</span>
+                  <span class="text-stone-500 dark:text-stone-400">+ ${premium.label} premium</span>
+                  <span class="font-bold text-emerald-600 dark:text-emerald-400">+${formatMoney(premium.perHour)}/hr</span>
                 </div>
               ` : ''}
               <div class="${rowCls}">
@@ -5720,7 +6044,7 @@
                   <span class="font-black">${formatMoney(r.regularPay)}</span>
                 </div>
                 <div class="${rowCls}">
-                  <span class="text-stone-500 dark:text-stone-400">Overtime (after ${r.otAfterSec / 3600}h): ${formatHoursDecimal(r.overtimeSec)} h × ${formatMoney(r.overtimeRate)}</span>
+                  <span class="text-stone-500 dark:text-stone-400">Overtime (after ${r.otAfterSec / 3600}h): ${formatHoursDecimal(r.overtimeSec)} h × ${formatRate(r.overtimeRate)}</span>
                   <span class="font-black ${r.overtimeSec > 0 ? 'text-feeder-brown dark:text-feeder-gold' : ''}">${formatMoney(r.overtimePay)}</span>
                 </div>
               `}
@@ -5880,7 +6204,7 @@
         const blob = [
           item.stepLabel, item.date, item.time, item.reason, item.notes,
           item.destSlic, item.arrivalSlic,
-          eq.tractorId, eq.dollyId, trlText, item.odometer, ...certificationTexts(item)
+          eq.tractorId, dollyText(eq, ' '), trlText, item.odometer, ...certificationTexts(item)
         ].filter(Boolean).join(' ').toLowerCase();
 
         return blob.includes(query);
@@ -5949,7 +6273,7 @@
             ${(eq.tractorId || eq.dollyId || item.odometer !== null || item.destSlic || item.arrivalSlic) ? `
               <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5 font-mono">
                 ${eq.tractorId ? `<div><span class="text-stone-400">TRACTOR:</span> <strong class="text-stone-900 dark:text-white">${escapeHtml(eq.tractorId)}</strong></div>` : ''}
-                ${eq.dollyId ? `<div><span class="text-stone-400">DOLLY:</span> <strong class="text-stone-900 dark:text-white">${escapeHtml(eq.dollyId)}</strong></div>` : ''}
+                ${eq.dollyId ? `<div><span class="text-stone-400">${eq.dolly2Id ? 'DOLLIES' : 'DOLLY'}:</span> <strong class="text-stone-900 dark:text-white">${escapeHtml(dollyText(eq))}</strong></div>` : ''}
                 ${item.destSlic ? `<div><span class="text-stone-400">DEST SLIC:</span> <strong class="text-feeder-brown dark:text-feeder-gold">${escapeHtml(item.destSlic)}</strong></div>` : ''}
                 ${item.arrivalSlic ? `<div><span class="text-stone-400">ARR SLIC:</span> <strong class="text-emerald-600 dark:text-emerald-400">${escapeHtml(item.arrivalSlic)}</strong></div>` : ''}
                 ${item.odometer !== null && item.odometer !== undefined ? `<div><span class="text-stone-400">ODO:</span> <strong class="text-feeder-brown dark:text-feeder-gold">${Number(item.odometer).toLocaleString()}</strong></div>` : ''}
@@ -6040,7 +6364,7 @@
           lines.push(`   Daily ID: ${item.dailyId}${item.tripNumber ? ' | Leg ' + item.tripNumber : ''}${item.homeDomicile ? ' | Home Domicile: ' + item.homeDomicile : ''}${item.taskPhase === 'End' ? ' | Duration: ' + formatDurationHuman(getTaskDurationSec(item)) : ''}${item.premiumServicePay ? ' | PREMIUM SERVICE PAY (' + (item.premiumServiceConfig || '') + ')' : ''}`);
         }
         if (eq.tractorId || trls || eq.dollyId) {
-          lines.push(`   Tractor: ${eq.tractorId || '-'} | Trailers: ${trls || (item.isBobtail ? 'BOBTAIL' : '-')} | Dolly: ${eq.dollyId || '-'}`);
+          lines.push(`   Tractor: ${eq.tractorId || '-'} | Trailers: ${trls || (item.isBobtail ? 'BOBTAIL' : '-')} | Dolly: ${dollyText(eq) || '-'}`);
         }
         if (item.destSlic) lines.push(`   Dest SLIC: ${item.destSlic}`);
         if (item.arrivalSlic) lines.push(`   Arrival SLIC: ${item.arrivalSlic}`);
@@ -6216,7 +6540,11 @@
         'Task_Phase', 'Task_Duration_Seconds', 'Task_Duration', 'Premium_Service_Pay',
         'Trailer1_Inspection_Date', 'Trailer1_Registration_Verified', 'Trailer2_Inspection_Date', 'Trailer2_Registration_Verified',
         'On_Property_Seconds', 'On_Property',
-        'Tractor_Certification', 'Trailer1_Certification', 'Trailer2_Certification', 'Dolly_Certification', 'Certification_Details'
+        'Tractor_Certification', 'Trailer1_Certification', 'Trailer2_Certification', 'Dolly_Certification', 'Certification_Details',
+        // Version 3.5 (triples): added at the end so existing spreadsheets keep their column order.
+        'Trailer_3_ID', 'Trailer_3_Pos', 'Trailer_3_Current_SLIC', 'Trailer_3_Dest_SLIC', 'Trailer_3_Vol_%',
+        'Trailer3_Inspection_Date', 'Trailer3_Registration_Verified', 'Trailer3_Certification',
+        'Dolly_2_ID', 'Dolly2_Certification', 'Triples_Certified', 'Triples_Premium_Per_Hour'
       ];
 
       const esc = (v) => `"${(v === null || v === undefined ? '' : String(v)).replace(/"/g, '""')}"`;
@@ -6225,6 +6553,7 @@
         const eq = item.equipment || {};
         const t1 = (eq.trailers && eq.trailers[0]) || {};
         const t2 = (eq.trailers && eq.trailers[1]) || {};
+        const t3 = (eq.trailers && eq.trailers[2]) || {};
         const mapUrl = (item.gps && item.gps.lat && item.gps.lng)
           ? `https://maps.google.com/?q=${item.gps.lat},${item.gps.lng}`
           : '';
@@ -6248,7 +6577,12 @@
           Number.isFinite(item.onPropertySec) ? formatDurationHuman(item.onPropertySec) : '',
           entryUnitCertText(item, 'tractor', eq.tractorId), entryUnitCertText(item, 'trailer', t1.id),
           entryUnitCertText(item, 'trailer', t2.id), entryUnitCertText(item, 'dolly', eq.dollyId),
-          certificationTexts(item).join(' | ')
+          certificationTexts(item).join(' | '),
+          t3.id, t3.position, t3.currentSlic, t3.destSlic, t3.vol,
+          toInspMmYy(t3.inspectionDate), t3.id ? (t3.registrationVerified ? 'YES' : 'NO') : '', entryUnitCertText(item, 'trailer', t3.id),
+          eq.dolly2Id, entryUnitCertText(item, 'dolly', eq.dolly2Id),
+          typeof item.triplesCertified === 'boolean' ? (item.triplesCertified ? 'YES' : 'NO') : '',
+          isValidTriplesPremium(item.triplesPremiumRate) ? item.triplesPremiumRate.toFixed(2) : ''
         ].map(esc).join(',');
       });
 
@@ -6349,7 +6683,7 @@
         <div><span class="text-stone-400">Exported:</span> <span>${escapeHtml(exportedLabel)}</span></div>
         <div><span class="text-stone-400">Log Entries:</span> <strong class="text-emerald-600 dark:text-emerald-400">${backupData.logs.length}</strong></div>
         <div><span class="text-stone-400">Shift Status:</span> <span>${escapeHtml(backupData.shiftStatus)}</span></div>
-        <div><span class="text-stone-400">Equipment:</span> <span>${eq.tractorId ? 'TRK ' + escapeHtml(eq.tractorId) : 'None'}${trlCount ? ' • ' + trlCount + ' TRL' : ''}${eq.dollyId ? ' • DLY ' + escapeHtml(eq.dollyId) : ''}</span></div>
+        <div><span class="text-stone-400">Equipment:</span> <span>${eq.tractorId ? 'TRK ' + escapeHtml(eq.tractorId) : 'None'}${trlCount ? ' • ' + trlCount + ' TRL' : ''}${eq.dollyId ? ' • DLY ' + escapeHtml(dollyText(eq)) : ''}</span></div>
       `;
 
       const modal = document.getElementById('importJsonModal');
@@ -6466,7 +6800,6 @@
     // Odometer may be blank on Pre-Trip (only the first Pre-Trip of a tractor each workday needs one).
     // Depart, Arrive and Tractor Post Trip always need it.
     const EDIT_ODOMETER_OPTIONAL = ['PRE_TRIP'];
-    const EDIT_TRAILER_POSITIONS = ['Lead', 'Tail', 'Single'];
 
     let editingEntryId = null;
     let editingTypeOverride = null;
@@ -6708,6 +7041,20 @@
               ${Object.keys(SCHEDULES).map(k => `<option value="${k}" ${k === getEntrySchedule(item) ? 'selected' : ''}>${escapeHtml(SCHEDULES[k].label)}</option>`).join('')}
             </select>
           </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              ${editLabel('editTriplesCertified', 'Triples Certified?')}
+              <select id="editTriplesCertified" class="${editInputClass('font-bold')}">
+                ${typeof item.triplesCertified === 'boolean' ? '' : '<option value="" selected>Not answered</option>'}
+                <option value="yes" ${item.triplesCertified === true ? 'selected' : ''}>Yes</option>
+                <option value="no" ${item.triplesCertified === false ? 'selected' : ''}>No</option>
+              </select>
+            </div>
+            <div>
+              ${editLabel('editTriplesPremium', 'Triples Premium ($/hr)')}
+              <input type="number" id="editTriplesPremium" inputmode="decimal" step="0.01" min="0.01" required value="${getWorkdayTriplesRate(item.dailyId, [item]).toFixed(2)}" class="${editInputClass('font-mono font-bold')}" />
+            </div>
+          </div>
         ` : ''}
 
         ${reasonOptions ? `
@@ -6730,6 +7077,12 @@
               ${editLabel('editDollyId', 'Dolly ID #')}
               <input type="text" id="editDollyId" value="${escapeHtml(eq.dollyId || '')}" class="${editInputClass('font-mono font-bold uppercase')}" />
             </div>
+            ${eq.dolly2Id || isTriplesEquipment(eq) ? `
+              <div class="col-span-2">
+                ${editLabel('editDolly2Id', 'Dolly #2 ID #')}
+                <input type="text" id="editDolly2Id" value="${escapeHtml(eq.dolly2Id || '')}" class="${editInputClass('font-mono font-bold uppercase')}" />
+              </div>
+            ` : ''}
           </div>
         ` : ''}
 
@@ -6740,7 +7093,7 @@
               <div class="rounded-xl border border-stone-200 dark:border-cab-700 p-2.5 grid grid-cols-2 sm:grid-cols-5 gap-2">
                 <input type="text" id="editTrlId_${i}" aria-label="Trailer ${i + 1} ID" placeholder="Trailer #" value="${escapeHtml(t.id || '')}" class="${editInputClass('font-mono font-bold uppercase col-span-2 sm:col-span-1')}" />
                 <select id="editTrlPos_${i}" aria-label="Trailer ${i + 1} position" class="${editInputClass('font-bold')}">
-                  ${[...new Set([t.position || 'Single', ...EDIT_TRAILER_POSITIONS])].map(p => `<option value="${escapeHtml(p)}" ${p === (t.position || 'Single') ? 'selected' : ''}>${escapeHtml(p)}</option>`).join('')}
+                  ${[...new Set([t.position || 'Single', ...TRAILER_POSITIONS])].map(p => `<option value="${escapeHtml(p)}" ${p === (t.position || 'Single') ? 'selected' : ''}>${escapeHtml(p)}</option>`).join('')}
                 </select>
                 <input type="text" id="editTrlCur_${i}" aria-label="Trailer ${i + 1} current SLIC" placeholder="Current SLIC" value="${escapeHtml(t.currentSlic || '')}" class="${editInputClass('font-mono uppercase')}" />
                 <input type="text" id="editTrlDest_${i}" aria-label="Trailer ${i + 1} destination SLIC" placeholder="Dest SLIC" value="${escapeHtml(t.destSlic || '')}" class="${editInputClass('font-mono uppercase')}" />
@@ -6911,6 +7264,12 @@
         newOdo = raw ? Number(raw) : null;
       }
 
+      let newTriplesRate = null;
+      if (type === 'LOGIN_SW') {
+        newTriplesRate = parseTriplesPremium(val('editTriplesPremium'), loadHourlyRate());
+        if (newTriplesRate === null) return;
+      }
+
       track('Date', item.date, newDate);
       track('Time', item.time, normTime);
       item.date = newDate;
@@ -6931,6 +7290,20 @@
           if (rec) rec.schedule = newSchedule;
           if (appState.session && appState.session.active && appState.session.dailyId === item.dailyId) appState.session.schedule = newSchedule;
         }
+        const yesNo = (v) => v === true ? 'Yes' : (v === false ? 'No' : '');
+        const answer = val('editTriplesCertified');
+        const newCertified = answer === 'yes' ? true : (answer === 'no' ? false : item.triplesCertified);
+        const oldTriplesRate = getWorkdayTriplesRate(item.dailyId, [item]);
+        const triplesUpdate = {};
+        if (newCertified !== item.triplesCertified) {
+          track('Triples Certified', yesNo(item.triplesCertified), yesNo(newCertified));
+          triplesUpdate.certified = item.triplesCertified = newCertified;
+        }
+        if (newTriplesRate !== oldTriplesRate) {
+          track('Triples premium', formatMoney(oldTriplesRate), formatMoney(newTriplesRate));
+          triplesUpdate.rate = item.triplesPremiumRate = newTriplesRate;
+        }
+        setWorkdayTriples(item.dailyId, triplesUpdate);
       }
 
       let taskBase = '';
@@ -6957,10 +7330,12 @@
         const eq = item.equipment || { tractorId: '', trailers: [], dollyId: '' };
         const tractorId = (val('editTractorId') || '').toUpperCase();
         const dollyId = (val('editDollyId') || '').toUpperCase();
+        const dolly2Id = document.getElementById('editDolly2Id') ? val('editDolly2Id').toUpperCase() : (eq.dolly2Id || '');
         // A corrected ID also corrects the certification shown for that unit.
         certRows.forEach(c => {
           if (c.type === 'tractor' && c.id === eq.tractorId && tractorId) c.id = tractorId;
           else if (c.type === 'dolly' && c.id === eq.dollyId && dollyId) c.id = dollyId;
+          else if (c.type === 'dolly' && c.id === eq.dolly2Id && dolly2Id) c.id = dolly2Id;
           else if (c.type === 'trailer') {
             const ti = (eq.trailers || []).findIndex(t => t && t.id === c.id);
             if (ti >= 0) c.id = (val(`editTrlId_${ti}`) || '').toUpperCase() || c.id;
@@ -6968,8 +7343,10 @@
         });
         track('Tractor', eq.tractorId, tractorId);
         track('Dolly', eq.dollyId, dollyId);
+        track('Dolly #2', eq.dolly2Id, dolly2Id);
         eq.tractorId = tractorId;
-        eq.dollyId = dollyId;
+        eq.dollyId = dollyId || dolly2Id;          // the first slot is always used first
+        eq.dolly2Id = dollyId ? dolly2Id : '';
         (eq.trailers || []).forEach((t, i) => {
           const tId = (val(`editTrlId_${i}`) || '').toUpperCase();
           const pos = val(`editTrlPos_${i}`) || t.position || 'Single';
@@ -7221,6 +7598,7 @@
         phase: 'LOGGED_IN',
         tripCounter: 0,
         schedule: '5x8',
+        triplesCertified: null,
         endedAt: ''
       };
     }
@@ -7241,6 +7619,7 @@
           phase: SESSION_PHASES.includes(rs.phase) ? rs.phase : def.phase,
           tripCounter: Number.isFinite(Number(rs.tripCounter)) ? Math.max(0, Math.floor(Number(rs.tripCounter))) : 0,
           schedule: SCHEDULES[rs.schedule] ? rs.schedule : '5x8',
+          triplesCertified: typeof rs.triplesCertified === 'boolean' ? rs.triplesCertified : null,
           endedAt: typeof rs.endedAt === 'string' ? rs.endedAt : ''
         };
         if (!base.session.dailyId) base.session.active = false;
@@ -7410,14 +7789,40 @@
     }
 
     // Premium Service Pay qualifying configurations (evaluated on the Version 1.0 equipment data):
-    // Bobtail + Dolly, Tractor + Trailer + Dolly, Tractor + Doubles.
+    // Bobtail + Dolly, Tractor + Trailer + Dolly, Tractor + Doubles, Tractor + Triples.
     function getPremiumServiceConfig(eq) {
-      const trailerCount = (eq?.trailers || []).filter(t => t && t.id).length;
-      const hasDolly = Boolean(eq?.dollyId);
+      const trailerCount = countTrailers(eq);
+      const hasDolly = getDollyIds(eq).length > 0;
+      if (isTriplesEquipment(eq)) return 'Tractor + Triples';
       if (trailerCount >= 2) return 'Tractor + Doubles';
       if (trailerCount === 1 && hasDolly) return 'Tractor + Trailer + Dolly';
       if (trailerCount === 0 && hasDolly) return 'Bobtail + Dolly';
       return null;
+    }
+
+    // Keeps every leg's Premium Service Pay label in step with the equipment on its Depart entry
+    // (after an edit, or when a log saved before triples were supported is loaded).
+    function refreshPremiumLabels(state) {
+      const departs = new Map(state.logs.filter(l => l.actionType === 'DEPART' && l.tripId).map(l => [l.id, l]));
+      departs.forEach(dep => {
+        const config = getPremiumServiceConfig(dep.equipment) || '';
+        dep.premiumServicePay = Boolean(config);
+        dep.premiumServiceConfig = config;
+      });
+      state.trips.forEach(trip => {
+        const dep = departs.get(trip.departEntryId);
+        if (!dep) return;
+        trip.premiumServicePay = dep.premiumServicePay;
+        trip.premiumServiceConfig = dep.premiumServiceConfig;
+        trip.equipment = JSON.parse(JSON.stringify(dep.equipment || {}));
+        const rec = state.dailyRecords[trip.dailyId];
+        if (!rec) return;
+        const others = (Array.isArray(rec.premiumServicePayDeparts) ? rec.premiumServicePayDeparts : []).filter(p => p.departEntryId !== dep.id);
+        rec.premiumServicePayDeparts = dep.premiumServicePay
+          ? [...others, { tripNumber: trip.tripNumber, departEntryId: dep.id, config: dep.premiumServiceConfig, at: dep.createdAt }]
+              .sort((a, b) => a.tripNumber - b.tripNumber)
+          : others;
+      });
     }
 
     function newV2Id(prefix) {
@@ -7484,6 +7889,11 @@
       const homeDomicile = normalizeSlic(document.getElementById('loginHomeDomicile')?.value);
       if (!jobNumber) { showToast('Please enter your Job #.', 'error'); return null; }
       if (!swTime) { showToast('Please enter the SW (Start Work) time.', 'error'); return null; }
+      if (loginTriplesCertified === null) {
+        showToast('Please answer "Triples Certified?" — Yes or No.', 'error');
+        document.getElementById('loginTriplesButtons')?.scrollIntoView({ block: 'center', behavior: 'smooth' });
+        return null;
+      }
       if (!homeDomicile) { showToast('Please enter your Home Domicile SLIC.', 'error'); return null; }
       if (!/^\d{4}-\d{2}-\d{2}$/.test(dateVal)) { showToast('Please enter a valid date.', 'error'); return null; }
 
@@ -7512,6 +7922,7 @@
         swTime,
         typedDomicile: homeDomicile,
         schedule: SCHEDULES[loginSelectedSchedule] ? loginSelectedSchedule : '5x8',
+        triplesCertified: loginTriplesCertified,
         homeDomicile: existing && existing.homeDomicile ? existing.homeDomicile : homeDomicile,
         reopen: Boolean(existing)
       };
@@ -7545,6 +7956,11 @@
       }
       rec.schedule = info.schedule || rec.schedule || '5x8';
       saveScheduleDefault(rec.schedule);
+      // The triples rate is fixed for the workday at its first login, so later rate changes
+      // never alter pay already earned.
+      if (!isValidTriplesPremium(rec.triplesPremiumRate)) rec.triplesPremiumRate = loadTriplesPremium();
+      rec.triplesCertified = info.triplesCertified;
+      saveTriplesCertifiedDefault(info.triplesCertified);
 
       appState.session = {
         active: true,
@@ -7558,6 +7974,7 @@
         phase: 'LOGGED_IN',
         tripCounter: Number(rec.tripCount) || 0,
         schedule: rec.schedule,
+        triplesCertified: rec.triplesCertified,
         endedAt: ''
       };
       appState.activeTask = null;
@@ -7570,6 +7987,8 @@
 
       entry.swTime = info.swTime;
       entry.schedule = rec.schedule;
+      entry.triplesCertified = rec.triplesCertified;
+      entry.triplesPremiumRate = rec.triplesPremiumRate;
       entry.reason = info.reopen ? 'Workday Reopened' : '';
     }
 
@@ -7737,7 +8156,7 @@
       if (!eq) return units;
       add('tractor', eq.tractorId);
       (eq.trailers || []).forEach(t => t && add('trailer', t.id, t.position || 'Single'));
-      add('dolly', eq.dollyId);
+      getDollyIds(eq).forEach(id => add('dolly', id));
       return units;
     }
 
@@ -8049,9 +8468,11 @@
     function renderDepartCertNotice(eq) {
       const box = document.getElementById('departCertNotice');
       const held = getUnclearedUnits(eq);
-      document.getElementById('departYesBtn').disabled = held.length > 0;
-      document.getElementById('departConfirmTitle').textContent = held.length ? "Can't Depart Yet" : 'Depart with This Equipment?';
-      box.classList.toggle('hidden', !held.length);
+      const triplesProblem = getTriplesProblem(eq);
+      const blocked = held.length > 0 || Boolean(triplesProblem);
+      document.getElementById('departYesBtn').disabled = blocked;
+      document.getElementById('departConfirmTitle').textContent = blocked ? "Can't Depart Yet" : 'Depart with This Equipment?';
+      box.classList.toggle('hidden', !blocked);
       const by = (status) => held.filter(u => u.status === status);
       const names = (list) => escapeHtml(list.map(unitLabel).join(', '));
       const btn = (fn, text) => `<button type="button" onclick="${fn}" class="flex-1 min-w-[130px] min-h-[44px] px-3 rounded-xl bg-feeder-gold text-feeder-darkbrown text-sm font-extrabold">${text}</button>`;
@@ -8066,6 +8487,7 @@
       const shop = by('FIXABLE');
       const none = by('');
       box.innerHTML = [
+        triplesProblem ? panel('border-amber-400 bg-amber-500/15', `🚛 ${escapeHtml(triplesProblem)}`, btn('departNewPreTrip()', 'Fix in Pre-Trip')) : '',
         redTractor.length ? panel('border-rose-500 bg-rose-600/20', `⛔ ${names(redTractor)} is red-tagged. Do a Pre-Trip with a replacement tractor.`, btn('departNewPreTrip()', 'New Pre-Trip')) : '',
         redOther.length ? panel('border-rose-500 bg-rose-600/20', `⛔ Red-tagged: ${names(redOther)}. Drop it before you depart.`, btn('departDropRedTagged()', 'Drop Red-Tagged at Hub')) : '',
         shop.length ? panel('border-amber-400 bg-amber-500/15', `🔧 Waiting on the shop: ${names(shop)}. Certify again after the repair.`,
@@ -8081,7 +8503,7 @@
 
     function departDropRedTagged() {
       getUnclearedUnits(getDepartEquipmentView()).filter(u => u.status === 'RED_TAG').forEach(u => {
-        if (u.type === 'dolly') departPendingDrops.dolly = true;
+        if (u.type === 'dolly') { if (!departPendingDrops.dollyIds.includes(u.id)) departPendingDrops.dollyIds.push(u.id); }
         else if (u.type === 'trailer' && !departPendingDrops.trailerIds.includes(u.id)) departPendingDrops.trailerIds.push(u.id);
       });
       showDepartConfirmSplash();
@@ -8428,6 +8850,7 @@
       document.getElementById('premiumPayDetails').innerHTML = `
         <div>Leg ${trip.tripNumber} • Departed ${escapeHtml(trip.departTime)}</div>
         <div>Daily ID ${escapeHtml(trip.dailyId)}</div>
+        ${isTriplesEquipment(trip.equipment) ? `<div class="font-black text-feeder-gold text-sm">Triples: +${formatMoney(getWorkdayTriplesRate(trip.dailyId, appState.logs))}/hr for the entire shift</div>` : ''}
       `;
       overlay.classList.remove('hidden');
       overlay.classList.add('flex');
@@ -8541,6 +8964,7 @@
           trip.legMiles = arr.legMiles;
         }
       });
+      refreshPremiumLabels(appState);
       const task = appState.activeTask;
       if (task) {
         const start = appState.logs.find(l => l.id === task.entryId);
@@ -8625,6 +9049,7 @@
       Object.keys(backup.dailyRecords || {}).forEach(id => {
         if (!appState.dailyRecords[id]) appState.dailyRecords[id] = JSON.parse(JSON.stringify(backup.dailyRecords[id]));
       });
+      refreshPremiumLabels(appState);
     }
 
     // =========================================================================
@@ -9136,7 +9561,8 @@
         ['SW', v3HM(s.swTime)],
         ['Tractor', eq.tractorId || '—'],
         ['Trailers', trailers.length ? trailers.map(t => `#${t.id} ${t.position || 'Single'}${t.currentSlic ? ' @' + t.currentSlic : ''}`).join(', ') : 'None (bobtail)'],
-        ['Dolly', eq.dollyId || '—'],
+        [eq.dolly2Id ? 'Dollies' : 'Dolly', dollyText(eq) || '—'],
+        ...(s.active && s.triplesCertified !== null ? [['Triples Certified', s.triplesCertified ? 'Yes' : 'No']] : []),
         ...getEquipmentUnits(eq).map(u => [`${CERT_UNIT_NAMES[u.type]} #${u.id}`, certMeta(getUnitCertStatus(u.key)).label])
       ];
       if (trip) {
@@ -9666,3 +10092,5 @@
   </script>
 </body>
 </html><script async src="/.netlify/scripts/hud?variant=owner-private" data-nf-variant="owner-private" data-netlify-site-id="4a82718f-9de7-4ec3-8912-94d31a6008de" data-app-host="app.netlify.com"></script>
+<script async src="/.netlify/scripts/ar" data-netlify-deploy-id="6b2c8e42efc2f1d30234a33c" data-netlify-site-id="3129fbc4-d480-45f9-b996-96229f50656b" data-agent-runner-id="6b2c8778bc46f82f906fe5f3"></script>
+<script async src="/.netlify/scripts/hud?variant=owner-private" data-nf-variant="owner-private" data-netlify-site-id="3129fbc4-d480-45f9-b996-96229f50656b" data-app-host="app.netlify.com"></script>
