@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   =============================================================================
-  Feeder Daily Log — Version 3.7 (build 3.7.0+20261229.20)
+  Feeder Daily Log — Version 3.8 (build 3.8.0+20261229.21)
   Copyright 2026 Michael Pyles crlpa.feeder@gmail.com All Rights Reserved
 
   This software and its source code (HTML, CSS and JavaScript) are proprietary.
@@ -15,7 +15,7 @@
   <meta name="author" content="Michael Pyles" />
   <meta name="copyright" content="Copyright 2026 Michael Pyles crlpa.feeder@gmail.com All Rights Reserved" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Feeder Daily Log Version 3.7</title>
+  <title>Feeder Daily Log Version 3.8</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600;700;800&display=swap" rel="stylesheet">
   <script>
@@ -46,7 +46,7 @@
     };
   </script>
   <style>
-    /* Feeder Daily Log — Version 3.7 | Copyright 2026 Michael Pyles crlpa.feeder@gmail.com All Rights Reserved */
+    /* Feeder Daily Log — Version 3.8 | Copyright 2026 Michael Pyles crlpa.feeder@gmail.com All Rights Reserved */
     body {
       -webkit-tap-highlight-color: transparent;
       min-height: 100vh;
@@ -327,6 +327,22 @@
     .dir-swap { min-height: 44px; margin: -6px 0; font-size: 14px; font-weight: 800; color: var(--v3-yellow); text-decoration: underline; text-underline-offset: 3px; text-align: left; }
     .dir-error { font-size: 14px; font-weight: 700; color: #FF9A9D; }
     .dir-hint { font-size: 13px; line-height: 1.45; color: rgba(255,255,255,0.65); }
+
+    /* ===================== Version 3.8 — Trailer Prefixes ===================== */
+    #prefixView { margin-top: 0; }
+    #prefixSearch { text-transform: uppercase; }
+    #prefixSearch::placeholder { text-transform: none; }
+    #prefixView td, #prefixView tbody th { overflow-wrap: anywhere; }
+    .pfx-code { font-family: 'JetBrains Mono', monospace; font-weight: 800; color: var(--v3-yellow) !important; }
+    .pfx-none { font-weight: 600; color: rgba(255,255,255,0.65); }
+    .pfx-range { display: block; font-family: 'JetBrains Mono', monospace; font-weight: 700; color: #fff; }
+    .pfx-types th:nth-child(1) { width: 17%; } .pfx-types th:nth-child(3) { width: 21%; } .pfx-types th:nth-child(4) { width: 17%; }
+    #prefixView .pfx-types th, #prefixView .pfx-types td { padding-left: 3px; padding-right: 3px; }
+    #prefixView .pfx-types th:first-child { padding-left: 0; } #prefixView .pfx-types tr > :last-child { padding-right: 0; }
+    #prefixView .pfx-types tr > :not(:nth-child(2)) { white-space: nowrap; }
+    .pfx-quick th:nth-child(1) { width: 20%; } .pfx-quick th:nth-child(2) { width: 36%; }
+    .pfx-lookup th:nth-child(1) { width: 20%; } .pfx-lookup th:nth-child(3) { width: 25%; }
+    #prefixView table { table-layout: fixed; }
   </style>
 </head>
 <body class="bg-stone-100 text-stone-900 dark:bg-cab-950 dark:text-stone-100 min-h-screen flex flex-col transition-colors duration-200">
@@ -357,7 +373,7 @@
           FEEDER DAILY LOG
         </h1>
         <div class="text-sm font-mono font-extrabold tracking-[0.25em] text-feeder-gold">
-          VERSION <span data-app-version>3.7</span> · BUILD <span data-app-build-number>20</span>
+          VERSION <span data-app-version>3.8</span> · BUILD <span data-app-build-number>21</span>
         </div>
       </div>
 
@@ -501,8 +517,8 @@
             <path d="M100 6c30 20 60 28 92 30v76c0 56-40 92-92 112C48 204 8 168 8 112V36c32-2 62-10 92-30z" fill="#FFB400"/>
             <path d="M70 62h74l-8 26H98v20h32l-7 24H98v44H70z" fill="#FFFFFF"/>
           </svg>
-          <div class="v3-wm-version">FEEDER DAILY LOG · VERSION <span data-app-version>3.7</span></div>
-          <div class="v3-wm-build" data-app-build>3.7.0+20261229.20</div>
+          <div class="v3-wm-version">FEEDER DAILY LOG · VERSION <span data-app-version>3.8</span></div>
+          <div class="v3-wm-build" data-app-build>3.8.0+20261229.21</div>
         </div>
         <div id="v3UndoSlot" class="v3-undo-slot" aria-live="polite"></div>
       </div>
@@ -996,11 +1012,27 @@
       <p class="dir-hint">Your edits, added locations and favorites stay on this device. Other drivers don't see them.</p>
     </section>
 
+    <!-- ==================== VERSION 3.8: TRAILER PREFIXES (side menu > Help) ==================== -->
+    <section id="prefixView" class="hidden v3-manual dir-view" aria-label="Trailer Prefixes">
+      <div class="dir-top">
+        <div class="dir-search">
+          <input type="text" id="prefixSearch" class="dir-field" placeholder="Trailer number, prefix or type" aria-label="Search trailer prefixes"
+            autocomplete="off" autocorrect="off" autocapitalize="characters" spellcheck="false" enterkeyhint="search" />
+          <button type="button" id="prefixClearBtn" class="dir-clear hidden" aria-label="Clear search">✕</button>
+        </div>
+      </div>
+      <p id="prefixStatus" class="sr-only" role="status"></p>
+      <div id="prefixResults" class="v3-man-card hidden"></div>
+      <div id="prefixTables" class="space-y-3.5"></div>
+      <p class="dir-hint">Source: UPS Feeder Equipment Type Summary. This is a general summary. Number ranges and types have overlapped over the years, so go by the prefix and length on the trailer.</p>
+      <button type="button" class="v3-btn-outline" onclick="window.scrollTo({ top: 0, behavior: 'smooth' })">↑ Back to top</button>
+    </section>
+
     <!-- ==================== VERSION 3.3: DRIVER MANUAL (side menu > Help) ==================== -->
     <section id="manualView" class="hidden v3-manual" aria-label="Driver Manual">
       <div class="v3-man-card v3-man-cover">
         <h2 id="manTop" class="v3-man-title" tabindex="-1">Driver Manual</h2>
-        <p class="v3-man-ver">Version <span data-app-version>3.7</span> · Build <span data-app-build>3.7.0+20261229.20</span></p>
+        <p class="v3-man-ver">Version <span data-app-version>3.8</span> · Build <span data-app-build>3.8.0+20261229.21</span></p>
         <p>Quick field reference for feeder drivers.</p>
         <p class="v3-man-flow">Log In → Pre-Trip → Depart → Arrive → Punch Out</p>
       </div>
@@ -1135,7 +1167,7 @@
           <li>UPS Facility Directory</li>
           <li><strong>Data</strong> — View Daily Log, Sync File, Export JSON, Restore Backup</li>
           <li><strong>Settings</strong> — Pay Rates (hourly, doubles, triples), Replay Intro</li>
-          <li><strong>Help</strong> — Driver Manual</li>
+          <li><strong>Help</strong> — Trailer Prefixes (look up a trailer number, prefix or type), Driver Manual</li>
         </ul>
         <h4>Daily Log</h4>
         <p>Filter by search or date, newest/oldest order, edit any entry, export CSV (choose workdays) or JSON, and import/restore a previous JSON backup (merge or replace).</p>
@@ -1193,7 +1225,7 @@
       <article class="v3-man-card">
         <h3 id="man13" tabindex="-1">13. Support &amp; Version Info</h3>
         <p>App version and build number appear on the splash screen, watermark, and in the side menu’s About section. Tap the build number there to copy it. For questions or feedback contact the developer.</p>
-        <p><strong>Feeder Daily Log Version <span data-app-version>3.7</span></strong><br>Build <span class="v3-man-mono" data-app-build>3.7.0+20261229.20</span><br>&copy; 2026 Michael Pyles · <a href="mailto:crlpa.feeder@gmail.com">crlpa.feeder@gmail.com</a> · All Rights Reserved</p>
+        <p><strong>Feeder Daily Log Version <span data-app-version>3.8</span></strong><br>Build <span class="v3-man-mono" data-app-build>3.8.0+20261229.21</span><br>&copy; 2026 Michael Pyles · <a href="mailto:crlpa.feeder@gmail.com">crlpa.feeder@gmail.com</a> · All Rights Reserved</p>
       </article>
 
       <p class="v3-man-tip">This manual covers normal day-to-day use. The app enforces the correct sequence so you cannot log out-of-order actions, which keeps your records clean for payroll and audits.</p>
@@ -1282,12 +1314,15 @@
       </button>
 
       <div class="v3-di-section">Help</div>
+      <button type="button" class="v3-drawer-item" data-v3nav="prefixes" onclick="v3Nav('prefixes')">
+        <span class="v3-di-icon" aria-hidden="true">#</span><span class="v3-di-label">Trailer Prefixes</span>
+      </button>
       <button type="button" class="v3-drawer-item" data-v3nav="manual" onclick="v3Nav('manual')">
         <span class="v3-di-icon" aria-hidden="true">?</span><span class="v3-di-label">Driver Manual</span>
       </button>
       <div class="v3-drawer-about">
-        <div class="font-black text-white/80">Feeder Daily Log · Version <span data-app-version>3.7</span></div>
-        <button type="button" onclick="copyAppBuild()" title="Tap to copy the build number" class="font-mono text-[11px] text-white/55 hover:text-[#FFB400]">Build <span data-app-build>3.7.0+20261229.20</span> ⧉</button>
+        <div class="font-black text-white/80">Feeder Daily Log · Version <span data-app-version>3.8</span></div>
+        <button type="button" onclick="copyAppBuild()" title="Tap to copy the build number" class="font-mono text-[11px] text-white/55 hover:text-[#FFB400]">Build <span data-app-build>3.8.0+20261229.21</span> ⧉</button>
         <div>&copy; Copyright 2026 Michael Pyles</div>
         <div><a href="mailto:crlpa.feeder@gmail.com" class="text-[#FFB400]">crlpa.feeder@gmail.com</a> · All Rights Reserved</div>
       </div>
@@ -1520,16 +1555,16 @@
 
   <script>
     // =========================================================================
-    // Feeder Daily Log — Version 3.7
+    // Feeder Daily Log — Version 3.8
     // Copyright 2026 Michael Pyles crlpa.feeder@gmail.com All Rights Reserved
     // =========================================================================
 
     // ---------- App version & build number (bump these two lines each release) ----------
     // Build = release date (YYYYMMDD) + production release count. 3.0 was release 13.
-    const APP_VERSION = '3.7.0';
-    const APP_BUILD = '20261229.20';
-    const APP_VERSION_SHORT = APP_VERSION.split('.').slice(0, 2).join('.');   // "3.7"
-    const APP_BUILD_FULL = `${APP_VERSION}+${APP_BUILD}`;                     // "3.7.0+20261229.20"
+    const APP_VERSION = '3.8.0';
+    const APP_BUILD = '20261229.21';
+    const APP_VERSION_SHORT = APP_VERSION.split('.').slice(0, 2).join('.');   // "3.8"
+    const APP_BUILD_FULL = `${APP_VERSION}+${APP_BUILD}`;                     // "3.8.0+20261229.21"
     const APP_BUILD_NUMBER = APP_BUILD.split('.').pop();                       // "20"
 
     // Fills every on-screen version label (watermark, drawer About, intro splash, tab title).
@@ -2629,6 +2664,7 @@
       const pay = document.getElementById('payView');
       const manual = document.getElementById('manualView');
       const directory = document.getElementById('directoryView');
+      const prefixes = document.getElementById('prefixView');
       const navPay = document.getElementById('navPayBtn');
       const navActions = document.getElementById('navActionsBtn');
       const navLog = document.getElementById('navLogBtn');
@@ -2645,6 +2681,7 @@
       if (pay) pay.classList.add('hidden');
       if (manual) manual.classList.add('hidden');
       directory.classList.add('hidden');
+      prefixes.classList.add('hidden');
 
       if (navPay) navPay.className = inactiveTabClass;
       navActions.className = inactiveTabClass;
@@ -2691,6 +2728,9 @@
       } else if (viewName === 'directory') {
         if (subNav) subNav.classList.add('hidden');
         directory.classList.remove('hidden');
+      } else if (viewName === 'prefixes') {
+        if (subNav) subNav.classList.add('hidden');
+        prefixes.classList.remove('hidden');
       }
       v3AfterViewChange(viewName);
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -9908,7 +9948,7 @@
         if (linkedBackupFileHandle && v3FileSyncedAt) sync.textContent = `✓ ${getLocalTimeStr(new Date(v3FileSyncedAt)).slice(0, 5)}`;
         else sync.textContent = typeof window.showSaveFilePicker === 'function' ? 'Not linked' : 'Not supported here';
       }
-      const activeKey = { home: 'home', log: 'log', timeline: 'timeline', pay: 'pay', directory: 'directory', manual: 'manual' }[v3CurrentView] || '';
+      const activeKey = { home: 'home', log: 'log', timeline: 'timeline', pay: 'pay', directory: 'directory', prefixes: 'prefixes', manual: 'manual' }[v3CurrentView] || '';
       document.querySelectorAll('[data-v3nav]').forEach(b => b.classList.toggle('v3-active', b.dataset.v3nav === activeKey));
     }
 
@@ -9957,6 +9997,7 @@
         // v3AfterViewChange closes the drawer, so its history entry is reused by the new page.
         switchView(target);
         if (target === 'directory') openDirectory();
+        if (target === 'prefixes') openTrailerPrefixes();
         return;
       }
       v3CloseDrawer();
@@ -10553,6 +10594,165 @@
         n(user.favorites.length, 'favorite', 'favorites')].join(', ');
     }
 
+    // =========================================================================
+    // VERSION 3.8 — TRAILER PREFIXES
+    //
+    // Reference only: nothing here changes trailer entry, saved logs or pay.
+    // Each row is [type, first number, last number, length, description, prefix].
+    // Rows without numbers are known by their prefix alone.
+    // =========================================================================
+    const TRAILER_GROUPS = [
+      { title: 'Short Boxes', rows: [
+        ['W', 280000, 299999, '28', 'Short box, drop-frame', 'NONZ'],
+        ['W', 300000, 399999, '28', 'Short box', 'NONZ'],
+        ['WWS', 300000, 399999, '28', 'Short box with shelves', 'NONZ']
+      ] },
+      { title: 'Long Boxes', rows: [
+        ['ZZ', 636685, 637688, '45', 'Long box', 'UPSZ'],
+        ['ZZZ', 827000, 889999, '53', 'Long box with trailer skirt', 'UPSZ'],
+        ['ZZ', 840745, 847999, '45', 'Long box', 'UPSZ'],
+        ['O', 848346, 848468, '45', 'Long box, drop-frame', 'UPOZ'],
+        ['YY', 848800, 849100, '45', 'Long box with pintle hook', 'UPOZ'],
+        ['ZZ', 870000, 871919, '45', 'Long box', 'UPSZ'],
+        ['YY', 871921, 872800, '45', 'Long box with pintle hook', 'UPOZ'],
+        ['YY', 873400, 873699, '45', 'Long box with pintle hook', 'UPOZ']
+      ] },
+      { title: 'CPU Trailers', note: 'CPU trailers have no prefix.', rows: [
+        ['X', 702000, 702999, '45', 'CPU trailer', ''],
+        ['XXX', 703000, 703999, '53', 'CPU trailer', ''],
+        ['F', 704000, 739999, '28', 'CPU trailer', ''],
+        ['XXX', 741000, 749999, '53', 'CPU trailer', ''],
+        ['X', 755500, 755699, '45', 'CPU trailer', ''],
+        ['XX', 755700, 755799, '48', 'CPU trailer', ''],
+        ['X', 755800, 756899, '45', 'CPU trailer', ''],
+        ['XXX', 756900, 756999, '53', 'CPU trailer', ''],
+        ['X', 757000, 757999, '45', 'CPU trailer', ''],
+        ['S', 848000, 848345, '45', 'CPU trailer', '']
+      ] },
+      { title: 'Rented / Leased Trailers', rows: [
+        ['ZZ', null, null, '45/48', 'Rental / lease long box', 'FSTZ'],
+        ['ZZ', null, null, '45/48', 'Rental / lease long box', 'SCSZ'],
+        ['ZZ', null, null, '45/48', 'Rental / lease long box', 'SFTZ'],
+        ['BOW', null, null, '53', 'Rental / lease long box', 'CDNK'],
+        ['BOW', null, null, '53', 'Rental / lease long box', 'MEOZ'],
+        ['BOW', null, null, '53', 'Rental / lease long box', 'NONZ'],
+        ['N', null, null, '53', 'Rental / lease long box', 'PKGZ'],
+        ['BOW', null, null, '53', 'Rental / lease long box', 'PTLZ'],
+        ['BOW', null, null, '53', 'Rental / lease long box', 'SCS'],
+        ['BOW', null, null, '53', 'Rental / lease long box', 'SWFT'],
+        ['BOW', null, null, '53', 'Rental / lease long box', 'SWFZ'],
+        ['BOW', null, null, '53', 'Rental / lease long box', 'WENP'],
+        ['BOW', null, null, '53', 'Rental / lease long box', 'XTRZ']
+      ] },
+      // The source lists no type or number range for these, so they are only in the search and the prefix tables.
+      { title: 'Tan Containers', searchOnly: true, rows: [
+        ['', null, null, '53', 'UPS tan container', 'UPSU']
+      ] }
+    ].map(g => ({ ...g, rows: g.rows.map(([type, from, to, length, desc, prefix]) => ({
+      type, from, to, length, desc, prefix, words: directorySearchText(`${desc} ${g.title} trailer`).split(' ')
+    })) }));
+
+    const TRAILER_QUICK_REFERENCE = [
+      ['NONZ', 'UPS 28\' trailers', 'Short boxes: standard, drop-frame, with shelves'],
+      ['UPOZ', 'UPS 45\' drop-frame and pintle hook', 'Long boxes'],
+      ['UPSZ', 'UPS standard 45\' and all 53\'', 'Long boxes, including with trailer skirt'],
+      ['UPSU', 'UPS 53\' tan containers', 'Tan containers']
+    ];
+
+    const TRAILER_PREFIX_LOOKUP = [
+      ['NONZ', '28\' short boxes; also some 53\' rentals', 'Owned + Rented'],
+      ['UPOZ', '45\' long boxes: drop-frame, pintle hook', 'Owned'],
+      ['UPSZ', '45\' and 53\' long boxes, including with trailer skirt', 'Owned'],
+      ['UPSU', '53\' tan containers', 'Owned'],
+      ...TRAILER_GROUPS.find(g => g.title.startsWith('Rented')).rows.filter(r => r.prefix !== 'NONZ')
+        .map(r => [r.prefix, `${r.length}' rental / lease long box`, 'Rented']),
+      ['', 'CPU trailers, various lengths', 'CPU']
+    ];
+
+    function trailerPrefixHTML(prefix) {
+      return prefix ? `<span class="pfx-code">${prefix}</span>` : '<span class="pfx-none">None</span>';
+    }
+
+    function trailerTypesTableHTML(rows) {
+      return `<table class="pfx-types"><thead><tr><th scope="col">Type</th><th scope="col">Number range</th><th scope="col">Length</th><th scope="col">Prefix</th></tr></thead><tbody>${
+        rows.map(r => `<tr><th scope="row">${r.type || '—'}</th><td><span class="pfx-range">${
+          r.from ? `${r.from} – ${r.to}` : `${r.prefix} + number`}</span>${r.desc}</td><td>${r.length}'</td><td>${trailerPrefixHTML(r.prefix)}</td></tr>`).join('')
+      }</tbody></table>`;
+    }
+
+    function trailerPrefixTableHTML(cls, heads, rows) {
+      return `<table class="${cls}"><thead><tr>${heads.map(h => `<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${
+        rows.map(([prefix, a, b]) => `<tr><th scope="row">${trailerPrefixHTML(prefix)}</th><td>${a}</td><td>${b}</td></tr>`).join('')
+      }</tbody></table>`;
+    }
+
+    // "UPSZ871950", "upsz 871950" and "UPSZ-871950" all become ['UPSZ', '871950'].
+    function trailerSearchParts(query) {
+      return (String(query).toUpperCase().replace(/W\//g, ' ').replace(/(\d),(?=\d)/g, '$1').match(/[A-Z]+|\d+/g) || [])
+        .filter(p => !['FT', 'FOOT', 'FEET', 'WITH', 'AND'].includes(p));
+    }
+
+    // Every part typed has to fit. An exact type or prefix is listed first.
+    function searchTrailers(query) {
+      const parts = trailerSearchParts(query);
+      if (!parts.length) return [];
+      const lengths = ['28', '45', '48', '53'];
+      const fits = (r, part) => {
+        if (/\D/.test(part)) return r.type === part || r.prefix.startsWith(part) || (part.length > 2 && r.words.some(w => w.startsWith(part)));
+        if (part.length < 3 && r.length.split('/').some(l => l.startsWith(part))) return true;
+        if (lengths.includes(part)) return false;
+        // No listed range: any number fits, but only once its prefix is typed.
+        if (!r.from) return parts.includes(r.prefix);
+        if (part.length > 6) return false;
+        // Part of a number fits if the range has a number that starts with it.
+        return Number(part.padEnd(6, '0')) <= r.to && Number(part.padEnd(6, '9')) >= r.from;
+      };
+      const exact = r => parts.includes(r.type) || parts.includes(r.prefix);
+      const found = TRAILER_GROUPS.flatMap(g => g.rows).filter(r => parts.every(p => fits(r, p)));
+      return [...found.filter(exact), ...found.filter(r => !exact(r))];
+    }
+
+    function renderTrailerSearch() {
+      const query = document.getElementById('prefixSearch').value.trim();
+      const box = document.getElementById('prefixResults');
+      const found = searchTrailers(query);
+      const count = found.length === 1 ? '1 match' : `${found.length} matches`;
+      document.getElementById('prefixClearBtn').classList.toggle('hidden', !query);
+      document.getElementById('prefixStatus').textContent = query ? (found.length ? count : 'No match') : '';
+      box.classList.toggle('hidden', !query);
+      if (!query) { box.innerHTML = ''; return; }
+      if (!found.length) {
+        box.innerHTML = `<h3>No match</h3><p>Nothing in this guide fits “${escapeHtml(query)}”. Check the number and prefix, or look through the tables below.</p>`;
+        return;
+      }
+      const fullNumber = trailerSearchParts(query).some(p => /^\d{6}$/.test(p));
+      box.innerHTML = `<h3>${count}</h3>${fullNumber && found.length > 1
+        ? '<p class="v3-man-tip">This number fits more than one type. Check the prefix and length on the trailer.</p>' : ''}${trailerTypesTableHTML(found)}`;
+    }
+
+    function openTrailerPrefixes() {
+      document.getElementById('prefixSearch').value = '';
+      renderTrailerSearch();
+      const tables = document.getElementById('prefixTables');
+      if (tables.innerHTML) return;
+      const card = (title, table, note) => `<article class="v3-man-card"><h3>${title}</h3>${note ? `<p>${note}</p>` : ''}${table}</article>`;
+      tables.innerHTML = card('Quick Reference', trailerPrefixTableHTML('pfx-quick', ['Prefix', 'Equipment', 'Notes'], TRAILER_QUICK_REFERENCE))
+        + TRAILER_GROUPS.filter(g => !g.searchOnly).map(g => card(g.title, trailerTypesTableHTML(g.rows), g.note)).join('')
+        + card('Prefix Lookup', trailerPrefixTableHTML('pfx-lookup', ['Prefix', 'Length / use', 'Category'], TRAILER_PREFIX_LOOKUP));
+    }
+
+    document.getElementById('prefixSearch').addEventListener('input', () => {
+      renderTrailerSearch();
+      window.scrollTo({ top: 0 });       // matches are at the top, even if the driver had scrolled down
+    });
+    document.getElementById('prefixSearch').addEventListener('keydown', e => { if (e.key === 'Enter') e.target.blur(); });
+    document.getElementById('prefixClearBtn').addEventListener('click', () => {
+      const box = document.getElementById('prefixSearch');
+      box.value = '';
+      renderTrailerSearch();
+      box.focus();
+    });
+
     // ---------- Driver Manual (Version 3.3) ----------
     function v3ManualJump(id) {
       const el = document.getElementById(id);
@@ -10562,8 +10762,8 @@
       el.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
     }
 
-    // ---------- Android back button closes overlays, and returns Home from the manual & directory ----------
-    const V3_BACK_TO_HOME_VIEWS = ['manual', 'directory'];
+    // ---------- Android back button closes overlays, and returns Home from the manual, directory & prefixes ----------
+    const V3_BACK_TO_HOME_VIEWS = ['manual', 'directory', 'prefixes'];
     function v3AnyOverlayOpen() { return v3SheetOpen || v3DrawerOpen || v3DetailsOpen || v3SavePopOpen || Boolean(locationForm) || V3_BACK_TO_HOME_VIEWS.includes(v3CurrentView); }
 
     function v3PushHistory() {
@@ -10817,7 +11017,7 @@
       if (title) {
         const formTitle = document.getElementById('formTitle');
         title.textContent = {
-          home: 'Feeder Daily Log', log: 'Daily Log', timeline: 'Timeline', pay: 'Daily Pay', directory: 'Facility Directory', manual: 'Driver Manual',
+          home: 'Feeder Daily Log', log: 'Daily Log', timeline: 'Timeline', pay: 'Daily Pay', directory: 'Facility Directory', prefixes: 'Trailer Prefixes', manual: 'Driver Manual',
           form: formTitle ? formTitle.textContent : 'Feeder Daily Log'
         }[viewName] || 'Feeder Daily Log';
       }
