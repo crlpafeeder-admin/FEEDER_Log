@@ -7,7 +7,7 @@ const ASSETS = [
   './manifest.json',
   './slic-directory.json',
   './icons/icon-192.png',
-  './icons/icon-512.png'
+  './icons/icon-512.png',
   './vendor/jspdf.umd.min.js'
 ];
 // On a weak signal, open the saved copy instead of waiting longer than this.
