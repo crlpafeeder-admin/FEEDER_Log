@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   =============================================================================
-  Feeder Daily Log — Version 3.8 (build 3.8.1+20261229.22)
+  Feeder Daily Log — Version 3.9 (build 3.9.0+20261229.23)
   Copyright 2026 Michael Pyles crlpa.feeder@gmail.com All Rights Reserved
 
   This software and its source code (HTML, CSS and JavaScript) are proprietary.
@@ -15,7 +15,7 @@
   <meta name="author" content="Michael Pyles" />
   <meta name="copyright" content="Copyright 2026 Michael Pyles crlpa.feeder@gmail.com All Rights Reserved" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Feeder Daily Log Version 3.8</title>
+  <title>Feeder Daily Log Version 3.9</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600;700;800&display=swap" rel="stylesheet">
   <script>
@@ -46,7 +46,7 @@
     };
   </script>
   <style>
-    /* Feeder Daily Log — Version 3.8 | Copyright 2026 Michael Pyles crlpa.feeder@gmail.com All Rights Reserved */
+    /* Feeder Daily Log — Version 3.9 | Copyright 2026 Michael Pyles crlpa.feeder@gmail.com All Rights Reserved */
     body {
       -webkit-tap-highlight-color: transparent;
       min-height: 100vh;
@@ -342,6 +342,19 @@
     .pfx-quick th:nth-child(1) { width: 20%; } .pfx-quick th:nth-child(2) { width: 36%; }
     .pfx-lookup th:nth-child(1) { width: 20%; } .pfx-lookup th:nth-child(3) { width: 25%; }
     #prefixView table { table-layout: fixed; }
+
+    /* ===================== Version 3.9 — About & Support ===================== */
+    .about-card { max-height: calc(100vh - 32px); max-height: calc(100dvh - 32px); overflow-y: auto; }
+    #aboutUpdateStatus:empty { display: none; }
+    .about-card h3:focus { outline: none; }
+    .about-card button:focus-visible, .about-card a:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+    .about-times { display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; padding: 12px 14px; border: 1px solid var(--v3-border); border-radius: 14px; background: var(--v3-card2); font-size: 14px; }
+    .about-times dt { color: rgba(255,255,255,0.75); font-weight: 700; }
+    .about-times dd { color: #fff; text-align: right; font-family: 'JetBrains Mono', monospace; font-weight: 700; }
+    .about-donate { width: 100%; min-height: 52px; border-radius: 14px; display: flex; align-items: center; justify-content: center; gap: 12px; color: #fff; font-weight: 900; font-size: 16px; }
+    .about-donate:active { filter: brightness(0.9); }
+    .about-paypal { background: #0055B8; }
+    .about-venmo { background: #00708F; }
   </style>
 </head>
 <body class="bg-stone-100 text-stone-900 dark:bg-cab-950 dark:text-stone-100 min-h-screen flex flex-col transition-colors duration-200">
@@ -372,7 +385,7 @@
           FEEDER DAILY LOG
         </h1>
         <div class="text-sm font-mono font-extrabold tracking-[0.25em] text-feeder-gold">
-          VERSION <span data-app-version>3.8</span> · BUILD <span data-app-build-number>21</span>
+          VERSION <span data-app-version>3.9</span> · BUILD <span data-app-build-number>23</span>
         </div>
       </div>
 
@@ -516,8 +529,8 @@
             <path d="M100 6c30 20 60 28 92 30v76c0 56-40 92-92 112C48 204 8 168 8 112V36c32-2 62-10 92-30z" fill="#FFB400"/>
             <path d="M70 62h74l-8 26H98v20h32l-7 24H98v44H70z" fill="#FFFFFF"/>
           </svg>
-          <div class="v3-wm-version">FEEDER DAILY LOG · VERSION <span data-app-version>3.8</span></div>
-          <div class="v3-wm-build" data-app-build>3.8.1+20261229.22</div>
+          <div class="v3-wm-version">FEEDER DAILY LOG · VERSION <span data-app-version>3.9</span></div>
+          <div class="v3-wm-build" data-app-build>3.9.0+20261229.23</div>
         </div>
         <div id="v3UndoSlot" class="v3-undo-slot" aria-live="polite"></div>
       </div>
@@ -1031,7 +1044,7 @@
     <section id="manualView" class="hidden v3-manual" aria-label="Driver Manual">
       <div class="v3-man-card v3-man-cover">
         <h2 id="manTop" class="v3-man-title" tabindex="-1">Driver Manual</h2>
-        <p class="v3-man-ver">Version <span data-app-version>3.8</span> · Build <span data-app-build>3.8.1+20261229.22</span></p>
+        <p class="v3-man-ver">Version <span data-app-version>3.9</span> · Build <span data-app-build>3.9.0+20261229.23</span></p>
         <p>Quick field reference for feeder drivers.</p>
         <p class="v3-man-flow">Log In → Pre-Trip → Depart → Arrive → Punch Out</p>
       </div>
@@ -1223,8 +1236,15 @@
 
       <article class="v3-man-card">
         <h3 id="man13" tabindex="-1">13. Support &amp; Version Info</h3>
-        <p>App version and build number appear on the splash screen, watermark, and in the side menu’s About section. Tap the build number there to copy it. For questions or feedback contact the developer.</p>
-        <p><strong>Feeder Daily Log Version <span data-app-version>3.8</span></strong><br>Build <span class="v3-man-mono" data-app-build>3.8.1+20261229.22</span><br>&copy; 2026 Michael Pyles · <a href="mailto:crlpa.feeder@gmail.com">crlpa.feeder@gmail.com</a> · All Rights Reserved</p>
+        <p>Open the side menu and tap <strong>About &amp; Support</strong> to see:</p>
+        <ul>
+          <li><strong>Version and build number</strong> — Tap the build number to copy it. Both also appear on the splash screen and watermark.</li>
+          <li><strong>Last Backup</strong> — When this device last wrote your linked backup file or downloaded a JSON backup.</li>
+          <li><strong>Last Updated</strong> — The release date of the version you are using.</li>
+          <li><strong>Check for Update</strong> — Looks for a newer version. If there is one, tap <strong>Update Now</strong> to reload the app. If you use a linked backup file, link it again afterwards with Sync File.</li>
+          <li><strong>Email and donations</strong> — Contact the developer, or support the app with PayPal or Venmo.</li>
+        </ul>
+        <p><strong>Feeder Daily Log Version <span data-app-version>3.9</span></strong><br>Build <span class="v3-man-mono" data-app-build>3.9.0+20261229.23</span><br>&copy; 2026 Michael Pyles · <a href="mailto:crlpa.feeder@gmail.com">crlpa.feeder@gmail.com</a> · All Rights Reserved</p>
       </article>
 
       <p class="v3-man-tip">This manual covers normal day-to-day use. The app enforces the correct sequence so you cannot log out-of-order actions, which keeps your records clean for payroll and audits.</p>
@@ -1319,14 +1339,59 @@
       <button type="button" class="v3-drawer-item" data-v3nav="manual" onclick="v3Nav('manual')">
         <span class="v3-di-icon" aria-hidden="true">?</span><span class="v3-di-label">Driver Manual</span>
       </button>
-      <div class="v3-drawer-about">
-        <div class="font-black text-white/80">Feeder Daily Log · Version <span data-app-version>3.8</span></div>
-        <button type="button" onclick="copyAppBuild()" title="Tap to copy the build number" class="font-mono text-[11px] text-white/55 hover:text-[#FFB400]">Build <span data-app-build>3.8.1+20261229.22</span> ⧉</button>
-        <div>&copy; Copyright 2026 Michael Pyles</div>
-        <div><a href="mailto:crlpa.feeder@gmail.com" class="text-[#FFB400]">crlpa.feeder@gmail.com</a> · All Rights Reserved</div>
-      </div>
+      <button type="button" class="v3-drawer-item" onclick="openAboutCard()">
+        <span class="v3-di-icon" aria-hidden="true"><svg class="w-5 h-5 mx-auto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.5v.01"/></svg></span><span class="v3-di-label">About &amp; Support</span>
+      </button>
+      <div class="v3-drawer-about">Version <span data-app-version>3.9</span> · Build <span data-app-build-number>23</span></div>
     </div>
   </nav>
+
+  <!-- ==================== VERSION 3.9: ABOUT & SUPPORT (side menu > Help) ==================== -->
+  <div id="aboutModal" class="fixed inset-0 z-[55] hidden items-center justify-center bg-black/80 p-4" role="dialog" aria-modal="true" aria-labelledby="aboutTitle"
+    onclick="if (event.target === this) closeAboutCard()">
+    <div class="v3-modal-card about-card">
+      <div class="text-center">
+        <h3 id="aboutTitle" tabindex="-1" class="text-xl font-black text-[#FFB400]">About &amp; Support</h3>
+        <div class="text-[15px] font-bold text-white mt-1">Feeder Daily Log · Version <span data-app-version>3.9</span></div>
+        <button type="button" onclick="copyAppBuild()" title="Tap to copy the build number" class="min-h-[36px] px-2 font-mono text-[12px] text-white/65 hover:text-[#FFB400]">Build <span data-app-build>3.9.0+20261229.23</span> ⧉</button>
+      </div>
+
+      <dl class="about-times">
+        <dt>Last Backup</dt><dd id="aboutLastBackup">No record yet</dd>
+        <dt>Last Updated</dt><dd id="aboutLastUpdated"></dd>
+      </dl>
+      <div id="aboutUpdateStatus" role="status"></div>
+      <button type="button" id="aboutUpdateBtn" onclick="aboutUpdateTap()" class="v3-btn-outline v3-btn-small shrink-0">⟳ Check for Update</button>
+
+      <div class="text-center text-[15px] font-bold text-white pt-1">Developed by Michael Pyles – CRLPA</div>
+      <a href="mailto:crlpa.feeder@gmail.com?subject=Feeder%20Daily%20Log" class="v3-btn-yellow gap-2.5 shrink-0" style="font-size:clamp(14px, 4.4vw, 16px); letter-spacing:0">
+        <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7l8.5 6 8.5-6"/></svg>
+        crlpa.feeder@gmail.com
+      </a>
+
+      <div class="text-center pt-1">
+        <h4 class="text-[17px] font-black text-[#FFB400]">Support Development</h4>
+        <p class="text-[13px] text-white/75 mt-0.5">Your support helps keep the app free &amp; improving</p>
+      </div>
+      <div>
+        <a href="https://www.paypal.com/donate/?business=crlpa.feeder%40gmail.com&amp;no_recurring=0&amp;item_name=Feeder%20Daily%20Log&amp;currency_code=USD" target="_blank" rel="noopener noreferrer" class="about-donate about-paypal">
+          <svg class="w-6 h-6 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7.016 19.198h-4.2a.562.562 0 0 1-.555-.65L5.093.584A.692.692 0 0 1 5.776 0h7.222c3.417 0 5.904 2.488 5.846 5.5-.006.25-.027.5-.066.747A6.794 6.794 0 0 1 12.071 12H8.743a.69.69 0 0 0-.682.583l-.325 2.056-.013.083-.692 4.39-.015.087zM19.79 6.142c-.01.087-.01.175-.023.261a7.76 7.76 0 0 1-7.695 6.598H9.007l-.283 1.795-.013.083-.692 4.39-.134.843-.014.088H6.86l-.497 3.15a.562.562 0 0 0 .555.65h3.612c.34 0 .63-.249.683-.585l.952-6.031a.692.692 0 0 1 .683-.584h2.126a6.793 6.793 0 0 0 6.707-5.752c.306-1.95-.466-3.744-1.89-4.906z"/></svg>
+          Donate with PayPal
+        </a>
+        <div class="text-center text-[13px] text-white/75 mt-1.5 select-all">crlpa.feeder@gmail.com</div>
+      </div>
+      <div>
+        <a href="https://venmo.com/u/CRLPAFeeder" target="_blank" rel="noopener noreferrer" class="about-donate about-venmo">
+          <svg class="w-5 h-5 shrink-0" viewBox="0 9.55 4.2 4.8" fill="currentColor" aria-hidden="true"><path d="M3.94 9.72c.17.27.24.54.24.89 0 1.11-.95 2.55-1.72 3.57H.71L0 9.96l1.54-.15.37 3c.35-.56.78-1.45.78-2.06 0-.33-.06-.56-.15-.75l1.4-.28z"/></svg>
+          Donate with Venmo
+        </a>
+        <div class="text-center text-[13px] text-white/75 mt-1.5 select-all">@CRLPAFeeder</div>
+      </div>
+
+      <button type="button" onclick="closeAboutCard()" class="v3-btn-outline v3-btn-small shrink-0">Close</button>
+      <div class="text-center text-[11px] text-white/60">&copy; Copyright 2026 Michael Pyles · All Rights Reserved</div>
+    </div>
+  </div>
 
   <!-- ==================== VERSION 3.7: ADD / EDIT LOCATION ==================== -->
   <div id="dirScrim" class="dir-scrim hidden"></div>
@@ -1554,19 +1619,20 @@
 
   <script>
     // =========================================================================
-    // Feeder Daily Log — Version 3.8
+    // Feeder Daily Log — Version 3.9
     // Copyright 2026 Michael Pyles crlpa.feeder@gmail.com All Rights Reserved
     // =========================================================================
 
     // ---------- App version & build number (bump these two lines each release) ----------
+    // CACHE_NAME in sw.js must end with the same APP_VERSION: Check for Update compares the two.
     // Build = release date (YYYYMMDD) + production release count. 3.0 was release 13.
-    const APP_VERSION = '3.8.1';
-    const APP_BUILD = '20261229.22';
-    const APP_VERSION_SHORT = APP_VERSION.split('.').slice(0, 2).join('.');   // "3.8"
-    const APP_BUILD_FULL = `${APP_VERSION}+${APP_BUILD}`;                     // "3.8.1+20261229.22"
-    const APP_BUILD_NUMBER = APP_BUILD.split('.').pop();                       // "20"
+    const APP_VERSION = '3.9.0';
+    const APP_BUILD = '20261229.23';
+    const APP_VERSION_SHORT = APP_VERSION.split('.').slice(0, 2).join('.');   // "3.9"
+    const APP_BUILD_FULL = `${APP_VERSION}+${APP_BUILD}`;                     // "3.9.0+20261229.23"
+    const APP_BUILD_NUMBER = APP_BUILD.split('.').pop();                       // "23"
 
-    // Fills every on-screen version label (watermark, drawer About, intro splash, tab title).
+    // Fills every on-screen version label (watermark, side menu, About & Support, intro splash, tab title).
     function applyAppVersionLabels() {
       document.title = `Feeder Daily Log Version ${APP_VERSION_SHORT}`;
       document.querySelectorAll('[data-app-version]').forEach(el => { el.textContent = APP_VERSION_SHORT; });
@@ -2006,6 +2072,7 @@
         await writable.write(jsonString);
         await writable.close();
         v3FileSyncedAt = Date.now();
+        recordBackupTime();
         updateStorageSyncUI(true);
         if (showConfirmationToast) {
           showToast(`Linked & synced to ${linkedBackupFileName}!`, 'success');
@@ -6871,6 +6938,7 @@
         document.body.removeChild(a);
         URL.revokeObjectURL(url);
         v3ExportStamp = lastStateSaveStamp;
+        recordBackupTime();
         v3UpdateHeaderIcons();
 
         if (!silentToast) {
@@ -9388,6 +9456,7 @@
     var v3SheetOpen = false;
     var v3DrawerOpen = false;
     var v3DetailsOpen = false;
+    var aboutOpen = false;
     var v3SavePopOpen = false;
     var v3ActLockUntil = 0;
     var v3Undo = null;            // { snap, name, label, stamp, timer }
@@ -10739,6 +10808,129 @@
       box.focus();
     });
 
+    // =========================================================================
+    // VERSION 3.9 — ABOUT & SUPPORT
+    // =========================================================================
+    // Kept apart from the log data so saving the time never counts as a new change to back up.
+    const LAST_BACKUP_KEY = 'feeder_last_backup_at_v1';
+    const UPDATE_CHECK_WAIT_MS = 10000;
+    const UPDATE_INSTALL_WAIT_MS = 20000;
+    let aboutUpdateStep = 'idle';      // idle | checking | ready | installing
+    let aboutUpdateRun = 0;            // closing the card drops the answer of a check still running
+
+    function recordBackupTime() {
+      try { localStorage.setItem(LAST_BACKUP_KEY, String(Date.now())); } catch (e) {}
+      if (aboutOpen) renderAboutTimes();
+    }
+
+    function renderAboutTimes() {
+      const shortDate = iso => `${iso.slice(5, 7)}/${iso.slice(8, 10)}/${iso.slice(2, 4)}`;
+      let at = 0;
+      try { at = Number(localStorage.getItem(LAST_BACKUP_KEY)) || 0; } catch (e) {}
+      const when = new Date(at);
+      document.getElementById('aboutLastBackup').textContent = at
+        ? `${shortDate(getLocalDateStr(when))} ${getLocalTimeStr(when).slice(0, 5)}` : 'No record yet';
+      document.getElementById('aboutLastUpdated').textContent =
+        shortDate(APP_BUILD.replace(/^(\d{4})(\d{2})(\d{2}).*$/, '$1-$2-$3'));
+    }
+
+    function setAboutUpdate(step, message = '', tone = 'v3-note') {
+      aboutUpdateStep = step;
+      const box = document.getElementById('aboutUpdateStatus');
+      box.className = message ? tone : '';
+      box.textContent = message;
+      const btn = document.getElementById('aboutUpdateBtn');
+      btn.textContent = { idle: '⟳ Check for Update', checking: 'Checking…', ready: '⟳ Update Now', installing: 'Updating…' }[step];
+      btn.setAttribute('aria-disabled', String(step === 'checking' || step === 'installing'));
+    }
+
+    function openAboutCard() {
+      aboutOpen = true;                // set first so the side menu's history entry is reused
+      v3CloseDrawer();
+      renderAboutTimes();
+      if (aboutUpdateStep !== 'installing') setAboutUpdate('idle');
+      const modal = document.getElementById('aboutModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      modal.querySelector('.about-card').scrollTop = 0;
+      v3PushHistory();
+      document.getElementById('aboutTitle').focus({ preventScroll: true });
+    }
+
+    function closeAboutCard(fromHistory) {
+      if (!aboutOpen) return;
+      aboutOpen = false;
+      aboutUpdateRun++;
+      const modal = document.getElementById('aboutModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      if (fromHistory !== true) v3PopHistory();
+      document.getElementById('v3MenuBtn').focus({ preventScroll: true });
+    }
+
+    document.addEventListener('keydown', e => {
+      if (!aboutOpen) return;
+      if (e.key === 'Escape') { closeAboutCard(); return; }
+      if (e.key !== 'Tab') return;
+      const stops = [...document.querySelectorAll('#aboutModal button, #aboutModal a')];
+      const last = stops[stops.length - 1];
+      if (e.shiftKey && (document.activeElement === stops[0] || !stops.includes(document.activeElement))) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); stops[0].focus(); }
+    });
+
+    function aboutUpdateTap() {
+      if (aboutUpdateStep === 'idle') checkForAppUpdate();
+      else if (aboutUpdateStep === 'ready') installAppUpdate();
+    }
+
+    // Reads the version from the small sw.js file on the site instead of downloading the whole app.
+    async function checkForAppUpdate() {
+      const run = ++aboutUpdateRun;
+      setAboutUpdate('checking');
+      const stop = new AbortController();
+      const timer = setTimeout(() => stop.abort(), UPDATE_CHECK_WAIT_MS);
+      let latest = '';
+      try {
+        const res = await fetch(`./sw.js?check=${Date.now()}`, { cache: 'no-store', signal: stop.signal });
+        const found = res.ok && (await res.text()).match(/CACHE_NAME = 'feeder-daily-log-v([\d.]+)'/);
+        if (found) latest = found[1];
+      } catch (e) {}
+      clearTimeout(timer);
+      if (run !== aboutUpdateRun) return;
+      if (!latest) {
+        setAboutUpdate('idle', 'Couldn’t check for an update. Check your signal and try again.', 'v3-warn');
+      } else if (latest === APP_VERSION) {
+        setAboutUpdate('idle', '✓ You have the latest version.');
+      } else {
+        setAboutUpdate('ready', `Version ${latest} is available. The app will reload; your saved log stays on this phone.`
+          + (linkedBackupFileHandle ? ' Your backup file will be unlinked, so tap Sync File afterwards to link it again.' : ''),
+          linkedBackupFileHandle ? 'v3-warn' : 'v3-note');
+      }
+    }
+
+    // Lets the new offline copy finish saving first, so the reload can't fall back to the old one.
+    async function installAppUpdate() {
+      setAboutUpdate('installing', 'Getting the new version…');
+      const saveNewCopy = async () => {
+        const reg = await navigator.serviceWorker.getRegistration();
+        if (!reg) return;
+        await reg.update();
+        const worker = reg.installing || reg.waiting;
+        if (!worker) return;
+        await new Promise(resolve => {
+          const settled = () => { if (worker.state === 'activated' || worker.state === 'redundant') resolve(); };
+          worker.addEventListener('statechange', settled);
+          settled();
+        });
+      };
+      try {
+        if ('serviceWorker' in navigator) {
+          await Promise.race([saveNewCopy(), new Promise(resolve => setTimeout(resolve, UPDATE_INSTALL_WAIT_MS))]);
+        }
+      } catch (e) {}
+      location.reload();
+    }
+
     // ---------- Driver Manual (Version 3.3) ----------
     function v3ManualJump(id) {
       const el = document.getElementById(id);
@@ -10750,7 +10942,7 @@
 
     // ---------- Android back button closes overlays, and returns Home from the manual, directory & prefixes ----------
     const V3_BACK_TO_HOME_VIEWS = ['manual', 'directory', 'prefixes'];
-    function v3AnyOverlayOpen() { return v3SheetOpen || v3DrawerOpen || v3DetailsOpen || v3SavePopOpen || Boolean(locationForm) || V3_BACK_TO_HOME_VIEWS.includes(v3CurrentView); }
+    function v3AnyOverlayOpen() { return v3SheetOpen || v3DrawerOpen || v3DetailsOpen || v3SavePopOpen || aboutOpen || Boolean(locationForm) || V3_BACK_TO_HOME_VIEWS.includes(v3CurrentView); }
 
     function v3PushHistory() {
       if (v3HistoryPushed) return;
@@ -10779,6 +10971,7 @@
         else switchView('home');
         return;
       }
+      closeAboutCard(true);
       v3CloseSheet(true);
       v3CloseDrawer(true);
       v3CloseDetails(true);
