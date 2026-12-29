@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   =============================================================================
-  Feeder Daily Log — Version 3.6 (build 3.6.0+20261229.19)
+  Feeder Daily Log — Version 3.7 (build 3.7.0+20261229.20)
   Copyright 2026 Michael Pyles crlpa.feeder@gmail.com All Rights Reserved
 
   This software and its source code (HTML, CSS and JavaScript) are proprietary.
@@ -15,7 +15,7 @@
   <meta name="author" content="Michael Pyles" />
   <meta name="copyright" content="Copyright 2026 Michael Pyles crlpa.feeder@gmail.com All Rights Reserved" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Feeder Daily Log Version 3.6</title>
+  <title>Feeder Daily Log Version 3.7</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600;700;800&display=swap" rel="stylesheet">
   <script>
@@ -46,7 +46,7 @@
     };
   </script>
   <style>
-    /* Feeder Daily Log — Version 3.6 | Copyright 2026 Michael Pyles crlpa.feeder@gmail.com All Rights Reserved */
+    /* Feeder Daily Log — Version 3.7 | Copyright 2026 Michael Pyles crlpa.feeder@gmail.com All Rights Reserved */
     body {
       -webkit-tap-highlight-color: transparent;
       min-height: 100vh;
@@ -248,6 +248,85 @@
     .v3-manual thead th { font-size: 12px; font-weight: 800; color: var(--v3-yellow); }
     .v3-manual tbody th { font-weight: 800; color: #fff; }
     .v3-man-states th:first-child { width: 25%; } .v3-man-states th:nth-child(2) { width: 32%; }
+
+    /* ===================== Version 3.7 — UPS Facility Directory ===================== */
+    .dir-view { color: #fff; }
+    #directoryView { margin-top: 0; }
+    .dir-view > * + * { margin-top: 12px; }
+    .dir-top { position: sticky; top: calc(var(--v3-top) + 48px); z-index: 20; margin: -20px -16px 0; padding: 14px 16px 12px; background: var(--v3-bg); border-bottom: 1px solid var(--v3-border); }
+    .dir-top > * + * { margin-top: 10px; }
+    .dir-search { position: relative; }
+    .dir-field { width: 100%; min-height: 48px; border-radius: 14px; background: var(--v3-card2); border: 1px solid #3A3A3F; color: #fff; padding: 10px 14px; font-weight: 700; }
+    .dir-field::placeholder { color: rgba(255,255,255,0.55); font-weight: 500; }
+    .dir-field:focus { outline: none; border-color: var(--v3-yellow); box-shadow: 0 0 0 1px var(--v3-yellow); }
+    .dir-search .dir-field { padding-right: 52px; }
+    .dir-search input::-webkit-search-cancel-button { display: none; }
+    .dir-clear { position: absolute; top: 0; right: 0; width: 48px; height: 48px; color: rgba(255,255,255,0.7); font-size: 16px; font-weight: 800; }
+    .dir-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; border-radius: 14px; background: var(--v3-card); border: 1px solid var(--v3-border); }
+    .dir-tab { min-height: 44px; border-radius: 10px; font-size: 14px; font-weight: 800; color: rgba(255,255,255,0.75); }
+    .dir-tab[aria-pressed="true"] { background: var(--v3-yellow); color: #111; }
+    .dir-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .dir-count { font-size: 14px; font-weight: 600; color: rgba(255,255,255,0.7); }
+    .dir-add { min-height: 44px; padding: 0 4px 0 12px; font-size: 15px; font-weight: 800; color: var(--v3-yellow); white-space: nowrap; }
+    .dir-list { background: var(--v3-card); border: 1px solid var(--v3-border); border-radius: 18px; overflow: hidden; }
+    .dir-list:empty { display: none; }
+    .dir-item { content-visibility: auto; contain-intrinsic-size: auto 72px; }
+    .dir-item + .dir-item { border-top: 1px solid var(--v3-border); }
+    .dir-row { display: flex; align-items: stretch; }
+    .dir-open { flex: 1 1 auto; min-width: 0; min-height: 72px; padding: 10px 0 10px 14px; display: grid; grid-template-columns: 74px minmax(0, 1fr); gap: 12px; align-items: center; text-align: left; }
+    .dir-open:active { background: rgba(255,255,255,0.05); }
+    .dir-ids { font-family: 'JetBrains Mono', monospace; line-height: 1.3; }
+    .dir-slic { display: block; font-size: 18px; font-weight: 800; color: var(--v3-yellow); }
+    .dir-code { display: block; font-size: 13px; font-weight: 700; color: rgba(255,255,255,0.7); }
+    .dir-slic + .dir-code:empty { display: none; }
+    .dir-name { display: block; font-size: 15px; line-height: 1.3; font-weight: 800; color: #fff; overflow-wrap: anywhere; }
+    .dir-sub { display: block; margin-top: 2px; font-size: 13px; line-height: 1.35; color: rgba(255,255,255,0.7); overflow-wrap: anywhere; }
+    .dir-tag { color: var(--v3-yellow); font-weight: 800; }
+    .dir-star { flex: 0 0 52px; font-size: 24px; line-height: 1; color: rgba(255,255,255,0.45); }
+    .dir-star[aria-pressed="true"] { color: var(--v3-yellow); }
+    .dir-detail { padding: 2px 14px 14px; }
+    .dir-detail dl { display: grid; grid-template-columns: 74px minmax(0, 1fr); gap: 8px 12px; font-size: 14px; line-height: 1.45; }
+    .dir-detail dt { color: rgba(255,255,255,0.6); }
+    .dir-detail dd { color: #fff; font-weight: 600; overflow-wrap: anywhere; }
+    .dir-detail a { display: inline-block; padding: 4px 0; margin: -4px 12px -4px 0; color: var(--v3-yellow); text-decoration: underline; text-underline-offset: 3px; }
+    .dir-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+    .dir-btn { flex: 1 1 130px; min-height: 48px; padding: 0 14px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.28); font-size: 14px; font-weight: 800; color: #fff; }
+    .dir-btn:active { background: rgba(255,255,255,0.06); }
+    .dir-btn-main { background: var(--v3-yellow); border-color: var(--v3-yellow); color: #111; }
+    .dir-btn-main:active { background: var(--v3-yellow); filter: brightness(0.95); }
+    .dir-empty { padding: 32px 16px; text-align: center; font-size: 15px; line-height: 1.5; color: rgba(255,255,255,0.75); }
+    .dir-empty .dir-btn { margin-top: 14px; }
+    .dir-view button:focus-visible, .dir-sheet button:focus-visible, .slic-note button:focus-visible, .dir-view a:focus-visible { outline: 2px solid var(--v3-yellow); outline-offset: -2px; }
+    .dir-btn-main:focus-visible { outline-color: #fff !important; }
+
+    /* "SLIC not found" note shown under a SLIC field */
+    .slic-note { grid-column: 1 / -1; margin-top: 8px; padding: 10px 12px; border-radius: 12px; background: #2A2310; border: 1px solid rgba(255,180,0,0.55); }
+    .grid > .slic-note { margin-top: 0; }
+    .slic-note p { font-size: 14px; line-height: 1.4; font-weight: 700; color: #FFE2A0; }
+    .slic-note strong { font-family: 'JetBrains Mono', monospace; color: #fff; }
+    .slic-note div { display: flex; gap: 8px; margin-top: 8px; }
+    .slic-note button { min-height: 44px; padding: 0 16px; border-radius: 10px; font-size: 14px; font-weight: 800; color: #fff; }
+    .slic-note button:first-child { background: var(--v3-yellow); color: #111; }
+
+    /* Add / Edit Location form: slides up over the current screen */
+    .dir-scrim { position: fixed; inset: 0; z-index: 57; background: rgba(0,0,0,0.6); }
+    .dir-sheet { position: fixed; left: 0; right: 0; bottom: 0; z-index: 58; max-width: 40rem; margin: 0 auto; max-height: 92vh; max-height: 92dvh; overflow-y: auto; overscroll-behavior: contain; background: #141416; color: #fff; border: 1px solid var(--v3-border); border-bottom: 0; border-radius: 24px 24px 0 0; padding: 0 16px calc(16px + env(safe-area-inset-bottom)); animation: dirSheetIn 200ms cubic-bezier(0.22, 1, 0.36, 1); }
+    @keyframes dirSheetIn { from { transform: translateY(40px); opacity: 0; } to { transform: none; opacity: 1; } }
+    @media (prefers-reduced-motion: reduce) { .dir-sheet { animation: none; } }
+    .dir-sheet-head { position: sticky; top: 0; z-index: 1; margin: 0 -16px; padding: 8px 8px 8px 16px; display: flex; align-items: center; justify-content: space-between; background: #141416; border-bottom: 1px solid var(--v3-border); }
+    .dir-sheet-head h2 { font-size: 18px; font-weight: 900; }
+    .dir-form { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px 10px; padding-top: 14px; }
+    .dir-form > * { grid-column: span 6; }
+    .dir-form > .dir-half { grid-column: span 3; }
+    .dir-form > .dir-third { grid-column: span 2; }
+    .dir-form label { display: block; margin-bottom: 4px; font-size: 13px; font-weight: 700; color: rgba(255,255,255,0.75); }
+    .dir-form .dir-upper { text-transform: uppercase; }
+    .dir-form .dir-upper::placeholder { text-transform: none; }
+    .dir-form .dir-mono { font-family: 'JetBrains Mono', monospace; }
+    .dir-form input[readonly] { background: transparent; border-style: dashed; color: var(--v3-yellow); }
+    .dir-swap { min-height: 44px; margin: -6px 0; font-size: 14px; font-weight: 800; color: var(--v3-yellow); text-decoration: underline; text-underline-offset: 3px; text-align: left; }
+    .dir-error { font-size: 14px; font-weight: 700; color: #FF9A9D; }
+    .dir-hint { font-size: 13px; line-height: 1.45; color: rgba(255,255,255,0.65); }
   </style>
 </head>
 <body class="bg-stone-100 text-stone-900 dark:bg-cab-950 dark:text-stone-100 min-h-screen flex flex-col transition-colors duration-200">
@@ -278,7 +357,7 @@
           FEEDER DAILY LOG
         </h1>
         <div class="text-sm font-mono font-extrabold tracking-[0.25em] text-feeder-gold">
-          VERSION <span data-app-version>3.6</span> · BUILD <span data-app-build-number>19</span>
+          VERSION <span data-app-version>3.7</span> · BUILD <span data-app-build-number>20</span>
         </div>
       </div>
 
@@ -422,8 +501,8 @@
             <path d="M100 6c30 20 60 28 92 30v76c0 56-40 92-92 112C48 204 8 168 8 112V36c32-2 62-10 92-30z" fill="#FFB400"/>
             <path d="M70 62h74l-8 26H98v20h32l-7 24H98v44H70z" fill="#FFFFFF"/>
           </svg>
-          <div class="v3-wm-version">FEEDER DAILY LOG · VERSION <span data-app-version>3.6</span></div>
-          <div class="v3-wm-build" data-app-build>3.6.0+20261229.19</div>
+          <div class="v3-wm-version">FEEDER DAILY LOG · VERSION <span data-app-version>3.7</span></div>
+          <div class="v3-wm-build" data-app-build>3.7.0+20261229.20</div>
         </div>
         <div id="v3UndoSlot" class="v3-undo-slot" aria-live="polite"></div>
       </div>
@@ -895,11 +974,33 @@
       <div id="payResultsContainer" class="space-y-3"></div>
     </section>
 
+    <!-- ==================== VERSION 3.7: UPS FACILITY DIRECTORY (side menu) ==================== -->
+    <section id="directoryView" class="hidden dir-view" aria-label="UPS Facility Directory">
+      <div class="dir-top">
+        <div class="dir-search">
+          <input type="search" id="dirSearch" class="dir-field" placeholder="SLIC, name, address, city" aria-label="Search the directory"
+            autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search" />
+          <button type="button" id="dirClearBtn" class="dir-clear hidden" aria-label="Clear search">✕</button>
+        </div>
+        <div class="dir-tabs" role="group" aria-label="Show">
+          <button type="button" id="dirTabAll" class="dir-tab" data-dirtab="all" aria-pressed="true">Full Directory</button>
+          <button type="button" id="dirTabFav" class="dir-tab" data-dirtab="fav" aria-pressed="false">★ Favorites</button>
+        </div>
+      </div>
+      <div class="dir-bar">
+        <span id="dirCount" class="dir-count" role="status"></span>
+        <button type="button" class="dir-add" onclick="openLocationForm()">+ Add Location</button>
+      </div>
+      <div id="dirList" class="dir-list"></div>
+      <div id="dirEmpty" class="dir-empty hidden"></div>
+      <p class="dir-hint">Your edits, added locations and favorites stay on this device. Other drivers don't see them.</p>
+    </section>
+
     <!-- ==================== VERSION 3.3: DRIVER MANUAL (side menu > Help) ==================== -->
     <section id="manualView" class="hidden v3-manual" aria-label="Driver Manual">
       <div class="v3-man-card v3-man-cover">
         <h2 id="manTop" class="v3-man-title" tabindex="-1">Driver Manual</h2>
-        <p class="v3-man-ver">Version <span data-app-version>3.6</span> · Build <span data-app-build>3.6.0+20261229.19</span></p>
+        <p class="v3-man-ver">Version <span data-app-version>3.7</span> · Build <span data-app-build>3.7.0+20261229.20</span></p>
         <p>Quick field reference for feeder drivers.</p>
         <p class="v3-man-flow">Log In → Pre-Trip → Depart → Arrive → Punch Out</p>
       </div>
@@ -1029,15 +1130,19 @@
         <ul>
           <li>Home</li>
           <li>Log / Daily Workflow</li>
-          <li>View Daily Log</li>
           <li>View Timeline</li>
           <li>Daily Pay Calculation</li>
-          <li><strong>Backup &amp; Data</strong> — Sync File, Export JSON, Restore Backup</li>
+          <li>UPS Facility Directory</li>
+          <li><strong>Data</strong> — View Daily Log, Sync File, Export JSON, Restore Backup</li>
           <li><strong>Settings</strong> — Pay Rates (hourly, doubles, triples), Replay Intro</li>
           <li><strong>Help</strong> — Driver Manual</li>
         </ul>
         <h4>Daily Log</h4>
         <p>Filter by search or date, newest/oldest order, edit any entry, export CSV (choose workdays) or JSON, and import/restore a previous JSON backup (merge or replace).</p>
+        <h4 id="manDirectory">UPS Facility Directory</h4>
+        <p>Look up a location by SLIC, code, name, address, or city. Tap a location for its address, phone, and notes. Tap ☆ to add it to Favorites.</p>
+        <p>Tap <strong>Edit</strong> to correct a location, or <strong>+ Add Location</strong> for a new one. <strong>Restore Original</strong> undoes your edits. Your changes stay on this device and are included in Export JSON.</p>
+        <p>If you enter a SLIC that isn’t in the directory, a note appears under the field. Tap <strong>Add Location</strong> to save it, or <strong>Skip</strong> to stop the notes until your next Arrive. You can always save your entry without adding the location.</p>
         <h4>Timeline</h4>
         <p>Visual day view with nodes, durations, mileage, and GPS trail. Copy summary or export the day as PDF.</p>
         <h4>Pay</h4>
@@ -1088,7 +1193,7 @@
       <article class="v3-man-card">
         <h3 id="man13" tabindex="-1">13. Support &amp; Version Info</h3>
         <p>App version and build number appear on the splash screen, watermark, and in the side menu’s About section. Tap the build number there to copy it. For questions or feedback contact the developer.</p>
-        <p><strong>Feeder Daily Log Version <span data-app-version>3.6</span></strong><br>Build <span class="v3-man-mono" data-app-build>3.6.0+20261229.19</span><br>&copy; 2026 Michael Pyles · <a href="mailto:crlpa.feeder@gmail.com">crlpa.feeder@gmail.com</a> · All Rights Reserved</p>
+        <p><strong>Feeder Daily Log Version <span data-app-version>3.7</span></strong><br>Build <span class="v3-man-mono" data-app-build>3.7.0+20261229.20</span><br>&copy; 2026 Michael Pyles · <a href="mailto:crlpa.feeder@gmail.com">crlpa.feeder@gmail.com</a> · All Rights Reserved</p>
       </article>
 
       <p class="v3-man-tip">This manual covers normal day-to-day use. The app enforces the correct sequence so you cannot log out-of-order actions, which keeps your records clean for payroll and audits.</p>
@@ -1140,10 +1245,6 @@
       <button type="button" class="v3-drawer-item" data-v3nav="workflow" onclick="v3Nav('workflow')">
         <span class="v3-di-icon">☑</span><span class="v3-di-label">Log / Daily Workflow</span>
       </button>
-      <button type="button" class="v3-drawer-item" data-v3nav="log" onclick="v3Nav('log')">
-        <span class="v3-di-icon">☰</span><span class="v3-di-label">View Daily Log</span>
-        <span class="v3-di-badge"><span id="homeLogCountBadge">0</span></span>
-      </button>
       <button type="button" class="v3-drawer-item" data-v3nav="timeline" onclick="v3Nav('timeline')">
         <span class="v3-di-icon">⏱</span><span class="v3-di-label">View Timeline</span>
         <span id="v3DrawerMiles" class="v3-di-badge v3-di-badge-green">0 mi</span>
@@ -1152,8 +1253,15 @@
         <span class="v3-di-icon">$</span><span class="v3-di-label">Daily Pay Calculation</span>
         <span id="homePayBadge" class="v3-di-badge v3-di-badge-green">Set Hourly Rate</span>
       </button>
+      <button type="button" class="v3-drawer-item" data-v3nav="directory" onclick="v3Nav('directory')">
+        <span class="v3-di-icon" aria-hidden="true"><svg class="w-5 h-5 mx-auto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg></span><span class="v3-di-label">UPS Facility Directory</span>
+      </button>
 
-      <div class="v3-di-section">Backup &amp; Data</div>
+      <div class="v3-di-section">Data</div>
+      <button type="button" class="v3-drawer-item" data-v3nav="log" onclick="v3Nav('log')">
+        <span class="v3-di-icon">☰</span><span class="v3-di-label">View Daily Log</span>
+        <span class="v3-di-badge"><span id="homeLogCountBadge">0</span></span>
+      </button>
       <button type="button" class="v3-drawer-item" onclick="v3CloseDrawer(); linkBackgroundBackupFile()">
         <span class="v3-di-icon">⟳</span><span class="v3-di-label">Sync File</span>
         <span id="v3DrawerSyncStatus" class="v3-di-badge">Not linked</span>
@@ -1178,13 +1286,23 @@
         <span class="v3-di-icon" aria-hidden="true">?</span><span class="v3-di-label">Driver Manual</span>
       </button>
       <div class="v3-drawer-about">
-        <div class="font-black text-white/80">Feeder Daily Log · Version <span data-app-version>3.6</span></div>
-        <button type="button" onclick="copyAppBuild()" title="Tap to copy the build number" class="font-mono text-[11px] text-white/55 hover:text-[#FFB400]">Build <span data-app-build>3.6.0+20261229.19</span> ⧉</button>
+        <div class="font-black text-white/80">Feeder Daily Log · Version <span data-app-version>3.7</span></div>
+        <button type="button" onclick="copyAppBuild()" title="Tap to copy the build number" class="font-mono text-[11px] text-white/55 hover:text-[#FFB400]">Build <span data-app-build>3.7.0+20261229.20</span> ⧉</button>
         <div>&copy; Copyright 2026 Michael Pyles</div>
         <div><a href="mailto:crlpa.feeder@gmail.com" class="text-[#FFB400]">crlpa.feeder@gmail.com</a> · All Rights Reserved</div>
       </div>
     </div>
   </nav>
+
+  <!-- ==================== VERSION 3.7: ADD / EDIT LOCATION ==================== -->
+  <div id="dirScrim" class="dir-scrim hidden"></div>
+  <div id="dirSheet" class="dir-sheet hidden" role="dialog" aria-modal="true" aria-labelledby="dirSheetTitle">
+    <div class="dir-sheet-head">
+      <h2 id="dirSheetTitle">Add Location</h2>
+      <button type="button" class="v3-icon-btn" onclick="closeLocationForm()" aria-label="Close">✕</button>
+    </div>
+    <form id="dirForm" class="dir-form" onsubmit="saveLocationForm(event)" autocomplete="off" novalidate></form>
+  </div>
 
   <!-- ==================== VERSION 3.0: PUNCH OUT CONFIRMATION ==================== -->
   <div id="v3PunchModal" class="fixed inset-0 z-[55] hidden items-center justify-center bg-black/80 p-4" role="dialog" aria-modal="true" aria-labelledby="v3PunchTitle">
@@ -1402,17 +1520,17 @@
 
   <script>
     // =========================================================================
-    // Feeder Daily Log — Version 3.6
+    // Feeder Daily Log — Version 3.7
     // Copyright 2026 Michael Pyles crlpa.feeder@gmail.com All Rights Reserved
     // =========================================================================
 
     // ---------- App version & build number (bump these two lines each release) ----------
     // Build = release date (YYYYMMDD) + production release count. 3.0 was release 13.
-    const APP_VERSION = '3.6.0';
-    const APP_BUILD = '20261229.19';
-    const APP_VERSION_SHORT = APP_VERSION.split('.').slice(0, 2).join('.');   // "3.6"
-    const APP_BUILD_FULL = `${APP_VERSION}+${APP_BUILD}`;                     // "3.6.0+20261229.19"
-    const APP_BUILD_NUMBER = APP_BUILD.split('.').pop();                       // "19"
+    const APP_VERSION = '3.7.0';
+    const APP_BUILD = '20261229.20';
+    const APP_VERSION_SHORT = APP_VERSION.split('.').slice(0, 2).join('.');   // "3.7"
+    const APP_BUILD_FULL = `${APP_VERSION}+${APP_BUILD}`;                     // "3.7.0+20261229.20"
+    const APP_BUILD_NUMBER = APP_BUILD.split('.').pop();                       // "20"
 
     // Fills every on-screen version label (watermark, drawer About, intro splash, tab title).
     function applyAppVersionLabels() {
@@ -1786,6 +1904,7 @@
         copyright: 'Copyright 2026 Michael Pyles crlpa.feeder@gmail.com All Rights Reserved',
         exportedAt: new Date().toISOString(),
         homeDomicileDefault: loadHomeDomicileDefault(),
+        facilityDirectory: directoryUser,        // this driver's changes only, not the shipped list
         state: {
           logs: appState.logs,
           shiftStatus: appState.shiftStatus,
@@ -2509,6 +2628,7 @@
       const timeline = document.getElementById('timelineView');
       const pay = document.getElementById('payView');
       const manual = document.getElementById('manualView');
+      const directory = document.getElementById('directoryView');
       const navPay = document.getElementById('navPayBtn');
       const navActions = document.getElementById('navActionsBtn');
       const navLog = document.getElementById('navLogBtn');
@@ -2524,6 +2644,7 @@
       timeline.classList.add('hidden');
       if (pay) pay.classList.add('hidden');
       if (manual) manual.classList.add('hidden');
+      directory.classList.add('hidden');
 
       if (navPay) navPay.className = inactiveTabClass;
       navActions.className = inactiveTabClass;
@@ -2567,6 +2688,9 @@
         if (navPay) navPay.className = activeTabClass;
       } else if (viewName === 'manual') {
         if (manual) manual.classList.remove('hidden');
+      } else if (viewName === 'directory') {
+        if (subNav) subNav.classList.add('hidden');
+        directory.classList.remove('hidden');
       }
       v3AfterViewChange(viewName);
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -2615,6 +2739,7 @@
         return;
       }
       v2LoginReopenConfirmed = false;
+      if (actionType === 'ARRIVE') setSlicPromptSkipped(false);   // a new stop: ask about unknown SLICs again
 
       document.getElementById('activeActionType').value = actionType;
       const breakOnly = isEnRouteBreakOnly(actionType);
@@ -3212,6 +3337,7 @@
           </div>
         </div>
       `).join('');
+      refreshSlicNotes();                    // redrawing the rows removed any "SLIC not found" notes
     }
 
     // --- DEPART (BOBTAIL PROMPT, DESTINATION SLIC & STARTING ODOMETER) ---
@@ -4398,6 +4524,7 @@
       const v2Result = applyV2EntryContext(entry, actionType, v2Login, statusBeforeEntry);
 
       appState.logs.push(entry);
+      if (actionType === 'ARRIVE' || actionType === 'PUNCH_OUT_EW') setSlicPromptSkipped(false);
 
       // Punch Out ends the workday: clear the tractor & equipment so the next
       // workday starts clean (the Punch Out entry keeps its own equipment copy).
@@ -6750,6 +6877,7 @@
 
           pendingImportedBackup = {
             exportedAt: parsed.exportedAt || null,
+            facilityDirectory: parsed.facilityDirectory ? sanitizeDirectoryUser(parsed.facilityDirectory) : null,
             ...sanitized
           };
 
@@ -6777,6 +6905,7 @@
         <div><span class="text-stone-400">Log Entries:</span> <strong class="text-emerald-600 dark:text-emerald-400">${backupData.logs.length}</strong></div>
         <div><span class="text-stone-400">Shift Status:</span> <span>${escapeHtml(backupData.shiftStatus)}</span></div>
         <div><span class="text-stone-400">Equipment:</span> <span>${eq.tractorId ? 'TRK ' + escapeHtml(eq.tractorId) : 'None'}${trlCount ? ' • ' + trlCount + ' TRL' : ''}${eq.dollyId ? ' • DLY ' + escapeHtml(dollyText(eq)) : ''}</span></div>
+        ${backupData.facilityDirectory ? `<div><span class="text-stone-400">Facility Directory:</span> <span>${escapeHtml(describeDirectoryUser(backupData.facilityDirectory))}</span></div>` : ''}
       `;
 
       const modal = document.getElementById('importJsonModal');
@@ -6797,8 +6926,9 @@
 
       if (mode === 'replace') {
         // Version 3.0: download a copy of the current data before it is replaced.
-        if (appState.logs.length) exportLogsJSON(`before-restore-${getLocalDateStr()}`, true);
+        if (appState.logs.length || hasDirectoryUserData()) exportLogsJSON(`before-restore-${getLocalDateStr()}`, true);
         appState = sanitizeState(JSON.parse(JSON.stringify(backup)));
+        restoreDirectoryUser(backup.facilityDirectory, 'replace');
         saveState();
         learnSlicsFromLogs(appState.logs);
         closeImportJsonModal();
@@ -6832,13 +6962,16 @@
           appState.activeEquipment = JSON.parse(JSON.stringify(backup.activeEquipment));
         }
 
+        restoreDirectoryUser(backup.facilityDirectory, 'merge');
         saveState();
         closeImportJsonModal();
         renderDailyLog();
         showToast(
           addedCount > 0
             ? `Merged ${addedCount} new entr${addedCount === 1 ? 'y' : 'ies'} into Daily Log!`
-            : 'No new entries found (all backup entries already exist).',
+            : backup.facilityDirectory && hasDirectoryUserData(backup.facilityDirectory)
+              ? 'No new log entries. Facility directory merged.'
+              : 'No new entries found (all backup entries already exist).',
           addedCount > 0 ? 'success' : 'info'
         );
       }
@@ -7265,6 +7398,7 @@
     }
 
     function closeEditEntryModal() {
+      slicEditSkipped = false;
       editingEntryId = null;
       editingTypeOverride = null;
       const modal = document.getElementById('editEntryModal');
@@ -7613,7 +7747,7 @@
     function openResetStorageModal() {
       openConfirmModal(
         'Reset Local Data?',
-        'This will permanently clear all localStorage entries and reset active equipment for a fresh start. Export JSON or CSV first if you want a backup.',
+        'This will permanently clear all localStorage entries and reset active equipment for a fresh start. Your facility directory changes are kept. Export JSON or CSV first if you want a backup.',
         () => {
           try {
             if (window.localStorage) localStorage.removeItem(STORAGE_KEY);
@@ -9774,7 +9908,7 @@
         if (linkedBackupFileHandle && v3FileSyncedAt) sync.textContent = `✓ ${getLocalTimeStr(new Date(v3FileSyncedAt)).slice(0, 5)}`;
         else sync.textContent = typeof window.showSaveFilePicker === 'function' ? 'Not linked' : 'Not supported here';
       }
-      const activeKey = { home: 'home', log: 'log', timeline: 'timeline', pay: 'pay', manual: 'manual' }[v3CurrentView] || '';
+      const activeKey = { home: 'home', log: 'log', timeline: 'timeline', pay: 'pay', directory: 'directory', manual: 'manual' }[v3CurrentView] || '';
       document.querySelectorAll('[data-v3nav]').forEach(b => b.classList.toggle('v3-active', b.dataset.v3nav === activeKey));
     }
 
@@ -9819,9 +9953,10 @@
         v3OpenSheet();
         return;
       }
-      if (target === 'manual') {
-        // v3AfterViewChange closes the drawer, so its history entry is reused by the manual.
-        switchView('manual');
+      if (V3_BACK_TO_HOME_VIEWS.includes(target)) {
+        // v3AfterViewChange closes the drawer, so its history entry is reused by the new page.
+        switchView(target);
+        if (target === 'directory') openDirectory();
         return;
       }
       v3CloseDrawer();
@@ -9829,6 +9964,593 @@
       else if (target === 'log') switchView('log');
       else if (target === 'timeline') openDayTimeline();
       else if (target === 'pay') openDailyPay();
+    }
+
+    // =========================================================================
+    // VERSION 3.7 — UPS FACILITY DIRECTORY
+    //
+    // slic-directory.json is the list that ships with the app and is never changed
+    // here. Each driver's edits, added locations and favorites are kept separately in
+    // this device's storage, so an app update can refresh the list without losing them.
+    // =========================================================================
+    const DIRECTORY_URL = 'slic-directory.json';
+    const DIRECTORY_KEY = 'feeder_slic_directory_v1';
+    const SLIC_SKIP_KEY = 'feeder_slic_prompt_skip_v1';
+    const DIRECTORY_FIELDS = ['slic', 'code', 'name', 'address', 'city', 'state', 'zip', 'phone', 'type', 'tz', 'notes'];
+    const DIRECTORY_TYPES = ['HUB', 'CC', 'AIR', 'CPU', 'RR', 'MP', 'LOT'];
+    const DIRECTORY_ZONES = ['EST', 'CST', 'MST', 'PST', 'AKST', 'HST'];
+
+    let directoryBase = null;            // null until the shipped list has loaded
+    let directoryLoading = null;
+    let directoryUser = createEmptyDirectoryUser();
+    let directoryItems = [];             // shipped list + this driver's changes
+    let directoryKeys = new Set();       // every known SLIC and code
+    let dirTab = 'all';
+    let dirOpenId = null;
+    let locationForm = null;             // { id, lock, typed, fieldId, start } while the form is open
+
+    function createEmptyDirectoryUser() {
+      return { edits: {}, added: [], favorites: [] };
+    }
+
+    function cleanLocation(raw) {
+      const loc = {};
+      DIRECTORY_FIELDS.forEach(f => {
+        const text = String((raw && raw[f]) || '').trim().slice(0, 300);
+        loc[f] = f === 'notes' || f === 'phone' ? text : text.toUpperCase();
+      });
+      return loc;
+    }
+
+    // Accepts saved data or a backup file; anything malformed is dropped.
+    function sanitizeDirectoryUser(raw) {
+      const out = createEmptyDirectoryUser();
+      if (!raw || typeof raw !== 'object') return out;
+      if (raw.edits && typeof raw.edits === 'object') {
+        Object.keys(raw.edits).forEach(id => {
+          const loc = cleanLocation(raw.edits[id]);
+          if (/^[A-Z0-9]{1,12}$/.test(id) && (loc.slic || loc.code)) out.edits[id] = loc;
+        });
+      }
+      (Array.isArray(raw.added) ? raw.added : []).forEach(item => {
+        const loc = cleanLocation(item);
+        const id = String((item && item.id) || '');
+        if (!/^my_[a-z0-9_]+$/.test(id) || !(loc.slic || loc.code) || out.added.some(a => a.id === id)) return;
+        out.added.push({ id, ...loc });
+      });
+      out.favorites = [...new Set((Array.isArray(raw.favorites) ? raw.favorites : []).map(String))]
+        .filter(id => /^([A-Z0-9]{1,12}|my_[a-z0-9_]+)$/.test(id));
+      return out;
+    }
+
+    function hasDirectoryUserData(user = directoryUser) {
+      return Boolean(Object.keys(user.edits).length || user.added.length || user.favorites.length);
+    }
+
+    function loadDirectoryUser() {
+      try {
+        directoryUser = sanitizeDirectoryUser(JSON.parse(localStorage.getItem(DIRECTORY_KEY) || 'null'));
+      } catch (err) {
+        directoryUser = createEmptyDirectoryUser();
+      }
+      rebuildDirectory();
+    }
+
+    // Returns false when the device refused to store the change.
+    function saveDirectoryUser() {
+      let ok = true;
+      try {
+        localStorage.setItem(DIRECTORY_KEY, JSON.stringify(directoryUser));
+      } catch (err) {
+        ok = false;
+        showToast('Storage is full or blocked. Export JSON to keep this change.', 'error');
+      }
+      lastStateSaveStamp++;              // backup status: changed since the last export
+      if (linkedBackupFileHandle) syncStateToLinkedFile(false);
+      v3UpdateHeaderIcons();
+      rebuildDirectory();
+      return ok;
+    }
+
+    function directorySearchText(text) {
+      return String(text || '').toUpperCase().replace(/['’.]/g, '').replace(/[^A-Z0-9]+/g, ' ').trim();
+    }
+
+    function rebuildDirectory() {
+      const mine = new Set(directoryUser.added.map(a => a.slic).filter(Boolean));
+      const items = [];
+      (directoryBase || []).forEach(base => {
+        const edit = directoryUser.edits[base.slic];
+        // A location the driver added wins if a later app update ships the same SLIC.
+        if (!edit && mine.has(base.slic)) return;
+        items.push({ id: base.slic, ...(edit || base), edited: Boolean(edit), added: false });
+      });
+      directoryUser.added.forEach(a => items.push({ ...a, edited: false, added: true }));
+      items.forEach(it => {
+        it.find = directorySearchText([it.slic, it.code, it.name, it.address, it.city, it.state].join(' '));
+        it.tight = [it.name, it.city].map(t => directorySearchText(t).replace(/ /g, '')).join(' ');
+      });
+      items.sort((a, b) => (a.slic || a.code).localeCompare(b.slic || b.code, 'en', { numeric: false }));
+      directoryItems = items;
+      directoryKeys = new Set(items.flatMap(it => [it.slic, it.code]).filter(Boolean));
+    }
+
+    function loadDirectoryBase() {
+      if (directoryBase) return Promise.resolve(true);
+      if (!directoryLoading) {
+        directoryLoading = fetch(DIRECTORY_URL)
+          .then(res => { if (!res.ok) throw new Error(`HTTP ${res.status}`); return res.json(); })
+          .then(list => {
+            if (!Array.isArray(list) || !list.length) throw new Error('Empty directory');
+            directoryBase = list.map(cleanLocation);
+            rebuildDirectory();
+            return true;
+          })
+          .catch(err => { console.warn('Facility directory did not load:', err); return false; })
+          .finally(() => {
+            directoryLoading = null;
+            if (v3CurrentView === 'directory') renderDirectory();
+          });
+      }
+      return directoryLoading;
+    }
+
+    // ---------- Directory screen ----------
+    function openDirectory() {
+      loadDirectoryBase();
+      renderDirectory();
+    }
+
+    function searchDirectory(query) {
+      const q = directorySearchText(query);
+      const pool = dirTab === 'fav' ? directoryItems.filter(it => directoryUser.favorites.includes(it.id)) : directoryItems;
+      if (!q) return pool;
+      const words = q.split(' ');
+      const tight = q.replace(/ /g, '');
+      const rank = it => {
+        if (it.slic === tight || it.code === tight) return 0;
+        if (it.slic.startsWith(tight) || it.code.startsWith(tight)) return 1;
+        if (directorySearchText(it.name).startsWith(q) || directorySearchText(it.city).startsWith(q)) return 2;
+        if (` ${it.find}`.includes(` ${q}`)) return 3;
+        if (words.every(w => it.find.includes(w))) return 4;
+        if (tight.length >= 4 && it.tight.includes(tight)) return 5;
+        return -1;
+      };
+      return pool.map(it => ({ it, r: rank(it) })).filter(x => x.r >= 0).sort((a, b) => a.r - b.r).map(x => x.it);
+    }
+
+    function locationPlace(it) {
+      return [it.city, it.state].filter(Boolean).join(', ');
+    }
+
+    function locationTitle(it) {
+      return it.name || locationPlace(it) || it.code || it.slic;
+    }
+
+    function directoryRowHTML(it) {
+      const fav = directoryUser.favorites.includes(it.id);
+      const open = dirOpenId === it.id;
+      const id = escapeHtml(it.id);
+      const sub = [locationPlace(it), it.type].filter(Boolean).map(escapeHtml).join(' · ');
+      const tag = it.added ? 'Added' : it.edited ? 'Edited' : '';
+      return `
+        <div class="dir-item" data-dirid="${id}">
+          <div class="dir-row">
+            <button type="button" class="dir-open" data-diract="open" aria-expanded="${open}">
+              <span class="dir-ids"><span class="dir-slic">${escapeHtml(it.slic || it.code)}</span><span class="dir-code">${it.slic ? escapeHtml(it.code) : ''}</span></span>
+              <span>
+                <span class="dir-name">${escapeHtml(locationTitle(it))}</span>
+                <span class="dir-sub">${sub}${tag ? `${sub ? ' · ' : ''}<span class="dir-tag">${tag}</span>` : ''}</span>
+              </span>
+            </button>
+            <button type="button" class="dir-star" data-diract="star" aria-pressed="${fav}" aria-label="Favorite ${escapeHtml(locationTitle(it))}">${fav ? '★' : '☆'}</button>
+          </div>
+          ${open ? directoryDetailHTML(it) : ''}
+        </div>`;
+    }
+
+    function directoryDetailHTML(it) {
+      const place = [locationPlace(it), it.zip].filter(Boolean).join(' ');
+      const full = [it.address, place].filter(Boolean).join(', ');
+      const phones = it.phone.split(' / ').filter(Boolean).map(p => {
+        const digits = p.replace(/\D/g, '');
+        return digits.length >= 10 ? `<a href="tel:${digits.slice(0, 11)}">${escapeHtml(p)}</a>` : escapeHtml(p);
+      }).join(' ');
+      const rows = [
+        ['Address', full ? `${[it.address, place].filter(Boolean).map(escapeHtml).join('<br>')}<br><a href="https://maps.google.com/?q=${encodeURIComponent(full)}" target="_blank" rel="noopener">Open map</a>` : ''],
+        ['Phone', phones],
+        ['Time zone', escapeHtml(it.tz)],
+        ['Notes', escapeHtml(it.notes)]
+      ].filter(r => r[1]);
+      return `
+        <div class="dir-detail">
+          ${rows.length ? `<dl>${rows.map(r => `<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('')}</dl>` : '<p class="dir-hint">No details yet. Tap Edit to add them.</p>'}
+          <div class="dir-actions">
+            <button type="button" class="dir-btn dir-btn-main" data-diract="edit">Edit</button>
+            ${it.edited ? '<button type="button" class="dir-btn" data-diract="restore">Restore Original</button>' : ''}
+            ${it.added ? '<button type="button" class="dir-btn" data-diract="delete">Delete</button>' : ''}
+          </div>
+        </div>`;
+    }
+
+    function renderDirectory() {
+      const list = document.getElementById('dirList');
+      const empty = document.getElementById('dirEmpty');
+      const count = document.getElementById('dirCount');
+      const query = document.getElementById('dirSearch').value.trim();
+      document.getElementById('dirClearBtn').classList.toggle('hidden', !query);
+      document.getElementById('dirTabAll').setAttribute('aria-pressed', String(dirTab === 'all'));
+      document.getElementById('dirTabFav').setAttribute('aria-pressed', String(dirTab === 'fav'));
+
+      const found = searchDirectory(query);
+      list.innerHTML = found.map(directoryRowHTML).join('');
+      count.textContent = !directoryBase && directoryLoading ? 'Loading directory…'
+        : `${found.length.toLocaleString()} location${found.length === 1 ? '' : 's'}`;
+
+      let msg = '';
+      if (!directoryBase && !directoryLoading) {
+        msg = 'The directory didn’t load. Check your signal and try again.<br><button type="button" class="dir-btn dir-btn-main" data-dirempty="retry">Try Again</button>';
+      } else if (!found.length && directoryBase) {
+        if (query) {
+          msg = `No match for “${escapeHtml(query)}”${dirTab === 'fav' ? ' in your favorites' : ''}.<br>${dirTab === 'fav'
+            ? '<button type="button" class="dir-btn" data-dirempty="all">Search Full Directory</button>'
+            : '<button type="button" class="dir-btn dir-btn-main" data-dirempty="add">Add Location</button>'}`;
+        } else if (dirTab === 'fav') {
+          msg = 'No favorites yet. Tap the ☆ next to a location to keep it here.';
+        }
+      }
+      empty.innerHTML = msg;
+      empty.classList.toggle('hidden', !msg);
+    }
+
+    // Redraws one row so the page keeps its scroll position.
+    function refreshDirectoryRow(id) {
+      const row = document.querySelector(`#dirList [data-dirid="${CSS.escape(id)}"]`);
+      const it = directoryItems.find(x => x.id === id);
+      if (!row || !it) return;
+      const act = row.contains(document.activeElement) ? document.activeElement.dataset.diract : '';
+      row.outerHTML = directoryRowHTML(it);
+      if (act) {
+        const btn = document.querySelector(`#dirList [data-dirid="${CSS.escape(id)}"] [data-diract="${act}"]`);
+        if (btn) btn.focus({ preventScroll: true });
+      }
+    }
+
+    function setDirectoryTab(tab) {
+      dirTab = tab;
+      dirOpenId = null;
+      renderDirectory();
+      window.scrollTo({ top: 0 });
+    }
+
+    function handleDirectoryAction(action, id) {
+      const it = directoryItems.find(x => x.id === id);
+      if (!it) return;
+      if (action === 'open') {
+        const before = dirOpenId;
+        dirOpenId = before === id ? null : id;
+        if (before && before !== id) refreshDirectoryRow(before);
+        refreshDirectoryRow(id);
+      } else if (action === 'star') {
+        const on = !directoryUser.favorites.includes(id);
+        directoryUser.favorites = on ? [...directoryUser.favorites, id] : directoryUser.favorites.filter(f => f !== id);
+        saveDirectoryUser();
+        // On the Favorites tab the row stays until the list is next drawn, so a mis-tap is easy to undo.
+        refreshDirectoryRow(id);
+      } else if (action === 'edit') {
+        openLocationForm({ id });
+      } else if (action === 'restore') {
+        openConfirmModal('Restore Original?', `Your changes to ${locationTitle(it)} are removed from this device.`, () => {
+          delete directoryUser.edits[id];
+          if (saveDirectoryUser()) showToast('Original details restored.', 'success');
+          renderDirectory();
+        });
+      } else if (action === 'delete') {
+        openConfirmModal('Delete Location?', `${locationTitle(it)} is removed from your directory on this device.`, () => {
+          directoryUser.added = directoryUser.added.filter(a => a.id !== id);
+          directoryUser.favorites = directoryUser.favorites.filter(f => f !== id);
+          dirOpenId = null;
+          if (saveDirectoryUser()) showToast('Location deleted.', 'success');
+          renderDirectory();
+        });
+      }
+    }
+
+    document.getElementById('dirSearch').addEventListener('input', () => { dirOpenId = null; renderDirectory(); });
+    document.getElementById('dirSearch').addEventListener('keydown', e => { if (e.key === 'Enter') e.target.blur(); });
+    document.getElementById('directoryView').addEventListener('click', e => {
+      const btn = e.target.closest('button');
+      if (!btn) return;
+      if (btn.dataset.dirtab) setDirectoryTab(btn.dataset.dirtab);
+      else if (btn.dataset.diract) handleDirectoryAction(btn.dataset.diract, btn.closest('[data-dirid]').dataset.dirid);
+      else if (btn.id === 'dirClearBtn') {
+        const box = document.getElementById('dirSearch');
+        box.value = '';
+        dirOpenId = null;
+        renderDirectory();
+        box.focus();
+      } else if (btn.dataset.dirempty === 'retry') { loadDirectoryBase(); renderDirectory(); }
+      else if (btn.dataset.dirempty === 'all') setDirectoryTab('all');
+      else if (btn.dataset.dirempty === 'add') {
+        const typed = normalizeSlic(document.getElementById('dirSearch').value);
+        // Only something shaped like a SLIC or hub code is carried into the form.
+        openLocationForm(/^[A-Z0-9]{3,6}$/.test(typed) ? { suggest: typed } : {});
+      }
+    });
+
+    // ---------- Add / Edit Location form ----------
+    // Any number in it means a SLIC (some have letters too, like 07ES). Letters only is a hub code.
+    function guessLocationKey(value) {
+      return /\d/.test(value) ? 'slic' : 'code';
+    }
+
+    // opts: { id } edits a location, { typed, fieldId } locks what the driver typed in a SLIC field.
+    function openLocationForm(opts = {}) {
+      const item = opts.id ? directoryItems.find(x => x.id === opts.id) : null;
+      const values = cleanLocation(item);
+      if (opts.suggest) values[guessLocationKey(opts.suggest)] = opts.suggest;
+      const lock = opts.typed ? guessLocationKey(opts.typed) : '';
+      if (lock) values[lock] = opts.typed;
+      locationForm = { id: item ? item.id : null, lock, typed: opts.typed || '', opener: document.activeElement };
+      document.getElementById('dirSheetTitle').textContent = item ? 'Edit Location' : 'Add Location';
+      renderLocationForm(values);
+      locationForm.start = JSON.stringify(readLocationForm());
+      document.getElementById('dirScrim').classList.remove('hidden');
+      const sheet = document.getElementById('dirSheet');
+      sheet.classList.remove('hidden');
+      sheet.scrollTop = 0;
+      v3PushHistory();
+      const first = document.getElementById(lock ? 'locName' : 'locSlic');
+      if (first) first.focus({ preventScroll: true });
+    }
+
+    function renderLocationForm(v) {
+      const lock = locationForm.lock;
+      const field = (key, label, attrs = '', cls = '', wrap = '') => `
+        <div class="${wrap}">
+          <label for="loc${key[0].toUpperCase() + key.slice(1)}">${label}</label>
+          <input type="text" id="loc${key[0].toUpperCase() + key.slice(1)}" value="${escapeHtml(v[key])}" class="dir-field ${cls}" ${attrs} />
+        </div>`;
+      const select = (key, label, options) => {
+        const all = v[key] && !options.includes(v[key]) ? [...options, v[key]] : options;
+        return `
+        <div class="dir-half">
+          <label for="loc${key[0].toUpperCase() + key.slice(1)}">${label}</label>
+          <select id="loc${key[0].toUpperCase() + key.slice(1)}" class="dir-field">
+            <option value="">Not set</option>
+            ${all.map(o => `<option value="${escapeHtml(o)}" ${o === v[key] ? 'selected' : ''}>${escapeHtml(o)}</option>`).join('')}
+          </select>
+        </div>`;
+      };
+      const caps = 'autocapitalize="characters" autocorrect="off" spellcheck="false"';
+      document.getElementById('dirForm').innerHTML = `
+        ${field('slic', lock === 'slic' ? 'SLIC (locked)' : lock === 'code' ? 'SLIC (optional)' : 'SLIC', `maxlength="12" ${caps} ${lock === 'slic' ? 'readonly' : ''}`, 'dir-upper dir-mono', 'dir-half')}
+        ${field('code', lock === 'code' ? 'Code (locked)' : 'Code (optional)', `maxlength="12" ${caps} ${lock === 'code' ? 'readonly' : ''}`, 'dir-upper dir-mono', 'dir-half')}
+        ${lock ? `<button type="button" class="dir-swap" onclick="swapLocationKey()">${lock === 'slic' ? 'This is a hub code, not a SLIC' : 'This is a SLIC, not a hub code'}</button>` : ''}
+        ${field('name', 'Facility Name *', `maxlength="120" required ${caps}`, 'dir-upper')}
+        ${field('address', 'Address', `maxlength="160" ${caps}`, 'dir-upper')}
+        ${field('city', 'City', `maxlength="60" ${caps}`, 'dir-upper')}
+        ${field('state', 'State', `maxlength="2" ${caps}`, 'dir-upper', 'dir-half')}
+        ${field('zip', 'Zip', 'maxlength="10" inputmode="numeric"', '', 'dir-half')}
+        ${field('phone', 'Phone', 'maxlength="200" inputmode="tel"')}
+        ${select('type', 'Type', DIRECTORY_TYPES)}
+        ${select('tz', 'Time Zone', DIRECTORY_ZONES)}
+        <div>
+          <label for="locNotes">Notes</label>
+          <textarea id="locNotes" rows="2" maxlength="300" class="dir-field">${escapeHtml(v.notes)}</textarea>
+        </div>
+        <p id="locError" class="dir-error hidden" role="alert"></p>
+        <button type="submit" class="v3-btn-yellow">Save to My Directory</button>
+        <p class="dir-hint">Saved on this device only.</p>`;
+    }
+
+    function readLocationForm() {
+      const raw = {};
+      DIRECTORY_FIELDS.forEach(f => {
+        const el = document.getElementById('loc' + f[0].toUpperCase() + f.slice(1));
+        raw[f] = el ? el.value : '';
+      });
+      return cleanLocation(raw);
+    }
+
+    // Moves the locked value between SLIC and Code, keeping everything else typed so far.
+    function swapLocationKey() {
+      const v = readLocationForm();
+      const from = locationForm.lock;
+      const to = from === 'slic' ? 'code' : 'slic';
+      v[from] = v[to];
+      v[to] = locationForm.typed;
+      locationForm.lock = to;
+      renderLocationForm(v);
+      document.querySelector('#dirForm .dir-swap').focus();
+    }
+
+    function closeLocationForm(fromHistory) {
+      if (!locationForm) return;
+      const opener = locationForm.opener;
+      locationForm = null;
+      document.getElementById('dirSheet').classList.add('hidden');
+      document.getElementById('dirScrim').classList.add('hidden');
+      document.getElementById('dirForm').innerHTML = '';
+      if (fromHistory !== true) v3PopHistory();
+      if (opener && opener.isConnected && opener.tagName === 'BUTTON') opener.focus({ preventScroll: true });
+    }
+
+    function saveLocationForm(e) {
+      e.preventDefault();
+      if (!locationForm) return;
+      const v = readLocationForm();
+      const fail = (fieldId, msg) => {
+        const box = document.getElementById('locError');
+        box.textContent = msg;
+        box.classList.remove('hidden');
+        document.getElementById(fieldId).focus();
+      };
+      if (!v.slic && !v.code) return fail('locSlic', 'Enter a SLIC or a code.');
+      if (!v.name) return fail('locName', 'Enter the facility name.');
+      const same = v.slic && directoryItems.find(it => it.slic === v.slic && it.id !== locationForm.id);
+      if (same) return fail('locSlic', `SLIC ${v.slic} is already in the directory: ${locationTitle(same)}.`);
+
+      const id = locationForm.id;
+      if (id && id.startsWith('my_')) {
+        directoryUser.added = directoryUser.added.map(a => a.id === id ? { id, ...v } : a);
+      } else if (id) {
+        const base = (directoryBase || []).find(b => b.slic === id);
+        // Saving a location back to its shipped details is no longer an edit.
+        if (base && DIRECTORY_FIELDS.every(f => base[f] === v[f])) delete directoryUser.edits[id];
+        else directoryUser.edits[id] = v;
+      } else {
+        const newId = `my_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+        directoryUser.added.push({ id: newId, ...v });
+        if (v3CurrentView === 'directory') {
+          dirTab = 'all';
+          dirOpenId = newId;
+          document.getElementById('dirSearch').value = v.slic || v.code;
+        }
+      }
+      const ok = saveDirectoryUser();
+      refreshSlicNotes();
+      closeLocationForm();
+      if (v3CurrentView === 'directory') renderDirectory();
+      if (ok) showToast(`${v.name} saved to your directory.`, 'success');
+    }
+
+    // Tapping outside closes the form only when nothing would be lost.
+    document.getElementById('dirScrim').addEventListener('click', () => {
+      if (locationForm && JSON.stringify(readLocationForm()) === locationForm.start) closeLocationForm();
+    });
+    document.addEventListener('keydown', e => {
+      if (!locationForm) return;
+      if (e.key === 'Escape') { closeLocationForm(); return; }
+      if (e.key !== 'Tab') return;
+      const stops = [...document.querySelectorAll('#dirSheet button, #dirSheet input, #dirSheet select, #dirSheet textarea')];
+      const last = stops[stops.length - 1];
+      if (e.shiftKey && document.activeElement === stops[0]) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); stops[0].focus(); }
+    });
+
+    // ---------- "SLIC not found" note ----------
+    // Shown under any SLIC field the driver changes. It never blocks saving. Skip hides it
+    // for every SLIC field until the next Arrive; in Edit Entry, only for that edit.
+    const SLIC_FIELD_IDS = /^(loginHomeDomicile|trl(Cur|Dest)_.+|depDestSlic|arrSlic|editTrl(Cur|Dest)_\d+|editDestSlic|editArrivalSlic)$/;
+    const slicNoteTimers = {};
+    const slicNotes = new Map();         // field id -> unknown value being shown
+    let slicEditSkipped = false;
+
+    function isSlicPromptSkipped() {
+      try { return localStorage.getItem(SLIC_SKIP_KEY) === '1'; } catch (err) { return slicPromptSkipFallback; }
+    }
+
+    let slicPromptSkipFallback = false;  // used only when device storage is blocked
+    function setSlicPromptSkipped(on) {
+      slicPromptSkipFallback = on;
+      try {
+        if (on) localStorage.setItem(SLIC_SKIP_KEY, '1');
+        else localStorage.removeItem(SLIC_SKIP_KEY);
+      } catch (err) {
+        // Safe ignore; the choice lasts for this session
+      }
+    }
+
+    // False while the directory has not loaded, so drivers never get a wrong "not found".
+    function isUnknownSlic(value) {
+      return Boolean(directoryBase && value && !directoryKeys.has(value));
+    }
+
+    function removeSlicNote(fieldId) {
+      slicNotes.delete(fieldId);
+      const note = document.getElementById('slicNote_' + fieldId);
+      if (note) note.remove();
+    }
+
+    function checkSlicField(fieldId) {
+      const el = document.getElementById(fieldId);
+      // A field on a form that has since closed (offsetParent is null) gets no note.
+      const value = el && el.offsetParent ? normalizeSlic(el.value) : '';
+      const editing = fieldId.startsWith('edit');
+      if (!isUnknownSlic(value) || isSlicPromptSkipped() || (editing && slicEditSkipped)) {
+        removeSlicNote(fieldId);
+        return;
+      }
+      if (slicNotes.get(fieldId) === value && document.getElementById('slicNote_' + fieldId)) return;
+      removeSlicNote(fieldId);
+      slicNotes.set(fieldId, value);
+      const note = document.createElement('div');
+      note.id = 'slicNote_' + fieldId;
+      note.className = 'slic-note';
+      note.setAttribute('role', 'status');
+      note.innerHTML = `
+        <p><strong>${escapeHtml(value)}</strong> · SLIC not found in directory – Add this location?</p>
+        <div><button type="button" data-slicnote="add">Add Location</button><button type="button" data-slicnote="skip">Skip</button></div>`;
+      note.addEventListener('click', e => {
+        const btn = e.target.closest('[data-slicnote]');
+        if (!btn) return;
+        if (btn.dataset.slicnote === 'add') openLocationForm({ typed: value });
+        else skipSlicNotes(editing);
+      });
+      // Full width under the field's row, so it is readable next to narrow side-by-side fields.
+      const row = el.closest('.grid');
+      if (/^editTrl/.test(fieldId)) row.insertBefore(note, row.querySelector('.col-span-2.grid'));
+      else (row || el.parentElement).appendChild(note);
+    }
+
+    function skipSlicNotes(editing) {
+      if (editing) slicEditSkipped = true;
+      else setSlicPromptSkipped(true);
+      [...slicNotes.keys()].forEach(id => { if (!editing || id.startsWith('edit')) removeSlicNote(id); });
+    }
+
+    // After the directory or a trailer list changes: keeps notes that still apply, drops the rest.
+    function refreshSlicNotes() {
+      [...slicNotes.keys()].forEach(id => {
+        if (document.getElementById(id)) checkSlicField(id);
+        else slicNotes.delete(id);
+      });
+    }
+
+    function queueSlicCheck(fieldId, delay) {
+      clearTimeout(slicNoteTimers[fieldId]);
+      slicNoteTimers[fieldId] = setTimeout(() => {
+        delete slicNoteTimers[fieldId];
+        loadDirectoryBase().then(() => checkSlicField(fieldId));
+      }, delay);
+    }
+
+    document.addEventListener('input', e => {
+      const id = e.target.id || '';
+      if (!SLIC_FIELD_IDS.test(id)) return;
+      if (slicNotes.get(id) !== normalizeSlic(e.target.value)) removeSlicNote(id);
+      queueSlicCheck(id, 700);           // wait until the driver stops typing
+    });
+    document.addEventListener('change', e => {
+      const id = e.target.id || '';
+      // The short wait keeps the note from moving a Save button that is being tapped.
+      if (SLIC_FIELD_IDS.test(id)) queueSlicCheck(id, 300);
+    });
+
+    // ---------- Backup & restore ----------
+    function restoreDirectoryUser(incoming, mode) {
+      if (!incoming) return;             // backups made before Version 3.7 have no directory
+      if (mode === 'replace') {
+        directoryUser = incoming;
+      } else {
+        // Merge: what is already on this device wins.
+        directoryUser.edits = { ...incoming.edits, ...directoryUser.edits };
+        incoming.added.forEach(a => {
+          const known = directoryUser.added.some(b => b.id === a.id || (a.slic ? b.slic === a.slic : !b.slic && b.code === a.code));
+          if (!known) directoryUser.added.push(a);
+        });
+        const ids = new Set(directoryUser.added.map(a => a.id));
+        directoryUser.favorites = [...new Set([...directoryUser.favorites, ...incoming.favorites])]
+          .filter(id => !id.startsWith('my_') || ids.has(id));
+      }
+      saveDirectoryUser();
+    }
+
+    function describeDirectoryUser(user) {
+      const n = (count, one, many) => `${count} ${count === 1 ? one : many}`;
+      return [n(user.added.length, 'added', 'added'), n(Object.keys(user.edits).length, 'edited', 'edited'),
+        n(user.favorites.length, 'favorite', 'favorites')].join(', ');
     }
 
     // ---------- Driver Manual (Version 3.3) ----------
@@ -9840,8 +10562,9 @@
       el.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
     }
 
-    // ---------- Android back button closes overlays, and returns Home from the manual ----------
-    function v3AnyOverlayOpen() { return v3SheetOpen || v3DrawerOpen || v3DetailsOpen || v3SavePopOpen || v3CurrentView === 'manual'; }
+    // ---------- Android back button closes overlays, and returns Home from the manual & directory ----------
+    const V3_BACK_TO_HOME_VIEWS = ['manual', 'directory'];
+    function v3AnyOverlayOpen() { return v3SheetOpen || v3DrawerOpen || v3DetailsOpen || v3SavePopOpen || Boolean(locationForm) || V3_BACK_TO_HOME_VIEWS.includes(v3CurrentView); }
 
     function v3PushHistory() {
       if (v3HistoryPushed) return;
@@ -9858,8 +10581,14 @@
       if (v3IgnorePops > 0) { v3IgnorePops--; return; }
       if (!v3HistoryPushed) return;
       v3HistoryPushed = false;
-      if (v3CurrentView === 'manual') {
-        // Backup menu open over the manual: Back closes only the menu.
+      if (locationForm) {
+        // Back closes only the location form; the screen under it keeps everything typed.
+        closeLocationForm(true);
+        if (v3AnyOverlayOpen()) v3PushHistory();
+        return;
+      }
+      if (V3_BACK_TO_HOME_VIEWS.includes(v3CurrentView)) {
+        // Backup menu open over the page: Back closes only the menu.
         if (v3SavePopOpen) { v3CloseSavePopover(true); v3PushHistory(); }
         else switchView('home');
         return;
@@ -10078,7 +10807,8 @@
 
     // ---------- View changes & master render ----------
     function v3AfterViewChange(viewName) {
-      const leavingManual = v3CurrentView === 'manual' && viewName !== 'manual';
+      const backToHome = V3_BACK_TO_HOME_VIEWS.includes(viewName);
+      const leavingBackView = V3_BACK_TO_HOME_VIEWS.includes(v3CurrentView) && !backToHome;
       v3CurrentView = viewName;
       document.body.classList.toggle('v3-on-home', viewName === 'home');
       const menuBtn = document.getElementById('v3MenuBtn');
@@ -10087,7 +10817,7 @@
       if (title) {
         const formTitle = document.getElementById('formTitle');
         title.textContent = {
-          home: 'Feeder Daily Log', log: 'Daily Log', timeline: 'Timeline', pay: 'Daily Pay', manual: 'Driver Manual',
+          home: 'Feeder Daily Log', log: 'Daily Log', timeline: 'Timeline', pay: 'Daily Pay', directory: 'Facility Directory', manual: 'Driver Manual',
           form: formTitle ? formTitle.textContent : 'Feeder Daily Log'
         }[viewName] || 'Feeder Daily Log';
       }
@@ -10096,8 +10826,8 @@
         if (v3DetailsOpen) v3CloseDetails();
       }
       if (v3DrawerOpen) v3CloseDrawer();
-      if (viewName === 'manual') v3PushHistory();
-      else if (leavingManual) v3PopHistory();
+      if (backToHome) v3PushHistory();
+      else if (leavingBackView) v3PopHistory();
       v3Render();
     }
 
@@ -10171,6 +10901,11 @@
       } catch (e) {
         slicMemory = createDefaultSlicMemory();
       }
+
+      try {
+        loadDirectoryUser();
+        loadDirectoryBase();
+      } catch (e) {}
 
       try {
         requestBrowserPersistentStorage();

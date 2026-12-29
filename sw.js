@@ -1,9 +1,10 @@
 // Change CACHE_NAME with each release so old saved copies are removed.
-const CACHE_NAME = 'feeder-daily-log-v3.6.0';
+const CACHE_NAME = 'feeder-daily-log-v3.7.0';
 const ASSETS = [
   './',
   './index.html',
   './manifest.json',
+  './slic-directory.json',
   './icons/icon-192.png',
   './icons/icon-512.png'
 ];
