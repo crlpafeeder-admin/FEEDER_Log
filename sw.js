@@ -1,5 +1,6 @@
-// Change CACHE_NAME with each release so old saved copies are removed.
-const CACHE_NAME = 'feeder-daily-log-v3.8.1';
+// Change CACHE_NAME with each release so old saved copies are removed. It must end with the
+// APP_VERSION in index.html: the app's Check for Update reads the latest version from this line.
+const CACHE_NAME = 'feeder-daily-log-v3.9.0';
 const ASSETS = [
   './',
   './index.html',
