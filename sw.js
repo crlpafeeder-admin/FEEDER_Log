@@ -1,13 +1,14 @@
 // Change CACHE_NAME with each release so old saved copies are removed. It must end with the
 // APP_VERSION in index.html: the app's Check for Update reads the latest version from this line.
-const CACHE_NAME = 'feeder-daily-log-v3.9.1';
+const CACHE_NAME = 'feeder-daily-log-v3.95.0';
 const ASSETS = [
   './',
   './index.html',
   './manifest.json',
   './slic-directory.json',
   './icons/icon-192.png',
-  './icons/icon-512.png'
+  './icons/icon-512.png',
+  './vendor/jspdf.umd.min.js'
 ];
 // On a weak signal, open the saved copy instead of waiting longer than this.
 const NETWORK_WAIT_MS = 4000;

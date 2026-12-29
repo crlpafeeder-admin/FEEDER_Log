@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   =============================================================================
-  Feeder Daily Log — Version 3.9 (build 3.9.1+20261229.24)
+  Feeder Daily Log — Version 3.95 (build 3.95.0+20261229.27)
   Copyright 2026 Michael Pyles crlpa.feeder@gmail.com All Rights Reserved
 
   This software and its source code (HTML, CSS and JavaScript) are proprietary.
@@ -15,7 +15,7 @@
   <meta name="author" content="Michael Pyles" />
   <meta name="copyright" content="Copyright 2026 Michael Pyles crlpa.feeder@gmail.com All Rights Reserved" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Feeder Daily Log Version 3.9</title>
+  <title>Feeder Daily Log Version 3.95</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600;700;800&display=swap" rel="stylesheet">
   <script>
@@ -46,7 +46,7 @@
     };
   </script>
   <style>
-    /* Feeder Daily Log — Version 3.9 | Copyright 2026 Michael Pyles crlpa.feeder@gmail.com All Rights Reserved */
+    /* Feeder Daily Log — Version 3.95 | Copyright 2026 Michael Pyles crlpa.feeder@gmail.com All Rights Reserved */
     body {
       -webkit-tap-highlight-color: transparent;
       min-height: 100vh;
@@ -343,6 +343,61 @@
     .pfx-lookup th:nth-child(1) { width: 20%; } .pfx-lookup th:nth-child(3) { width: 25%; }
     #prefixView table { table-layout: fixed; }
 
+    /* ===================== Version 3.95 — Driver's Daily Log ===================== */
+    .dl-view h3 { font-size: 17px; font-weight: 900; color: #fff; }
+    .dl-card { background: var(--v3-card); border: 1px solid var(--v3-border); border-radius: 18px; padding: 16px; }
+    .dl-card > * + * { margin-top: 12px; }
+    .dl-nav { display: grid; grid-template-columns: 48px minmax(0, 1fr) 48px; gap: 8px; }
+    .dl-nav button { min-height: 48px; border-radius: 14px; background: var(--v3-card2); border: 1px solid #3A3A3F; font-weight: 900; }
+    .dl-view button:disabled { opacity: 0.4; }
+    .dl-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; }
+    .dl-day { font-size: 18px; font-weight: 900; }
+    .dl-chip { padding: 3px 10px; border-radius: 8px; font-size: 13px; font-weight: 800; background: #3A3A3F; color: #fff; }
+    .dl-chip-good { background: var(--v3-green); color: #111; } .dl-chip-warn { background: var(--v3-amber); color: #111; }
+    .dl-warn { padding: 12px 14px 12px 30px; list-style: disc; border-radius: 14px; background: #2A2310; border: 1px solid rgba(255,180,0,0.55); font-size: 14px; line-height: 1.45; font-weight: 600; color: #FFE2A0; }
+    .dl-warn li + li { margin-top: 6px; }
+    .dl-graph svg { display: block; width: 100%; height: auto; }
+    .dl-graph text { font: 700 11px 'JetBrains Mono', monospace; fill: rgba(255,255,255,0.8); }
+    .dl-totals { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 20px; }
+    .dl-totals > div { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+    .dl-totals dt { font-size: 13px; color: rgba(255,255,255,0.75); }
+    .dl-totals dd { font-family: 'JetBrains Mono', monospace; font-size: 16px; font-weight: 800; }
+    .dl-row { width: 100%; min-height: 64px; padding: 10px 14px; display: grid; grid-template-columns: 48px minmax(0, 1fr) auto; gap: 12px; text-align: left; align-items: start; }
+    .dl-row + .dl-row { border-top: 1px solid var(--v3-border); }
+    .dl-row:active { background: rgba(255,255,255,0.05); }
+    .dl-row-time, .dl-row-dur { font-family: 'JetBrains Mono', monospace; font-size: 14px; line-height: 1.5; font-weight: 700; color: rgba(255,255,255,0.75); }
+    .dl-row-dur { color: #fff; }
+    .dl-row-main > span { display: block; overflow-wrap: anywhere; }
+    .dl-row-status { font-size: 15px; font-weight: 900; } .dl-is-D { color: var(--v3-yellow); }
+    .dl-row-place { font-size: 14px; font-weight: 600; }
+    .dl-row-add { font-size: 14px; font-weight: 800; color: #FFC56B; text-decoration: underline; text-underline-offset: 3px; }
+    .dl-row-text { margin-top: 2px; font-size: 13px; line-height: 1.4; color: rgba(255,255,255,0.7); }
+    .dl-change { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 8px; font-size: 14px; color: rgba(255,255,255,0.8); }
+    .dl-change button { min-height: 44px; padding: 0 8px; font-weight: 800; color: var(--v3-yellow); }
+    .dl-facts { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px 14px; font-size: 14px; line-height: 1.45; }
+    .dl-facts dt { color: rgba(255,255,255,0.7); }
+    .dl-facts dd { font-weight: 700; text-align: right; overflow-wrap: anywhere; }
+    .dl-view label { display: block; font-size: 13px; font-weight: 700; color: rgba(255,255,255,0.75); }
+    .dl-fields > div + div { margin-top: 12px; } .dl-fields label { margin-bottom: 4px; }
+    .dl-hist { display: flex; align-items: center; justify-content: space-between; min-height: 48px; }
+    .dl-hist + .dl-hist { border-top: 1px solid var(--v3-border); }
+    .dl-hist .dir-field { width: 96px; min-height: 44px; margin: 4px 0; text-align: right; font-family: 'JetBrains Mono', monospace; }
+    .dl-hist-val { font-family: 'JetBrains Mono', monospace; font-weight: 800; }
+    .dl-preview { overflow-x: auto; border-radius: 10px; -webkit-overflow-scrolling: touch; }
+    .dl-preview svg { display: block; width: 100%; min-width: 860px; height: auto; }
+    .dl-preview:focus-visible { outline: 2px solid var(--v3-yellow); outline-offset: 2px; }
+    .dl-choices { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .dir-form fieldset legend { margin-bottom: 4px; font-size: 13px; font-weight: 700; color: rgba(255,255,255,0.75); }
+    .dir-form .dl-choices label { position: relative; margin: 0; }
+    .dl-choices input { position: absolute; inset: 0; opacity: 0; }
+    .dl-choices span { display: flex; align-items: center; justify-content: center; min-height: 48px; border-radius: 12px; border: 1px solid #3A3A3F; background: var(--v3-card2); font-size: 14px; font-weight: 800; color: #fff; }
+    .dl-choices input:checked + span { background: var(--v3-yellow); border-color: var(--v3-yellow); color: #111; }
+    .dl-choices input:focus-visible + span { outline: 2px solid #fff; outline-offset: 2px; }
+    .dl-pad { display: block; width: 100%; aspect-ratio: 4 / 1; border-radius: 12px; background: #fff; touch-action: none; cursor: crosshair; }
+    .dir-form a { color: var(--v3-yellow); text-decoration: underline; }
+    #dlSheetTitle { outline: none; }
+    .dl-view input, #dlSheet input { color-scheme: dark; }
+
     /* ===================== Version 3.9 — About & Support ===================== */
     .about-card { max-height: calc(100vh - 32px); max-height: calc(100dvh - 32px); overflow-y: auto; }
     #aboutUpdateStatus:empty { display: none; }
@@ -385,7 +440,7 @@
           FEEDER DAILY LOG
         </h1>
         <div class="text-sm font-mono font-extrabold tracking-[0.25em] text-feeder-gold">
-          VERSION <span data-app-version>3.9</span> · BUILD <span data-app-build-number>24</span>
+          VERSION <span data-app-version>3.95</span> · BUILD <span data-app-build-number>27</span>
         </div>
       </div>
 
@@ -529,8 +584,8 @@
             <path d="M100 6c30 20 60 28 92 30v76c0 56-40 92-92 112C48 204 8 168 8 112V36c32-2 62-10 92-30z" fill="#FFB400"/>
             <path d="M70 62h74l-8 26H98v20h32l-7 24H98v44H70z" fill="#FFFFFF"/>
           </svg>
-          <div class="v3-wm-version">FEEDER DAILY LOG · VERSION <span data-app-version>3.9</span></div>
-          <div class="v3-wm-build" data-app-build>3.9.1+20261229.24</div>
+          <div class="v3-wm-version">FEEDER DAILY LOG · VERSION <span data-app-version>3.95</span></div>
+          <div class="v3-wm-build" data-app-build>3.95.0+20261229.27</div>
         </div>
         <div id="v3UndoSlot" class="v3-undo-slot" aria-live="polite"></div>
       </div>
@@ -937,6 +992,10 @@
               class="text-xs font-extrabold px-3.5 py-2 rounded-xl bg-feeder-brown text-feeder-gold border border-feeder-gold/60 hover:bg-feeder-darkbrown transition shadow-sm">
               📄 Export Day as PDF
             </button>
+            <button type="button" onclick="openDriverLog(currentTimelineDate)"
+              class="text-xs font-extrabold px-3.5 py-2 rounded-xl bg-feeder-brown text-feeder-gold border border-feeder-gold/60 hover:bg-feeder-darkbrown transition shadow-sm">
+              🕛 Driver’s Daily Log
+            </button>
           </div>
         </div>
 
@@ -1024,6 +1083,58 @@
       <p class="dir-hint">Your edits, added locations and favorites stay on this device. Other drivers don't see them.</p>
     </section>
 
+    <!-- ==================== VERSION 3.95: DRIVER'S DAILY LOG (side menu, Timeline) ==================== -->
+    <section id="driverlogView" class="hidden dir-view dl-view" aria-label="Driver's Daily Log">
+      <p class="v3-warn"><strong>Personal copy, for your reference only.</strong> This is not an ELD record or an official record of duty status.</p>
+      <div class="dl-nav">
+        <button type="button" data-dlact="prev" aria-label="Previous day">◀</button>
+        <input type="date" id="dlDateInput" class="dir-field dir-mono" aria-label="Log date" />
+        <button type="button" id="dlNextBtn" data-dlact="next" aria-label="Next day">▶</button>
+      </div>
+      <div id="dlHeading" class="dl-heading" role="status"></div>
+      <div id="dlWarnings"></div>
+
+      <div class="dl-card">
+        <div id="dlGraph" class="dl-graph"></div>
+        <dl id="dlTotals" class="dl-totals"></dl>
+      </div>
+
+      <div class="dir-bar"><h3>Duty Status</h3><button type="button" class="dir-add" data-dlact="add">+ Sleeper or Correction</button></div>
+      <div id="dlRows" class="dir-list"></div>
+      <div id="dlChanges"></div>
+      <p class="dir-hint">Tap a line to add the city and state, or to correct it. Time outside your logged shifts is shown as off duty.</p>
+
+      <div class="dl-card">
+        <h3>Trip Details</h3>
+        <dl id="dlFacts" class="dl-facts"></dl>
+        <div id="dlFields" class="dl-fields"></div>
+      </div>
+
+      <div class="dl-card">
+        <h3>Hours Worked, Last 7 Days</h3>
+        <div id="dlHistory"></div>
+        <dl id="dlRecap" class="dl-facts"></dl>
+        <p class="dir-hint">Driving plus on duty. Fill in days you worked without this app. A 34-hour restart is not taken into account.</p>
+      </div>
+
+      <div class="dl-card">
+        <h3>My Details</h3>
+        <p id="dlProfile"></p>
+        <button type="button" id="dlProfileBtn" class="dir-btn w-full" data-dlact="profile">Add My Details</button>
+      </div>
+
+      <div class="dl-card">
+        <h3>Full Page Preview</h3>
+        <div id="dlPreview" class="dl-preview" tabindex="0" role="region" aria-label="Full page preview, scroll sideways"></div>
+        <p class="dir-hint">Swipe sideways to see the whole page. The PDF looks the same.</p>
+      </div>
+
+      <p id="dlSignHint" class="dir-hint"></p>
+      <button type="button" id="dlSignBtn" class="v3-btn-yellow" data-dlact="sign">Review &amp; Sign</button>
+      <button type="button" id="dlPdfBtn" class="v3-btn-outline" data-dlact="pdf">Download PDF</button>
+      <button type="button" id="dlUnsignBtn" class="dir-btn w-full hidden" data-dlact="unsign">Remove Signature</button>
+    </section>
+
     <!-- ==================== VERSION 3.8: TRAILER PREFIXES (side menu > Help) ==================== -->
     <section id="prefixView" class="hidden v3-manual dir-view" aria-label="Trailer Prefixes">
       <div class="dir-top">
@@ -1044,7 +1155,7 @@
     <section id="manualView" class="hidden v3-manual" aria-label="Driver Manual">
       <div class="v3-man-card v3-man-cover">
         <h2 id="manTop" class="v3-man-title" tabindex="-1">Driver Manual</h2>
-        <p class="v3-man-ver">Version <span data-app-version>3.9</span> · Build <span data-app-build>3.9.1+20261229.24</span></p>
+        <p class="v3-man-ver">Version <span data-app-version>3.95</span> · Build <span data-app-build>3.95.0+20261229.27</span></p>
         <p>Quick field reference for feeder drivers.</p>
         <p class="v3-man-flow">Log In → Pre-Trip → Depart → Arrive → Punch Out</p>
       </div>
@@ -1189,6 +1300,15 @@
         <p>If you enter a SLIC that isn’t in the directory, a note appears under the field. Tap <strong>Add Location</strong> to save it, or <strong>Skip</strong> to stop the notes until your next Arrive. You can always save your entry without adding the location.</p>
         <h4>Timeline</h4>
         <p>Visual day view with nodes, durations, mileage, and GPS trail. Copy summary or export the day as PDF.</p>
+        <h4>Driver’s Daily Log (24-hour graph)</h4>
+        <p>Open it from the menu or the Timeline. It turns your entries into a paper-style log for one day, midnight to midnight, so an overnight shift is split between two days. <strong>It is a personal copy for reference only, not an ELD record or an official log.</strong></p>
+        <ul>
+          <li><strong>Driving</strong> — Depart to Arrive, including traffic, weather, and accident/detour delays on the road.</li>
+          <li><strong>On duty</strong> — Everything else you are paid for, including paid breaks, pit stops, repairs, and hub holds.</li>
+          <li><strong>Off duty</strong> — Unpaid meals and all time outside your shifts.</li>
+        </ul>
+        <p>Tap a line to add the city and state or correct it. Use <strong>+ Sleeper or Correction</strong> to change any time range. Facility stops fill in from the directory; stops on the road need a place from you.</p>
+        <p>Tap <strong>Review &amp; Sign</strong> once the day is over or you have punched out. If anything on that day changes later, the log shows as not signed until you sign it again. <strong>Download PDF</strong> works with or without a signature.</p>
         <h4>Pay</h4>
         <p>Set your hourly rate once. The app applies overtime (1.5× after 8 h on 5×8 or 10 h on 4×10), double time on holidays and the 7th consecutive day, holiday pay, and the equipment premium: the doubles or triples amount you entered. A premium covers the entire shift. The two do not stack; if you pull both in one shift, triples applies. Each workday keeps the premium rates it was logged with, so a rate change applies from your next login. To correct one day, edit its Login entry. Switch dates to see daily or weekly totals.</p>
       </article>
@@ -1244,7 +1364,7 @@
           <li><strong>Check for Update</strong> — Looks for a newer version. If there is one, tap <strong>Update Now</strong> to reload the app. If you use a linked backup file, link it again afterwards with Sync File.</li>
           <li><strong>Email and support</strong> — Send a message, or buy the developer a cup of coffee with PayPal or Venmo.</li>
         </ul>
-        <p><strong>Feeder Daily Log Version <span data-app-version>3.9</span></strong><br>Build <span class="v3-man-mono" data-app-build>3.9.1+20261229.24</span><br>&copy; 2026 Michael Pyles · <a href="mailto:crlpa.feeder@gmail.com">crlpa.feeder@gmail.com</a> · All Rights Reserved</p>
+        <p><strong>Feeder Daily Log Version <span data-app-version>3.95</span></strong><br>Build <span class="v3-man-mono" data-app-build>3.95.0+20261229.27</span><br>&copy; 2026 Michael Pyles · <a href="mailto:crlpa.feeder@gmail.com">crlpa.feeder@gmail.com</a> · All Rights Reserved</p>
       </article>
 
       <p class="v3-man-tip">This manual covers normal day-to-day use. The app enforces the correct sequence so you cannot log out-of-order actions, which keeps your records clean for payroll and audits.</p>
@@ -1300,6 +1420,10 @@
         <span class="v3-di-icon">⏱</span><span class="v3-di-label">View Timeline</span>
         <span id="v3DrawerMiles" class="v3-di-badge v3-di-badge-green">0 mi</span>
       </button>
+      <button type="button" class="v3-drawer-item" data-v3nav="driverlog" onclick="v3Nav('driverlog')">
+        <span class="v3-di-icon" aria-hidden="true">✎</span><span class="v3-di-label">Driver’s Daily Log</span>
+        <span class="v3-di-badge">24 hr</span>
+      </button>
       <button type="button" class="v3-drawer-item" data-v3nav="pay" onclick="v3Nav('pay')">
         <span class="v3-di-icon">$</span><span class="v3-di-label">Daily Pay Calculation</span>
         <span id="homePayBadge" class="v3-di-badge v3-di-badge-green">Set Hourly Rate</span>
@@ -1342,7 +1466,7 @@
       <button type="button" class="v3-drawer-item" onclick="openAboutCard()">
         <span class="v3-di-icon" aria-hidden="true"><svg class="w-5 h-5 mx-auto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.5v.01"/></svg></span><span class="v3-di-label">About &amp; Support</span>
       </button>
-      <div class="v3-drawer-about">Version <span data-app-version>3.9</span> · Build <span data-app-build-number>24</span></div>
+      <div class="v3-drawer-about">Version <span data-app-version>3.95</span> · Build <span data-app-build-number>27</span></div>
     </div>
   </nav>
 
@@ -1352,8 +1476,8 @@
     <div class="v3-modal-card about-card">
       <div class="text-center">
         <h3 id="aboutTitle" tabindex="-1" class="text-xl font-black text-[#FFB400]">About &amp; Support</h3>
-        <div class="text-[15px] font-bold text-white mt-1">Feeder Daily Log · Version <span data-app-version>3.9</span></div>
-        <button type="button" onclick="copyAppBuild()" title="Tap to copy the build number" class="min-h-[36px] px-2 font-mono text-[12px] text-white/65 hover:text-[#FFB400]">Build <span data-app-build>3.9.1+20261229.24</span> ⧉</button>
+        <div class="text-[15px] font-bold text-white mt-1">Feeder Daily Log · Version <span data-app-version>3.95</span></div>
+        <button type="button" onclick="copyAppBuild()" title="Tap to copy the build number" class="min-h-[36px] px-2 font-mono text-[12px] text-white/65 hover:text-[#FFB400]">Build <span data-app-build>3.95.0+20261229.27</span> ⧉</button>
       </div>
 
       <dl class="about-times">
@@ -1391,6 +1515,16 @@
       <button type="button" onclick="closeAboutCard()" class="v3-btn-outline v3-btn-small shrink-0">Close</button>
       <div class="text-center text-[11px] text-white/60">&copy; Copyright 2026 Michael Pyles · All Rights Reserved</div>
     </div>
+  </div>
+
+  <!-- ==================== VERSION 3.95: DRIVER'S DAILY LOG SHEET ==================== -->
+  <div id="dlScrim" class="dir-scrim hidden"></div>
+  <div id="dlSheet" class="dir-sheet hidden" role="dialog" aria-modal="true" aria-labelledby="dlSheetTitle">
+    <div class="dir-sheet-head">
+      <h2 id="dlSheetTitle" tabindex="-1"></h2>
+      <button type="button" class="v3-icon-btn" data-dlact="close" aria-label="Close">✕</button>
+    </div>
+    <form id="dlForm" class="dir-form"></form>
   </div>
 
   <!-- ==================== VERSION 3.7: ADD / EDIT LOCATION ==================== -->
@@ -1619,18 +1753,18 @@
 
   <script>
     // =========================================================================
-    // Feeder Daily Log — Version 3.9
+    // Feeder Daily Log — Version 3.95
     // Copyright 2026 Michael Pyles crlpa.feeder@gmail.com All Rights Reserved
     // =========================================================================
 
     // ---------- App version & build number (bump these two lines each release) ----------
     // CACHE_NAME in sw.js must end with the same APP_VERSION: Check for Update compares the two.
     // Build = release date (YYYYMMDD) + production release count. 3.0 was release 13.
-    const APP_VERSION = '3.9.1';
-    const APP_BUILD = '20261229.24';
-    const APP_VERSION_SHORT = APP_VERSION.split('.').slice(0, 2).join('.');   // "3.9"
-    const APP_BUILD_FULL = `${APP_VERSION}+${APP_BUILD}`;                     // "3.9.1+20261229.24"
-    const APP_BUILD_NUMBER = APP_BUILD.split('.').pop();                       // "24"
+    const APP_VERSION = '3.95.0';
+    const APP_BUILD = '20261229.27';
+    const APP_VERSION_SHORT = APP_VERSION.split('.').slice(0, 2).join('.');   // "3.95"
+    const APP_BUILD_FULL = `${APP_VERSION}+${APP_BUILD}`;                     // "3.95.0+20261229.27"
+    const APP_BUILD_NUMBER = APP_BUILD.split('.').pop();                       // "27"
 
     // Fills every on-screen version label (watermark, side menu, About & Support, intro splash, tab title).
     function applyAppVersionLabels() {
@@ -1759,7 +1893,10 @@
         dailyRecords: {},
         trips: [],
         activeTrip: null,
-        activeTask: null
+        activeTask: null,
+        // Version 3.95: what the driver adds to the Driver's Daily Log, by calendar date
+        driverProfile: {},
+        driverLogs: {}
       };
     }
 
@@ -2018,7 +2155,9 @@
           dailyRecords: appState.dailyRecords,
           trips: appState.trips,
           activeTrip: appState.activeTrip,
-          activeTask: appState.activeTask
+          activeTask: appState.activeTask,
+          driverProfile: appState.driverProfile,
+          driverLogs: appState.driverLogs
         }
       };
     }
@@ -2206,6 +2345,8 @@
       base.autoBackupOnPunchOut = typeof raw.autoBackupOnPunchOut === 'boolean' ? raw.autoBackupOnPunchOut : true;
 
       sanitizeV2State(raw, base);
+      base.driverProfile = sanitizeDriverProfile(raw.driverProfile);
+      base.driverLogs = sanitizeDriverLogs(raw.driverLogs);
       refreshPremiumLabels(base);
       return base;
     }
@@ -2731,6 +2872,7 @@
       const manual = document.getElementById('manualView');
       const directory = document.getElementById('directoryView');
       const prefixes = document.getElementById('prefixView');
+      const driverlog = document.getElementById('driverlogView');
       const navPay = document.getElementById('navPayBtn');
       const navActions = document.getElementById('navActionsBtn');
       const navLog = document.getElementById('navLogBtn');
@@ -2748,6 +2890,7 @@
       if (manual) manual.classList.add('hidden');
       directory.classList.add('hidden');
       prefixes.classList.add('hidden');
+      driverlog.classList.add('hidden');
 
       if (navPay) navPay.className = inactiveTabClass;
       navActions.className = inactiveTabClass;
@@ -2797,6 +2940,9 @@
       } else if (viewName === 'prefixes') {
         if (subNav) subNav.classList.add('hidden');
         prefixes.classList.remove('hidden');
+      } else if (viewName === 'driverlog') {
+        if (subNav) subNav.classList.add('hidden');
+        driverlog.classList.remove('hidden');
       }
       v3AfterViewChange(viewName);
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -7796,6 +7942,7 @@
       if (payView && !payView.classList.contains('hidden') && currentPayDate) {
         renderDailyPay(currentPayDate);
       }
+      if (v3CurrentView === 'driverlog') renderDriverLog();
       showToast(changes.length > 0 ? 'Entry updated!' : 'Additional information added!', 'success');
     }
 
@@ -9406,6 +9553,11 @@
       Object.keys(backup.dailyRecords || {}).forEach(id => {
         if (!appState.dailyRecords[id]) appState.dailyRecords[id] = JSON.parse(JSON.stringify(backup.dailyRecords[id]));
       });
+      // Driver's Daily Log: what is already on this device wins.
+      Object.keys(backup.driverLogs || {}).forEach(date => {
+        if (!appState.driverLogs[date]) appState.driverLogs[date] = JSON.parse(JSON.stringify(backup.driverLogs[date]));
+      });
+      if (!appState.driverProfile.lastName && backup.driverProfile) appState.driverProfile = { ...backup.driverProfile };
       refreshPremiumLabels(appState);
     }
 
@@ -10016,7 +10168,7 @@
         if (linkedBackupFileHandle && v3FileSyncedAt) sync.textContent = `✓ ${getLocalTimeStr(new Date(v3FileSyncedAt)).slice(0, 5)}`;
         else sync.textContent = typeof window.showSaveFilePicker === 'function' ? 'Not linked' : 'Not supported here';
       }
-      const activeKey = { home: 'home', log: 'log', timeline: 'timeline', pay: 'pay', directory: 'directory', prefixes: 'prefixes', manual: 'manual' }[v3CurrentView] || '';
+      const activeKey = { home: 'home', log: 'log', timeline: 'timeline', pay: 'pay', directory: 'directory', prefixes: 'prefixes', driverlog: 'driverlog', manual: 'manual' }[v3CurrentView] || '';
       document.querySelectorAll('[data-v3nav]').forEach(b => b.classList.toggle('v3-active', b.dataset.v3nav === activeKey));
     }
 
@@ -10066,6 +10218,7 @@
         switchView(target);
         if (target === 'directory') openDirectory();
         if (target === 'prefixes') openTrailerPrefixes();
+        if (target === 'driverlog') renderDriverLog(getDefaultShiftDate());
         return;
       }
       v3CloseDrawer();
@@ -10809,6 +10962,1035 @@
     });
 
     // =========================================================================
+    // VERSION 3.95 — DRIVER'S DAILY LOG (24-hour graph, personal copy)
+    // One calendar day, midnight to midnight, worked out from the saved log entries. Unlike the
+    // Timeline and Pay pages, a shift that runs past midnight is split between two days here.
+    // For the driver's own reference: it is not an ELD record or an official record of duty status.
+    //
+    // Only what the driver adds is stored (appState.driverLogs[date]): places, remarks, status
+    // corrections, form details and the signature. Everything else is recalculated, and a
+    // signature only counts while the log still matches what was signed.
+    // =========================================================================
+    const DL_DAY = 1440;
+    const DL_STATUS = {
+      OFF: { label: 'Off Duty', short: 'OFF', form: '1. OFF DUTY' },
+      SB: { label: 'Sleeper Berth', short: 'SB', form: '2. SLEEPER' },
+      D: { label: 'Driving', short: 'D', form: '3. DRIVING' },
+      ON: { label: 'On Duty', short: 'ON', form: '4. ON DUTY' }
+    };
+    const DL_KEYS = Object.keys(DL_STATUS);
+    // En-route delays spent at the wheel. Any other delay is on duty, not driving.
+    const DL_DRIVING_DELAYS = ['Traffic', 'Weather', 'Accident/Detour'];
+    const DL_CYCLES = { '70': { hours: 70, days: 7, label: '70 hours / 8 days' }, '60': { hours: 60, days: 6, label: '60 hours / 7 days' } };
+    const DL_PROFILE_FIELDS = { firstName: 40, lastName: 40, employeeNumber: 20, carrier: 80, address: 160 };
+    const DL_SIG_W = 600;
+    const DL_SIG_H = 150;
+    const DL_DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+
+    let dlDate = '';
+    let dlModel = null;                  // the day on screen
+    let dlSheet = null;                  // { kind, opener, ... } while the bottom sheet is open
+    let dlShiftCache = { logsRef: null, length: -1, stamp: -1, shifts: [] };
+
+    // ---------- Saved data ----------
+    function dlText(value, max) {
+      return typeof value === 'string' ? value.replace(/\s+/g, ' ').trim().slice(0, max) : '';
+    }
+
+    function sanitizeDriverProfile(raw) {
+      const src = raw && typeof raw === 'object' ? raw : {};
+      const out = { cycle: DL_CYCLES[src.cycle] ? String(src.cycle) : '70' };
+      Object.keys(DL_PROFILE_FIELDS).forEach(f => { out[f] = dlText(src[f], DL_PROFILE_FIELDS[f]); });
+      return out;
+    }
+
+    function sanitizeDriverLogs(raw) {
+      const out = {};
+      if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return out;
+      const isMinute = v => Number.isInteger(v) && v >= 0 && v <= DL_DAY;
+      const textMap = (src, max) => {
+        const map = {};
+        if (src && typeof src === 'object') Object.keys(src).forEach(k => { if (typeof src[k] === 'string') map[k] = dlText(src[k], max); });
+        return map;
+      };
+      Object.keys(raw).forEach(date => {
+        const r = raw[date];
+        if (!DL_DATE_RE.test(date) || !r || typeof r !== 'object') return;
+        const rec = {
+          places: textMap(r.places, 60),
+          notes: textMap(r.notes, 80),
+          changes: (Array.isArray(r.changes) ? r.changes : [])
+            .filter(c => c && DL_STATUS[c.status] && isMinute(c.from) && isMinute(c.to) && c.to > c.from)
+            .map(c => ({ id: String(c.id || newV2Id('chg')), from: c.from, to: c.to, status: c.status, place: dlText(c.place, 60), note: dlText(c.note, 80) })),
+          miles: Number.isFinite(r.miles) && r.miles >= 0 ? r.miles : null,
+          hours: isMinute(r.hours) ? r.hours : null,
+          coDriver: dlText(r.coDriver, 60),
+          shipping: dlText(r.shipping, 120),
+          signed: null
+        };
+        const s = r.signed;
+        if (s && typeof s === 'object' && typeof s.fp === 'string' && Array.isArray(s.strokes)) {
+          const strokes = s.strokes.slice(0, 200)
+            .filter(p => Array.isArray(p) && p.length >= 2 && p.length <= 4000 && p.length % 2 === 0 && p.every(Number.isFinite));
+          if (strokes.length) rec.signed = { at: String(s.at || ''), fp: s.fp, strokes, profile: sanitizeDriverProfile(s.profile) };
+        }
+        out[date] = rec;
+      });
+      return out;
+    }
+
+    // Read-only unless create is true, so looking at a day never adds an empty record.
+    function dlRecord(date, create) {
+      const rec = appState.driverLogs[date] || {
+        places: {}, notes: {}, changes: [], miles: null, hours: null, coDriver: '', shipping: '', signed: null
+      };
+      if (create) appState.driverLogs[date] = rec;
+      return rec;
+    }
+
+    // ---------- Times ----------
+    // Wall-clock minutes from midnight of `day`. Clock-change days still add up to 24 hours.
+    function dlMinute(date, time, day) {
+      const utc = d => { const [y, m, dd] = d.split('-').map(Number); return Date.UTC(y, m - 1, dd); };
+      return Math.round((utc(date) - utc(day)) / 86400000) * DL_DAY + Math.floor(parseTimeToSeconds(time) / 60);
+    }
+
+    function dlShiftDay(date, n) {
+      const [y, m, d] = date.split('-').map(Number);
+      return new Date(Date.UTC(y, m - 1, d + n)).toISOString().slice(0, 10);
+    }
+
+    function dlClock(min) {
+      return `${String(Math.floor(min / 60)).padStart(2, '0')}:${String(min % 60).padStart(2, '0')}`;
+    }
+
+    function dlHours(min) {
+      return `${Math.floor(min / 60)}:${String(min % 60).padStart(2, '0')}`;
+    }
+
+    // Accepts 8, 8.5 or 8:30. Returns minutes, null when blank, NaN when it can't be read.
+    function dlParseHours(text) {
+      const t = String(text || '').trim();
+      if (!t) return null;
+      const hm = t.match(/^(\d{1,2}):([0-5]\d)$/);
+      const min = hm ? Number(hm[1]) * 60 + Number(hm[2]) : /^\d{1,2}(\.\d+)?$/.test(t) ? Math.round(Number(t) * 60) : NaN;
+      return min <= DL_DAY ? min : NaN;
+    }
+
+    // ---------- Shifts -> duty status ----------
+    function dlShifts() {
+      const logs = appState.logs || [];
+      const c = dlShiftCache;
+      if (c.logsRef === logs && c.length === logs.length && c.stamp === lastStateSaveStamp) return c.shifts;
+      const groups = {};
+      logs.forEach(l => {
+        if (!DL_DATE_RE.test(l.date)) return;
+        const key = l.dailyId ? `id:${l.dailyId}` : `date:${l.date}`;
+        (groups[key] = groups[key] || []).push(l);
+      });
+      const shifts = Object.values(groups).map(list => {
+        const sorted = sortLogsChrono(list);
+        const start = getPayStartRef(sorted) || sorted[0];
+        return { logs: sorted, start, first: start.date < sorted[0].date ? start.date : sorted[0].date, last: sorted[sorted.length - 1].date };
+      }).sort((a, b) => `${a.start.date} ${a.start.time}`.localeCompare(`${b.start.date} ${b.start.time}`));
+      dlShiftCache = { logsRef: logs, length: logs.length, stamp: lastStateSaveStamp, shifts };
+      return shifts;
+    }
+
+    function dlIsShiftLive(shift) {
+      return isShiftLiveForDate(shift.logs, getEntryShiftDate(shift.logs[0]));
+    }
+
+    function dlEntryText(l, isEnd) {
+      if (isEnd) return '';
+      const base = stripTaskPhase(l.reason || '');
+      switch (l.actionType) {
+        case 'LOGIN_SW': return 'Start work';
+        case 'PRE_TRIP': return 'Pre-trip';
+        case 'DEPART': return `${l.tripNumber ? `Leg ${l.tripNumber}` : 'Depart'}${l.destSlic ? ` to ${l.destSlic}` : ''}`;
+        case 'ARRIVE': return 'Arrive';
+        case 'DELAY': return `${base || 'Other'} delay`;
+        case 'PIT_STOP': return 'Restroom stop';
+        case 'NON_DRIVING': return base === 'Break' ? 'Paid break' : base === 'Shift' ? 'Yard shift' : base === 'Other' || !base ? 'Non-driving work' : base;
+        case 'UNPAID_TIME': return 'Meal';
+        case 'TRACTOR_POST_TRIP': return 'Post-trip';
+        case 'PUNCH_OUT_EW': return 'Off duty';
+        default: return '';
+      }
+    }
+
+    // One shift as duty status pieces, in minutes from midnight of `day`.
+    function dlShiftPieces(shift, day, nowMin) {
+      const { logs, start } = shift;
+      const live = dlIsShiftLive(shift);
+      const startMin = dlMinute(start.date, start.time, day);
+      const minuteOf = l => Math.max(startMin, dlMinute(l.date, l.time, day));
+      const login = logs.find(l => l.actionType === 'LOGIN_SW');
+      const pieces = [];
+      const legs = [];
+      let leg = null;
+      let slic = (login && login.homeDomicile) || '';
+      let carry = [];                       // remarks of entries that took less than a minute
+      let unclosedAt = null;
+
+      logs.forEach((l, i) => {
+        const type = l.actionType;
+        const isEnd = isTaskEndEntry(l);
+        const from = i === 0 || l === start.loginEntry ? startMin : minuteOf(l);
+        const next = logs[i + 1];
+        let to = next ? minuteOf(next) : live ? Math.max(from, nowMin) : from;
+        let status = 'ON';
+
+        if (type === 'DEPART') {
+          if (!slic) slic = ((l.equipment && l.equipment.trailers) || []).map(t => t && t.currentSlic).find(Boolean) || l.homeDomicile || '';
+          leg = { depart: l, arrive: null, from, to: from, drive: 0, today: 0 };
+          legs.push(leg);
+          status = 'D';
+        } else if (type === 'RESUME_TRIP') status = 'D';
+        else if (type === 'PUNCH_OUT_EW') { status = 'OFF'; to = Infinity; }
+        else if (type === 'UNPAID_TIME' && !isEnd) status = 'OFF';
+        else if (leg && type !== 'ARRIVE' && isEnd) status = 'D';
+        else if (leg && type === 'DELAY' && DL_DRIVING_DELAYS.includes(stripTaskPhase(l.reason || ''))) status = 'D';
+
+        const onRoad = Boolean(leg) && type !== 'DEPART' && type !== 'ARRIVE';
+        if (type === 'ARRIVE') {
+          if (leg) { leg.arrive = l; leg.to = from; }
+          slic = l.arrivalSlic || '';
+        }
+        const text = dlEntryText(l, isEnd);
+        const piece = { from, to, status, entry: l, slic: onRoad ? '' : slic, texts: text ? [...carry, text] : carry, stopId: l.taskStartEntryId || '' };
+        if (to > from) { pieces.push(piece); carry = []; } else carry = piece.texts;
+        if (leg && status === 'D' && to > from) {
+          leg.drive += to - from;
+          leg.today += Math.max(0, Math.min(to, DL_DAY) - Math.max(from, 0));
+        }
+        if (type === 'ARRIVE' || type === 'PUNCH_OUT_EW') leg = null;
+
+        // The shift stops here with no Punch Out: nothing is known after the last entry.
+        if (!next && !live && type !== 'PUNCH_OUT_EW') {
+          unclosedAt = from;
+          pieces.push({ from, to: Infinity, status: 'OFF', entry: l, slic: piece.slic, texts: [...carry, 'No Punch Out logged'], stopId: '' });
+        }
+      });
+      return { pieces, legs, live, unclosedAt, startMin };
+    }
+
+    function dlFacilityPlace(slic) {
+      const key = normalizeSlic(slic);
+      if (!key) return '';
+      const it = directoryItems.find(x => x.slic === key) || directoryItems.find(x => x.code === key);
+      return (it && locationPlace(it)) || `SLIC ${key}`;
+    }
+
+    // Duty status for one day: { rows, totals, limit, shifts }. limit < 1440 while the day is still running.
+    function dlBuildDay(day) {
+      const today = getLocalDateStr();
+      const nowMin = dlMinute(today, getLocalTimeStr(), day);
+      const rec = dlRecord(day);
+      const near = dlShifts().filter(s => (s.last >= dlShiftDay(day, -2) && s.first <= day) || (s.first <= day && dlIsShiftLive(s)));
+      const shifts = near.map(s => ({ ...dlShiftPieces(s, day, nowMin), logs: s.logs }));
+      const running = shifts.some(s => s.live && s.startMin < DL_DAY);
+      const limit = day > today ? 0 : running ? Math.max(0, Math.min(DL_DAY, nowMin)) : DL_DAY;
+
+      const cells = new Array(limit).fill(null);
+      const paint = p => { for (let m = Math.max(0, p.from); m < Math.min(limit, p.to); m++) cells[m] = p; };
+      shifts.forEach(s => s.pieces.forEach(paint));
+      rec.changes.forEach(paint);
+
+      const placeOf = p => {
+        if (!p) return { place: '', source: '' };
+        if (!p.entry) return { place: p.place, source: p.place };
+        const typed = rec.places[p.entry.id] || (p.stopId && rec.places[p.stopId]) || '';
+        if (typed) return { place: typed, source: typed };
+        return { place: dlFacilityPlace(p.slic), source: p.slic ? `SLIC ${p.slic}` : '' };
+      };
+
+      const rows = [];
+      const totals = { OFF: 0, SB: 0, D: 0, ON: 0 };
+      cells.forEach((p, m) => {
+        const status = p ? p.status : 'OFF';
+        totals[status]++;
+        let row = rows[rows.length - 1];
+        if (!row || row.status !== status) {
+          const { place, source } = placeOf(p);
+          row = {
+            from: m, to: m + 1, status, piece: p, place, source, texts: [],
+            key: p && p.entry ? p.entry.id : '', change: p && !p.entry ? p : null,
+            // Nothing changed at midnight, so no place is needed for a status carried into the day.
+            carried: m === 0 && (!p || (p.entry ? p.from < 0 : !p.place))
+          };
+          rows.push(row);
+        }
+        row.to = m + 1;
+        if (p && p !== row.last) {
+          (p.entry ? p.texts : [p.note]).forEach(t => { if (t && !row.texts.includes(t)) row.texts.push(t); });
+          row.last = p;
+        }
+      });
+      rows.forEach(r => {
+        r.autoText = r.carried && r.status === 'OFF' && !r.change ? '' : r.texts.join(', ') || (r.carried || r.status !== 'D' ? '' : 'Resume driving');
+        r.text = !r.change && r.key && rec.notes[r.key] !== undefined ? rec.notes[r.key] : r.autoText;
+        r.needsPlace = !r.carried && !r.place;
+      });
+      return { rows, totals, limit, running, shifts, worked: totals.D + totals.ON };
+    }
+
+    // On-duty minutes for a past day: worked out from the log, else what the driver typed.
+    function dlWorkedMinutes(day, firstLogged) {
+      const worked = dlBuildDay(day).worked;
+      if (worked > 0) return { min: worked, fromLog: true };
+      const typed = dlRecord(day).hours;
+      return { min: typed !== null ? typed : firstLogged && day >= firstLogged ? 0 : null, fromLog: false };
+    }
+
+    function dlInspection(entries) {
+      const defects = [];
+      let checked = false;
+      const certs = entries.flatMap(l => getEntryCertRows(l).filter(c => c.result).map(c => ({ ...c, order: String(c.at || '') })));
+      certs.forEach(c => {
+        checked = true;
+        if (c.result === 'LEGAL') return;
+        const fixed = certs.some(x => x.result === 'LEGAL' && certKey(x.type, x.id) === certKey(c.type, c.id) && x.order > c.order);
+        defects.push({ text: `${unitLabel(c)}: ${c.note || certMeta(c.result).label}`, fixed });
+      });
+      entries.filter(l => l.actionType === 'TRACTOR_POST_TRIP').forEach(l => {
+        checked = true;
+        if (l.reason === 'Defects Noted') defects.push({ text: `Tractor #${(l.equipment && l.equipment.tractorId) || ''} post-trip: ${l.notes || 'defects noted'}`, fixed: false });
+      });
+      return { checked, defects };
+    }
+
+    // Everything printed on the form for one day.
+    function dlBuildModel(day) {
+      const rec = dlRecord(day);
+      const base = dlBuildDay(day);
+      const inDay = l => { const m = dlMinute(l.date, l.time, day); return m >= 0 && m < DL_DAY; };
+      const entries = base.shifts.flatMap(s => s.logs.filter(inDay));
+      const legs = base.shifts.flatMap(s => s.legs.map(leg => ({ ...leg, live: s.live })))
+        .filter(leg => leg.today > 0 || (leg.arrive && inDay(leg.arrive)) || inDay(leg.depart));
+
+      // Miles: a leg that crosses midnight is shared by its driving time on each day.
+      let autoMiles = 0;
+      let milesEstimated = false;
+      let milesMissing = 0;
+      legs.forEach(leg => {
+        const miles = leg.arrive && leg.arrive.legMiles !== null && leg.arrive.legMiles !== undefined ? Number(leg.arrive.legMiles) : NaN;
+        if (!Number.isFinite(miles)) { if (leg.arrive || !leg.live) milesMissing++; return; }
+        const split = leg.from < 0 || leg.to > DL_DAY;
+        if (split) milesEstimated = true;
+        autoMiles += !split ? miles : leg.drive ? miles * leg.today / leg.drive : inDay(leg.arrive) ? miles : 0;
+      });
+      autoMiles = Math.round(autoMiles);
+
+      const equipment = (legs.length ? legs.map(l => l.depart) : entries).map(l => l.equipment || {});
+      const unique = list => [...new Set(list.filter(Boolean).map(String))];
+      const inspection = dlInspection(entries);
+
+      const firstLogged = (appState.logs || []).reduce((min, l) => (!min || l.date < min ? l.date : min), '');
+      const history = [7, 6, 5, 4, 3, 2, 1].map(n => { const date = dlShiftDay(day, -n); return { date, ...dlWorkedMinutes(date, firstLogged) }; });
+
+      const m = {
+        day, ...base, rec, inspection, history,
+        tractors: unique(equipment.map(e => e.tractorId)),
+        trailers: unique(equipment.flatMap(e => (e.trailers || []).map(t => t && t.id))),
+        dollies: unique(equipment.flatMap(e => getDollyIds(e))),
+        autoMiles, milesMissing,
+        miles: rec.miles !== null ? rec.miles : autoMiles,
+        milesEstimated: rec.miles === null && milesEstimated,
+        complete: base.limit === DL_DAY
+      };
+
+      // Changing what goes into this list makes every saved signature read as out of date.
+      m.fp = dlHash(JSON.stringify([
+        m.rows.map(r => [r.from, r.to, r.status, r.carried ? '' : r.source, r.text]), m.miles, m.tractors, m.trailers, m.dollies,
+        inspection, history.map(h => h.min), rec.coDriver, rec.shipping
+      ]));
+      m.signed = m.complete && rec.signed && rec.signed.fp === m.fp ? rec.signed : null;
+      m.outdated = Boolean(rec.signed) && !m.signed;
+      m.profile = m.signed ? m.signed.profile : sanitizeDriverProfile(appState.driverProfile);
+
+      const cycle = DL_CYCLES[m.profile.cycle];
+      const sum = days => days.some(h => h.min === null) ? null : days.reduce((t, h) => t + h.min, 0);
+      m.cycle = cycle;
+      m.total7 = sum(history);
+      const counted = sum(history.slice(7 - cycle.days));
+      m.available = counted === null ? null : Math.max(0, cycle.hours * 60 - counted);
+      return m;
+    }
+
+    // Short fingerprint (cyrb53). Only used to notice changes, not for security.
+    function dlHash(str) {
+      let a = 0xdeadbeef, b = 0x41c6ce57;
+      for (let i = 0; i < str.length; i++) {
+        const c = str.charCodeAt(i);
+        a = Math.imul(a ^ c, 2654435761);
+        b = Math.imul(b ^ c, 1597334677);
+      }
+      a = Math.imul(a ^ (a >>> 16), 2246822507) ^ Math.imul(b ^ (b >>> 13), 3266489909);
+      b = Math.imul(b ^ (b >>> 16), 2246822507) ^ Math.imul(a ^ (a >>> 13), 3266489909);
+      return (4294967296 * (2097151 & b) + (a >>> 0)).toString(36);
+    }
+
+    function dlWarnings(m) {
+      const out = [];
+      m.shifts.forEach(s => {
+        if (s.unclosedAt !== null && s.unclosedAt >= 0 && s.unclosedAt < DL_DAY) {
+          out.push(`No Punch Out was logged. Time after ${dlClock(s.unclosedAt)} is shown as off duty. Correct it below if you kept working.`);
+        }
+        if (s.live && dlMinute(getLocalDateStr(), getLocalTimeStr(), m.day) - s.startMin > 16 * 60) {
+          out.push('This shift has been open for more than 16 hours. If you forgot to Punch Out, do that first, then correct its time in the Daily Log.');
+        }
+      });
+      const missing = m.rows.filter(r => r.needsPlace).length;
+      if (missing) out.push(`${missing} status change${missing === 1 ? ' needs' : 's need'} a city and state. Tap the ones marked “Add place”.`);
+      if (m.rec.miles === null && m.milesMissing) out.push(`${m.milesMissing} leg${m.milesMissing === 1 ? ' has' : 's have'} no arrival miles, so ${m.milesMissing === 1 ? 'it isn’t' : 'they aren’t'} counted. Enter today’s miles below if needed.`);
+      if (m.milesEstimated) out.push('A leg crossed midnight. Its miles are split by driving time, so check today’s miles.');
+      return out;
+    }
+
+    // ---------- The form ----------
+    // dlDrawForm draws on a letter page, landscape (792 x 612 pt), with either pen below, so the
+    // preview on screen and the PDF are always the same.
+    function dlPlain(text) {
+      return String(text === null || text === undefined ? '' : text)
+        .replace(/[—–]/g, '-').replace(/[’‘]/g, "'").replace(/[“”]/g, '"').replace(/→/g, '->').replace(/[^\x20-\x7E\xA1-\xFF]/g, '');
+    }
+
+    function dlSvgPen() {
+      const out = [];
+      const ctx = document.createElement('canvas').getContext('2d');
+      const n = v => Math.round(v * 100) / 100;
+      return {
+        width(s, size, bold) { ctx.font = `${bold ? 'bold ' : ''}100px Helvetica, Arial, sans-serif`; return ctx.measureText(s).width * size / 100; },
+        line(x1, y1, x2, y2, w = 0.6, color = '#111') { out.push(`<line x1="${n(x1)}" y1="${n(y1)}" x2="${n(x2)}" y2="${n(y2)}" stroke="${color}" stroke-width="${w}" stroke-linecap="square"/>`); },
+        rect(x, y, w, h, fill = 'none', stroke = '#111', lw = 0.6) { out.push(`<rect x="${n(x)}" y="${n(y)}" width="${n(w)}" height="${n(h)}" fill="${fill || 'none'}" stroke="${stroke || 'none'}" stroke-width="${lw}"/>`); },
+        text(s, x, y, size, bold, color = '#111', angle = 0) {
+          out.push(`<text x="${n(x)}" y="${n(y)}" font-size="${n(size)}"${bold ? ' font-weight="bold"' : ''} fill="${color}"${angle ? ` transform="rotate(${-angle} ${n(x)} ${n(y)})"` : ''}>${escapeHtml(s)}</text>`);
+        },
+        stroke(points, w) { out.push(`<polyline points="${points.map(p => p.map(n).join(',')).join(' ')}" fill="none" stroke="#1b2a6b" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`); },
+        svg(label) { return `<svg viewBox="0 0 792 612" role="img" aria-label="${escapeHtml(label)}" font-family="Helvetica, Arial, sans-serif"><rect width="792" height="612" fill="#fff"/>${out.join('')}</svg>`; }
+      };
+    }
+
+    function dlPdfPen(doc) {
+      const font = (size, bold) => { doc.setFont('helvetica', bold ? 'bold' : 'normal'); doc.setFontSize(size); };
+      return {
+        width(s, size, bold) { font(size, bold); return doc.getTextWidth(s); },
+        line(x1, y1, x2, y2, w = 0.6, color = '#111') { doc.setLineCap('square'); doc.setLineWidth(w); doc.setDrawColor(color); doc.line(x1, y1, x2, y2); },
+        rect(x, y, w, h, fill = 'none', stroke = '#111', lw = 0.6) {
+          const hasFill = fill && fill !== 'none';
+          if (hasFill) doc.setFillColor(fill);
+          if (stroke) { doc.setDrawColor(stroke); doc.setLineWidth(lw); }
+          doc.rect(x, y, w, h, hasFill ? (stroke ? 'FD' : 'F') : 'S');
+        },
+        text(s, x, y, size, bold, color = '#111', angle = 0) { font(size, bold); doc.setTextColor(color); doc.text(s, x, y, angle ? { angle } : undefined); },
+        stroke(points, w) {
+          doc.setLineCap('round'); doc.setLineWidth(w); doc.setDrawColor('#1b2a6b');
+          points.slice(1).forEach((p, i) => doc.line(points[i][0], points[i][1], p[0], p[1]));
+        }
+      };
+    }
+
+    function dlDrawForm(pen, m) {
+      const GREY = '#555';
+      const RED = '#b3261e';
+      const L = 24, R = 768;
+      const p = m.profile;
+      const fitted = (raw, maxW, size, bold, min = 5) => {
+        let s = dlPlain(raw);
+        const w = pen.width(s, size, bold);
+        if (w > maxW) size = Math.max(min, size * maxW / w);
+        while (s.length > 1 && pen.width(s, size, bold) > maxW) s = s.slice(0, -4).trimEnd() + '...';
+        return { s, size, w: pen.width(s, size, bold) };
+      };
+      // align: 0 left, 0.5 centre, 1 right
+      const put = (raw, x, y, size, { bold = false, color = '#111', maxW = 1000, align = 0 } = {}) => {
+        const f = fitted(raw, maxW, size, bold);
+        if (f.s) pen.text(f.s, x - f.w * align, y, f.size, bold, color);
+      };
+      const wrap = (raw, maxW, size, maxLines) => {
+        const lines = [''];
+        dlPlain(raw).split(' ').forEach(word => {
+          const cur = lines[lines.length - 1];
+          const tryLine = cur ? `${cur} ${word}` : word;
+          if (!cur || pen.width(tryLine, size) <= maxW) lines[lines.length - 1] = tryLine; else lines.push(word);
+        });
+        if (lines.length > maxLines) lines.splice(maxLines - 1, lines.length, lines.slice(maxLines - 1).join(' '));
+        return lines;
+      };
+      const caption = (s, cx, y) => put(s, cx, y, 6, { color: GREY, align: 0.5 });
+      // One box per character, like the paper form. Longer text gets one plain box.
+      const cells = (raw, x, y, count, w, h, label) => {
+        const s = dlPlain(raw).toUpperCase();
+        pen.rect(x, y, count * w, h);
+        if (s.length <= count) {
+          for (let i = 1; i < count; i++) pen.line(x + i * w, y, x + i * w, y + h, 0.4);
+          [...s].forEach((ch, i) => put(ch, x + (i + 0.5) * w, y + h - 4.5, 10, { bold: true, align: 0.5 }));
+        } else put(s, x + 4, y + h - 4.5, 10, { bold: true, maxW: count * w - 8 });
+        if (label) caption(label, x + count * w / 2, y + h + 7);
+      };
+      const field = (raw, x, y, w, h, label) => {
+        pen.rect(x, y, w, h);
+        put(raw, x + 5, y + h / 2 + 3.8, 10.5, { bold: true, maxW: w - 10 });
+        caption(label, x + w / 2, y + h + 7);
+      };
+
+      // ---- Heading ----
+      put("DRIVER'S DAILY LOG", L, 33, 14, { bold: true });
+      put('(24 hours, midnight to midnight)', L + 160, 33, 7.5, { color: GREY });
+      pen.rect(546, 20, R - 546, 17, '#fdecea', RED, 0.8);
+      put('PERSONAL COPY - FOR REFERENCE ONLY', (546 + R) / 2, 31.5, 9, { bold: true, color: RED, align: 0.5 });
+
+      const [year, month, date] = m.day.split('-');
+      cells(month, L, 46, 2, 15, 17, '(Month)');
+      cells(date, L + 38, 46, 2, 15, 17, '(Day)');
+      cells(year, L + 76, 46, 4, 15, 17, '(Year)');
+      cells(p.employeeNumber, L, 80, 9, 15, 17, '(Employee number)');
+
+      pen.rect(206, 46, 250, 51);
+      put(p.carrier, 331, 60, 11, { bold: true, align: 0.5, maxW: 238 });
+      wrap(p.address, 238, 8.5, 2).forEach((line, i) => put(line, 331, 73 + i * 11, 8.5, { align: 0.5, maxW: 238 }));
+      caption('(Carrier and main office address)', 331, 104);
+
+      cells(p.lastName, 470, 46, 13, 11.4, 17, "(Driver's LAST name - printed)");
+      cells(p.firstName, 622, 46, 12, 12.16, 17, "(Driver's FIRST name - printed)");
+      cells(m.rec.coDriver, 470, 80, 25, 11.92, 17, '(Co-driver - printed)');
+
+      // ---- 24-hour graph ----
+      const X = 104, HOUR = 22, W = HOUR * 24, Y = 136, ROW = 19;
+      const xOf = min => X + min * HOUR / 60;
+      for (let h = 0; h <= 24; h++) {
+        const name = h % 24 === 0 ? 'MID' : h === 12 ? 'NOON' : String(h % 12);
+        put(name, X + h * HOUR, Y - 5, h % 12 ? 7.5 : 6, { bold: true, align: 0.5 });
+      }
+      DL_KEYS.forEach((k, i) => {
+        const y = Y + i * ROW;
+        pen.rect(X, y, W, ROW, i % 2 ? '#f6f6f6' : '#fff', '#111', 0.6);
+        put(DL_STATUS[k].form, L, y + (k === 'ON' ? 8.5 : 12), 7.5, { bold: true });
+        if (k === 'ON') put('(NOT DRIVING)', L + 9, y + 15.5, 5.5, { bold: true });
+        for (let q = 1; q < 96; q++) {
+          const x = X + q * HOUR / 4;
+          if (q % 4 === 0) pen.line(x, y, x, y + ROW, 0.5, '#666');
+          else pen.line(x, y + ROW, x, y + ROW - (q % 2 ? 5 : 9), 0.35, '#888');
+        }
+        put(dlHours(m.totals[k]), 660, y + 13, 10.5, { bold: true, align: 0.5 });
+        pen.line(642, y + ROW - 2, 678, y + ROW - 2, 0.5);
+      });
+      put(dlHours(m.limit), 660, Y + 4 * ROW + 13, 10.5, { bold: true, align: 0.5 });
+      pen.line(642, Y + 4 * ROW + 17, 678, Y + 4 * ROW + 17, 0.5);
+      caption(m.complete ? 'Total hours' : 'Total so far', 660, Y + 4 * ROW + 25);
+
+      const rowY = k => Y + (DL_KEYS.indexOf(k) + 0.5) * ROW;
+      m.rows.forEach((r, i) => {
+        pen.line(xOf(r.from), rowY(r.status), xOf(r.to), rowY(r.status), 1.8);
+        if (i) pen.line(xOf(r.from), rowY(m.rows[i - 1].status), xOf(r.from), rowY(r.status), 1.8);
+      });
+
+      // ---- Remarks: a slanted label for each change of duty status ----
+      const bottom = Y + 4 * ROW;
+      put('REMARKS', L, bottom + 13, 8, { bold: true });
+      const notes = m.rows.filter(r => !r.carried);
+      if (notes.length) {
+        const gap = Math.min(23, W / notes.length);
+        const oneLine = gap < 20;                      // two lines need this much room
+        const size = oneLine ? Math.min(6.5, gap * 0.62) : 7;
+        const at = notes.map(r => xOf(r.from));
+        for (let i = 1; i < at.length; i++) at[i] = Math.max(at[i], at[i - 1] + gap);
+        at[at.length - 1] = Math.min(at[at.length - 1], X + W + 2);
+        for (let i = at.length - 2; i >= 0; i--) at[i] = Math.min(at[i], at[i + 1] - gap);
+        const A = 50, cos = Math.cos(A * Math.PI / 180), sin = Math.sin(A * Math.PI / 180);
+        notes.forEach((r, i) => {
+          const x = at[i], y = bottom + 16;
+          pen.line(xOf(r.from), bottom, x, y, 0.6);
+          const gps = r.piece && r.piece.entry && r.piece.entry.gps;
+          const place = r.place || (gps && gps.lat && gps.lng ? `GPS ${Number(gps.lat).toFixed(3)}, ${Number(gps.lng).toFixed(3)}` : 'Place not entered');
+          const maxLen = Math.min(146, (x - L) / cos) - 6;
+          const parts = oneLine ? [[`${place} - ${r.text}`.replace(/ - $/, ''), true]] : [[place, true], [r.text, false]];
+          let len = 24;
+          parts.forEach(([raw, bold], j) => {
+            const f = fitted(raw, maxLen, size, bold, 4.5);
+            if (!f.s) return;
+            len = Math.max(len, f.w + 6);
+            const off = j ? -(size * 0.75 + 1.2) : 2;         // above the line, then below it
+            pen.text(f.s, x - (f.w + 3) * cos - off * sin, y + (f.w + 3) * sin - off * cos, f.size, bold, '#111', A);
+          });
+          pen.line(x, y, x - len * cos, y + len * sin, 0.5);
+        });
+      }
+
+      // ---- Hours worked, last 7 days ----
+      const SX = 692;
+      put('Hours Worked', SX + 38, 121, 7.5, { bold: true, align: 0.5 });
+      put('Last 7 Days', SX + 38, 130, 7.5, { bold: true, align: 0.5 });
+      m.history.forEach((h, i) => {
+        const y = Y + i * ROW;
+        put(`${i + 1}.`, SX, y + 13, 8, { bold: true });
+        put(`${h.date.slice(5, 7)}/${h.date.slice(8)}`, SX + 12, y + 13, 6.5, { color: GREY });
+        put(h.min === null ? '' : dlHours(h.min), R - 2, y + 13, 10.5, { bold: true, align: 1 });
+        pen.line(SX + 38, y + ROW - 2, R, y + ROW - 2, 0.5);
+      });
+      [['Total, 7 days', m.total7], [`Available today (${m.cycle.hours} hr)*`, m.available], ['Worked today', m.worked]].forEach(([label, min], i) => {
+        const y = Y + 7 * ROW + 6 + i * 28;
+        pen.rect(SX, y, R - SX, 25);
+        put(label, SX + 38, y + 8, 6.3, { color: GREY, align: 0.5, maxW: 72 });
+        put(min === null ? '-' : dlHours(min), SX + 38, y + 20.5, 11, { bold: true, align: 0.5 });
+      });
+
+      // ---- Details ----
+      const F = 370;
+      field(m.rec.shipping, L, F, 250, 22, '(Shipping document numbers, or shipper and commodity)');
+      field(`${Number(m.miles).toLocaleString('en-US')}${m.milesEstimated ? ' est.' : ''}`, 282, F, 92, 22, '(Total miles driving today)');
+      pen.rect(384, F, R - 384, 40);
+      if (m.signed) {
+        const k = Math.min(200 / DL_SIG_W, 36 / DL_SIG_H);
+        m.signed.strokes.forEach(s => {
+          const pts = [];
+          for (let i = 0; i < s.length; i += 2) pts.push([390 + s[i] * k, F + 2 + s[i + 1] * k]);
+          pen.stroke(pts, 1);
+        });
+        put(`${p.firstName} ${p.lastName}`, R - 6, F + 17, 10, { bold: true, align: 1, maxW: 200 });
+        put(`Signed ${formatStampLocal(m.signed.at)}`, R - 6, F + 29, 7, { color: GREY, align: 1 });
+      } else {
+        put(m.complete ? 'NOT SIGNED' : 'DAY IN PROGRESS - NOT SIGNED', (384 + R) / 2, F + 24, 11, { bold: true, color: '#999', align: 0.5 });
+      }
+      caption("(Driver's signature - I reviewed these entries and they are true and correct)", (384 + R) / 2, F + 47);
+
+      const T = F + 58;
+      field(m.tractors.join(', '), L, T, 140, 22, m.tractors.length > 1 ? '(Tractor numbers)' : '(Tractor number)');
+      const extra = m.trailers.length > 3;
+      [0, 1, 2].forEach(i => field(i === 2 && extra ? m.trailers.slice(2).join(', ') : m.trailers[i] || '', L + 150 + i * 150, T, 140, 22, i === 2 && extra ? '(Other trailers)' : `(Trailer ${i + 1})`));
+      field(m.dollies.join(', '), L + 600, T, R - L - 600, 22, m.dollies.length > 1 ? '(Dollies)' : '(Dolly)');
+
+      // ---- Inspection ----
+      const I = T + 46;
+      pen.line(L, I - 6, R, I - 6, 1);
+      put("DRIVER'S DAILY VEHICLE INSPECTION", (L + R) / 2, I + 7, 10.5, { bold: true, align: 0.5 });
+      const tick = (on, x, y) => {
+        pen.rect(x, y, 9, 9, 'none', '#111', 0.8);
+        if (on) { pen.line(x + 1.5, y + 1.5, x + 7.5, y + 7.5, 1.4); pen.line(x + 7.5, y + 1.5, x + 1.5, y + 7.5, 1.4); }
+      };
+      const { checked, defects } = m.inspection;
+      tick(checked && !defects.length, L, I + 17);
+      put('No defects logged for this equipment.', L + 14, I + 25, 8.5);
+      tick(defects.length > 0, L, I + 33);
+      put('Defects logged, listed at right.', L + 14, I + 41, 8.5);
+      tick(defects.length > 0 && defects.every(d => d.fixed), L, I + 49);
+      put('Defects corrected and equipment certified again.', L + 14, I + 57, 8.5);
+      pen.rect(250, I + 14, R - 250, 46);
+      put('Inspection remarks', 254, I + 22, 6, { color: GREY });
+      const remark = checked ? defects.map(d => d.text + (d.fixed ? ' (corrected)' : '')).join('; ') || 'None' : 'No inspection was logged on this day.';
+      wrap(remark, R - 260, 8.5, 3).forEach((line, i) => put(line, 254, I + 33 + i * 10.5, 8.5, { maxW: R - 260 }));
+
+      // ---- Foot ----
+      put("Personal copy for the driver's own reference. Not an ELD record or an official record of duty status.", L, 574, 8, { bold: true, color: RED });
+      put(`* ${m.cycle.label}, before today's hours. A 34-hour restart is not taken into account. Hours are shown as hours:minutes.`, L, 585, 7, { color: GREY });
+      put(`Feeder Daily Log ${APP_BUILD_FULL}  |  Generated ${getLocalDateStr()} ${getLocalTimeStr().slice(0, 5)}`, L, 595, 7, { color: GREY });
+    }
+
+    async function exportDriverLogPDF() {
+      const btn = document.getElementById('dlPdfBtn');
+      btn.disabled = true;
+      btn.textContent = 'Building PDF…';
+      try {
+        let JsPDF;
+        try {
+          JsPDF = await loadJsPdf();
+        } catch (err) {
+          showToast('The PDF tool didn’t load. Check your connection and try again.', 'error');
+          return;
+        }
+        await loadDirectoryBase();
+        const m = dlBuildModel(dlDate);
+        const doc = new JsPDF({ unit: 'pt', format: 'letter', orientation: 'landscape' });
+        doc.setProperties({ title: `Driver's Daily Log ${m.day} (personal copy)` });
+        dlDrawForm(dlPdfPen(doc), m);
+        doc.save(`DriversDailyLog_${m.day}.pdf`);
+        showToast(`Driver’s Daily Log for ${m.day} downloaded!`, 'success');
+      } catch (err) {
+        console.warn('Driver log PDF error:', err);
+        showToast('Something went wrong building the PDF.', 'error');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Download PDF';
+      }
+    }
+
+    // ---------- Page ----------
+    function openDriverLog(date) {
+      switchView('driverlog');
+      const today = getLocalDateStr();
+      const wanted = date || getDefaultShiftDate();
+      renderDriverLog(wanted > today ? today : wanted);
+    }
+
+    // keepFields leaves the inputs alone, so typing and tabbing between them isn't interrupted.
+    function renderDriverLog(date = dlDate, keepFields = false) {
+      if (!directoryBase) {
+        loadDirectoryBase().then(ok => { if (ok && v3CurrentView === 'driverlog') renderDriverLog(dlDate, true); });
+      }
+      dlDate = date;
+      const m = dlModel = dlBuildModel(date);
+      const today = getLocalDateStr();
+      const el = id => document.getElementById(id);
+      el('dlDateInput').value = date;
+      el('dlDateInput').max = today;
+      el('dlNextBtn').disabled = date >= today;
+
+      const chip = m.signed ? ['✓ Signed', 'dl-chip-good'] : m.outdated ? ['Changed since you signed', 'dl-chip-warn']
+        : !m.complete ? [`In progress to ${dlClock(m.limit)}`, ''] : ['Not signed', ''];
+      el('dlHeading').innerHTML = `
+        <span class="dl-day">${escapeHtml(new Date(`${date}T12:00:00`).toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' }))}</span>
+        <span class="dl-chip ${chip[1]}">${escapeHtml(chip[0])}</span>`;
+
+      const warnings = dlWarnings(m);
+      el('dlWarnings').innerHTML = warnings.length ? `<ul class="dl-warn">${warnings.map(w => `<li>${escapeHtml(w)}</li>`).join('')}</ul>` : '';
+      el('dlGraph').innerHTML = dlScreenGraph(m);
+      el('dlTotals').innerHTML = DL_KEYS.map(k => `<div><dt>${DL_STATUS[k].label}</dt><dd>${dlHours(m.totals[k])}</dd></div>`).join('');
+      el('dlRows').innerHTML = m.rows.map((r, i) => `
+        <button type="button" class="dl-row" data-dlact="row" data-dlrow="${i}">
+          <span class="dl-row-time">${dlClock(r.from)}<br>${dlClock(r.to)}</span>
+          <span class="dl-row-main">
+            <span class="dl-row-status dl-is-${r.status}">${DL_STATUS[r.status].label}</span>
+            ${r.carried ? '' : r.place ? `<span class="dl-row-place">${escapeHtml(r.place)}</span>` : '<span class="dl-row-add">Add place</span>'}
+            ${r.text ? `<span class="dl-row-text">${escapeHtml(r.text)}</span>` : ''}
+          </span>
+          <span class="dl-row-dur">${dlHours(r.to - r.from)}</span>
+        </button>`).join('') || '<p class="dir-empty">This day has just started.</p>';
+
+      el('dlChanges').innerHTML = m.rec.changes.map(c => `
+        <div class="dl-change"><span>Corrected: ${dlClock(c.from)} to ${dlClock(c.to)}, ${DL_STATUS[c.status].label}</span>
+          <button type="button" data-dlact="undoChange" data-dlchange="${escapeHtml(c.id)}">Remove</button></div>`).join('');
+
+      if (!keepFields) dlRenderFields(m);
+      el('dlFacts').innerHTML = [
+        ['Tractor', m.tractors.join(', ')], ['Trailers', m.trailers.join(', ')], ['Dolly', m.dollies.join(', ')],
+        ['Inspection', !m.inspection.checked ? 'None logged this day' : !m.inspection.defects.length ? 'No defects logged'
+          : m.inspection.defects.map(d => d.text + (d.fixed ? ' (corrected)' : '')).join('; ')]
+      ].filter(f => f[1]).map(f => `<dt>${f[0]}</dt><dd>${escapeHtml(f[1])}</dd>`).join('');
+      el('dlRecap').innerHTML = `
+        <dt>Total, last 7 days</dt><dd>${m.total7 === null ? 'Fill in the days above' : dlHours(m.total7)}</dd>
+        <dt>Available today (${m.cycle.hours} hr)</dt><dd>${m.available === null ? '—' : dlHours(m.available)}</dd>
+        <dt>Worked today</dt><dd>${dlHours(m.worked)}</dd>`;
+
+      const p = m.profile;
+      const name = `${p.firstName} ${p.lastName}`.trim();
+      el('dlProfile').innerHTML = name || p.carrier
+        ? `<strong>${escapeHtml(name || 'Name not entered')}</strong>${p.employeeNumber ? ` · ${escapeHtml(p.employeeNumber)}` : ''}<br>${escapeHtml([p.carrier, p.address].filter(Boolean).join(', ') || 'Carrier not entered')}`
+        : 'Add your name and carrier once. They print on every log.';
+      el('dlProfileBtn').textContent = name || p.carrier ? 'Edit My Details' : 'Add My Details';
+
+      const pen = dlSvgPen();
+      dlDrawForm(pen, m);
+      el('dlPreview').innerHTML = pen.svg(`Full page preview of the driver’s daily log for ${date}`);
+
+      el('dlSignBtn').classList.toggle('hidden', Boolean(m.signed));
+      el('dlUnsignBtn').classList.toggle('hidden', !m.signed);
+      el('dlSignBtn').disabled = !m.complete;
+      el('dlSignBtn').textContent = m.outdated ? 'Review & Sign Again' : 'Review & Sign';
+      el('dlSignHint').textContent = m.signed ? `Signed ${formatStampLocal(m.signed.at)}. Changing anything on this day removes the signature.`
+        : !m.complete ? 'You can sign once this day is over or you have punched out.'
+        : date === today ? 'The rest of today is shown as off duty. If you log in again, you will need to sign again.'
+        : 'Check every line above before you sign.';
+    }
+
+    function dlRenderFields(m) {
+      const input = (id, label, value, attrs) => `<div><label for="${id}">${label}</label><input id="${id}" class="dir-field" value="${escapeHtml(String(value))}" ${attrs} /></div>`;
+      document.getElementById('dlFields').innerHTML = `
+        ${input('dlMiles', 'Miles driven today', m.rec.miles === null ? '' : m.rec.miles, `type="number" inputmode="numeric" min="0" max="9999" data-dlfield="miles" placeholder="${m.autoMiles} from your odometer entries"`)}
+        ${input('dlShipping', 'Shipping document numbers (optional)', m.rec.shipping, 'type="text" maxlength="120" data-dlfield="shipping" autocomplete="off"')}
+        ${input('dlCoDriver', 'Co-driver (optional)', m.rec.coDriver, 'type="text" maxlength="60" data-dlfield="coDriver" autocomplete="off"')}`;
+      document.getElementById('dlHistory').innerHTML = m.history.map((h, i) => {
+        const label = new Date(`${h.date}T12:00:00`).toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' });
+        return `<div class="dl-hist"><label for="dlHist${i}">${escapeHtml(label)}</label>${h.fromLog
+          ? `<span class="dl-hist-val">${dlHours(h.min)}</span>`
+          : `<input id="dlHist${i}" class="dir-field" type="text" maxlength="5" autocomplete="off" data-dlhours="${h.date}" placeholder="8:30" value="${h.min === null ? '' : dlHours(h.min)}" />`}</div>`;
+      }).join('');
+    }
+
+    // The graph drawn for a phone screen; the full form is in the preview.
+    function dlScreenGraph(m) {
+      const X = 30, HOUR = 13.5, Y = 18, ROW = 26, W = HOUR * 24;
+      const x = min => X + min * HOUR / 60;
+      const y = k => Y + (DL_KEYS.indexOf(k) + 0.5) * ROW;
+      const hours = [];
+      for (let h = 0; h <= 24; h++) {
+        hours.push(`<line x1="${x(h * 60)}" y1="${Y}" x2="${x(h * 60)}" y2="${Y + 4 * ROW}" stroke="#fff" stroke-opacity="${h % 3 ? 0.1 : 0.28}"/>`);
+        if (h % 3 === 0) hours.push(`<text x="${x(h * 60)}" y="11" text-anchor="middle">${h % 24 === 0 ? 'M' : h === 12 ? 'N' : h % 12}</text>`);
+      }
+      const names = DL_KEYS.map((k, i) => `<text x="0" y="${y(k) + 4}">${DL_STATUS[k].short}</text><line x1="${X}" y1="${Y + i * ROW}" x2="${X + W}" y2="${Y + i * ROW}" stroke="#fff" stroke-opacity="0.16"/>`);
+      const path = m.rows.map((r, i) => `${i ? 'L' : 'M'}${x(r.from)} ${y(r.status)}L${x(r.to)} ${y(r.status)}`).join('');
+      const summary = DL_KEYS.map(k => `${DL_STATUS[k].label} ${dlHours(m.totals[k])}`).join(', ');
+      return `<svg viewBox="0 0 ${X + W + 8} ${Y + 4 * ROW + 4}" role="img" aria-label="24-hour graph. ${summary}">${hours.join('')}${names.join('')}
+        <line x1="${X}" y1="${Y + 4 * ROW}" x2="${X + W}" y2="${Y + 4 * ROW}" stroke="#fff" stroke-opacity="0.16"/>
+        <path d="${path}" fill="none" stroke="#FFB400" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg>`;
+    }
+
+    // ---------- Bottom sheet: change a line, my details, sign ----------
+    function dlOpenSheet(sheet, title, html) {
+      dlSheet = { ...sheet, opener: document.activeElement };
+      document.getElementById('dlSheetTitle').textContent = title;
+      document.getElementById('dlForm').innerHTML = html;
+      document.getElementById('dlScrim').classList.remove('hidden');
+      const box = document.getElementById('dlSheet');
+      box.classList.remove('hidden');
+      box.scrollTop = 0;
+      v3PushHistory();
+      document.getElementById('dlSheetTitle').focus({ preventScroll: true });
+    }
+
+    function dlCloseSheet(fromHistory) {
+      if (!dlSheet) return;
+      const opener = dlSheet.opener;
+      dlSheet = null;
+      document.getElementById('dlSheet').classList.add('hidden');
+      document.getElementById('dlScrim').classList.add('hidden');
+      document.getElementById('dlForm').innerHTML = '';
+      if (fromHistory !== true) v3PopHistory();
+      if (opener && opener.isConnected) opener.focus({ preventScroll: true });
+    }
+
+    function dlSheetError(msg) {
+      const box = document.getElementById('dlError');
+      box.textContent = msg;
+      box.classList.remove('hidden');
+      box.scrollIntoView({ block: 'nearest' });
+    }
+
+    // row: the line tapped, or null to add a correction for any time range.
+    function dlOpenRow(row) {
+      const gps = row && row.piece && row.piece.entry && row.piece.entry.gps;
+      const hasGps = gps && gps.lat && gps.lng;
+      const editable = row && row.piece && row.piece.entry;
+      dlOpenSheet({ kind: 'row', row }, row ? `${DL_STATUS[row.status].label}, ${dlClock(row.from)} to ${dlClock(row.to)}` : 'Change a Time Range', `
+        <div class="dir-half"><label for="dlFrom">From</label><input id="dlFrom" type="time" required class="dir-field dir-mono" value="${row ? dlClock(row.from) : ''}" /></div>
+        <div class="dir-half"><label for="dlTo">To (00:00 = midnight)</label><input id="dlTo" type="time" required class="dir-field dir-mono" value="${row ? dlClock(row.to % DL_DAY) : ''}" /></div>
+        <fieldset><legend>Duty status</legend><div class="dl-choices">
+          ${DL_KEYS.map(k => `<label><input type="radio" name="dlStatus" value="${k}" required ${row && row.status === k ? 'checked' : ''} /><span>${DL_STATUS[k].label}</span></label>`).join('')}
+        </div></fieldset>
+        <div><label for="dlPlace">City and state where this status began</label><input id="dlPlace" type="text" maxlength="60" autocapitalize="characters" autocomplete="off" placeholder="e.g. CARLISLE, PA" class="dir-field dir-upper" value="${row ? escapeHtml(row.place) : ''}" />
+          ${hasGps ? `<p class="dir-hint">GPS at this entry: ${escapeHtml(String(gps.lat))}, ${escapeHtml(String(gps.lng))}. <a href="https://maps.google.com/?q=${encodeURIComponent(`${gps.lat},${gps.lng}`)}" target="_blank" rel="noopener">Open map</a></p>` : ''}</div>
+        <div><label for="dlNote">Remark</label><input id="dlNote" type="text" maxlength="80" autocomplete="off" class="dir-field" value="${row ? escapeHtml(row.text) : ''}" /></div>
+        <p id="dlError" class="dir-error hidden" role="alert"></p>
+        <button type="submit" class="v3-btn-yellow">Save</button>
+        ${editable ? '<button type="button" class="dir-btn" data-dlact="editEntry">Edit the Log Entry Instead</button>' : ''}
+        <p class="dir-hint">Changes here affect only this log. To correct the time an entry was made${editable ? ', edit the log entry' : ', edit it in the Daily Log'}: that also updates your timeline and pay.</p>`);
+    }
+
+    function dlSaveRow() {
+      const row = dlSheet.row;
+      const minute = id => { const [h, m] = document.getElementById(id).value.split(':').map(Number); return h * 60 + m; };
+      const from = minute('dlFrom');
+      const to = minute('dlTo') || DL_DAY;
+      const picked = document.querySelector('#dlForm input[name="dlStatus"]:checked');
+      const place = dlText(document.getElementById('dlPlace').value, 60).toUpperCase();
+      const note = dlText(document.getElementById('dlNote').value, 80);
+      if (!picked) return dlSheetError('Choose a duty status.');
+      if (!(to > from)) return dlSheetError('“To” must be later than “From”. For time past midnight, use the next day’s log.');
+      if (to > dlModel.limit) return dlSheetError(`This day has only reached ${dlClock(dlModel.limit)}. Choose an earlier time.`);
+      const status = picked.value;
+      const sameTime = row && from === row.from && to === row.to;
+      if (row && status === row.status && !sameTime && from >= row.from && to <= row.to) {
+        return dlSheetError('To make this shorter, enter the part that should be different and choose its correct status.');
+      }
+
+      const rec = dlRecord(dlDate, true);
+      if (row && sameTime && status === row.status && row.key) {
+        if (place !== row.place) { if (place) rec.places[row.key] = place; else delete rec.places[row.key]; }
+        if (note === row.autoText) delete rec.notes[row.key]; else if (note !== row.text) rec.notes[row.key] = note;
+      } else {
+        // The new range replaces the correction it came from and any it fully covers.
+        rec.changes = rec.changes.filter(c => !(row && c === row.change) && !(c.from >= from && c.to <= to));
+        rec.changes.push({ id: newV2Id('chg'), from, to, status, place, note });
+      }
+      saveState();
+      dlCloseSheet();
+      renderDriverLog(dlDate, true);
+      showToast('Log updated.', 'success');
+    }
+
+    function dlOpenProfile() {
+      const p = sanitizeDriverProfile(appState.driverProfile);
+      const field = (key, label, wrap = '', attrs = '') => `<div class="${wrap}"><label for="dlp_${key}">${label}</label><input id="dlp_${key}" type="text" maxlength="${DL_PROFILE_FIELDS[key]}" class="dir-field" value="${escapeHtml(p[key])}" ${attrs} /></div>`;
+      dlOpenSheet({ kind: 'profile' }, 'My Details', `
+        ${field('firstName', 'First name *', 'dir-half', 'required autocomplete="given-name"')}
+        ${field('lastName', 'Last name *', 'dir-half', 'required autocomplete="family-name"')}
+        ${field('employeeNumber', 'Employee number', '', 'autocomplete="off"')}
+        ${field('carrier', 'Carrier name', '', 'autocomplete="organization"')}
+        ${field('address', 'Main office address', '', 'autocomplete="off" placeholder="Street, city, state, zip"')}
+        <div><label for="dlp_cycle">Hours limit your terminal uses</label><select id="dlp_cycle" class="dir-field">
+          ${Object.keys(DL_CYCLES).reverse().map(k => `<option value="${k}" ${k === p.cycle ? 'selected' : ''}>${DL_CYCLES[k].label}</option>`).join('')}
+        </select></div>
+        <p id="dlError" class="dir-error hidden" role="alert"></p>
+        <button type="submit" class="v3-btn-yellow">Save My Details</button>
+        <p class="dir-hint">Kept on this device and in your JSON backups. Logs you already signed keep the details they were signed with.</p>`);
+    }
+
+    function dlSaveProfile() {
+      const raw = { cycle: document.getElementById('dlp_cycle').value };
+      Object.keys(DL_PROFILE_FIELDS).forEach(f => { raw[f] = document.getElementById(`dlp_${f}`).value; });
+      const p = sanitizeDriverProfile(raw);
+      if (!p.firstName || !p.lastName) return dlSheetError('Enter your first and last name.');
+      appState.driverProfile = p;
+      saveState();
+      dlCloseSheet();
+      renderDriverLog(dlDate, true);
+      showToast('Your details are saved.', 'success');
+    }
+
+    function dlOpenSign() {
+      if (!dlModel.complete) return;
+      const p = sanitizeDriverProfile(appState.driverProfile);
+      if (!p.firstName || !p.lastName) {
+        showToast('Add your name first. It prints next to your signature.', 'info');
+        dlOpenProfile();
+        return;
+      }
+      const missing = dlModel.rows.filter(r => r.needsPlace).length;
+      dlOpenSheet({ kind: 'sign', strokes: [] }, 'Sign This Log', `
+        <p>${escapeHtml(dlDate)}: ${DL_KEYS.map(k => `${DL_STATUS[k].label} <strong>${dlHours(dlModel.totals[k])}</strong>`).join(' · ')}</p>
+        ${missing ? `<p class="dir-error">${missing} status change${missing === 1 ? ' still has' : 's still have'} no city and state.</p>` : ''}
+        <div><canvas id="dlSigPad" class="dl-pad" width="${DL_SIG_W * 2}" height="${DL_SIG_H * 2}" role="img" aria-label="Signature area. Sign with your finger."></canvas></div>
+        <p id="dlError" class="dir-error hidden" role="alert"></p>
+        <p class="dir-hint">By signing, you confirm that you reviewed these entries and they are true and correct. This is your personal copy, not an official record.</p>
+        <button type="submit" class="v3-btn-yellow">Sign as ${escapeHtml(`${p.firstName} ${p.lastName}`)}</button>
+        <button type="button" class="dir-btn" data-dlact="clearPad">Clear and Start Over</button>`);
+      dlStartPad();
+    }
+
+    function dlStartPad() {
+      const pad = document.getElementById('dlSigPad');
+      const strokes = dlSheet.strokes;
+      let current = null;
+      const point = e => {
+        const box = pad.getBoundingClientRect();
+        const clamp = (v, max) => Math.max(0, Math.min(max, Math.round(v)));
+        return [clamp((e.clientX - box.left) / box.width * DL_SIG_W, DL_SIG_W), clamp((e.clientY - box.top) / box.height * DL_SIG_H, DL_SIG_H)];
+      };
+      pad.addEventListener('pointerdown', e => {
+        e.preventDefault();
+        try { pad.setPointerCapture(e.pointerId); } catch (err) {}
+        const [x, y] = point(e);
+        current = [x, y, x + 1, y];                 // a tap leaves a dot
+        strokes.push(current);
+        document.getElementById('dlError').classList.add('hidden');
+        dlDrawPad();
+      });
+      pad.addEventListener('pointermove', e => {
+        if (!current) return;
+        const [x, y] = point(e);
+        if (Math.hypot(x - current[current.length - 2], y - current[current.length - 1]) < 4 || current.length >= 4000) return;
+        current.push(x, y);
+        dlDrawPad();
+      });
+      ['pointerup', 'pointercancel'].forEach(t => pad.addEventListener(t, () => { current = null; }));
+      dlDrawPad();
+    }
+
+    function dlDrawPad() {
+      const ctx = document.getElementById('dlSigPad').getContext('2d');
+      ctx.setTransform(2, 0, 0, 2, 0, 0);
+      ctx.fillStyle = '#fff';
+      ctx.fillRect(0, 0, DL_SIG_W, DL_SIG_H);
+      ctx.strokeStyle = '#999';
+      ctx.lineWidth = 1;
+      ctx.beginPath(); ctx.moveTo(30, 120); ctx.lineTo(DL_SIG_W - 30, 120); ctx.stroke();
+      ctx.strokeStyle = '#1b2a6b';
+      ctx.lineWidth = 4;
+      ctx.lineCap = ctx.lineJoin = 'round';
+      dlSheet.strokes.forEach(s => {
+        ctx.beginPath();
+        ctx.moveTo(s[0], s[1]);
+        for (let i = 2; i < s.length; i += 2) ctx.lineTo(s[i], s[i + 1]);
+        ctx.stroke();
+      });
+    }
+
+    function dlSaveSignature() {
+      const strokes = dlSheet.strokes;
+      if (strokes.reduce((n, s) => n + s.length, 0) < 12) return dlSheetError('Sign in the white box first.');
+      const m = dlBuildModel(dlDate);
+      if (m.fp !== dlModel.fp || !m.complete) {
+        dlCloseSheet();
+        renderDriverLog();
+        showToast('The log changed while you were signing. Check it and sign again.', 'error');
+        return;
+      }
+      dlRecord(dlDate, true).signed = { at: new Date().toISOString(), fp: m.fp, strokes, profile: sanitizeDriverProfile(appState.driverProfile) };
+      saveState();
+      dlCloseSheet();
+      renderDriverLog(dlDate, true);
+      showToast(`Log for ${dlDate} signed.`, 'success');
+    }
+
+    // ---------- Page events ----------
+    function dlHandleAction(btn) {
+      const act = btn.dataset.dlact;
+      if (act === 'prev' || act === 'next') renderDriverLog(dlShiftDay(dlDate, act === 'prev' ? -1 : 1));
+      else if (act === 'row') dlOpenRow(dlModel.rows[Number(btn.dataset.dlrow)]);
+      else if (act === 'add') dlOpenRow(null);
+      else if (act === 'profile') dlOpenProfile();
+      else if (act === 'sign') dlOpenSign();
+      else if (act === 'pdf') exportDriverLogPDF();
+      else if (act === 'close') dlCloseSheet();
+      else if (act === 'clearPad') { dlSheet.strokes.length = 0; dlDrawPad(); }
+      else if (act === 'unsign') {
+        openConfirmModal('Remove Signature?', `Your signature is removed from the ${dlDate} log. You can sign it again.`, () => {
+          dlRecord(dlDate, true).signed = null;
+          saveState();
+          renderDriverLog(dlDate, true);
+        });
+      } else if (act === 'undoChange') {
+        const rec = dlRecord(dlDate, true);
+        rec.changes = rec.changes.filter(c => c.id !== btn.dataset.dlchange);
+        saveState();
+        renderDriverLog(dlDate, true);
+        showToast('Correction removed.', 'info');
+      } else if (act === 'editEntry') {
+        const id = dlSheet.row.piece.entry.id;
+        dlCloseSheet();
+        openEditEntry(id);
+      }
+    }
+
+    ['driverlogView', 'dlSheet'].forEach(id => document.getElementById(id).addEventListener('click', e => {
+      const btn = e.target.closest('[data-dlact]');
+      if (btn) dlHandleAction(btn);
+    }));
+
+    document.getElementById('driverlogView').addEventListener('change', e => {
+      const t = e.target;
+      if (t.id === 'dlDateInput') {
+        const today = getLocalDateStr();
+        renderDriverLog(!DL_DATE_RE.test(t.value) || t.value > today ? today : t.value);
+        return;
+      }
+      if (t.dataset.dlhours) {
+        const min = dlParseHours(t.value);
+        if (Number.isNaN(min)) { showToast('Enter hours like 8:30 or 8.5, up to 24.', 'error'); t.value = ''; }
+        dlRecord(t.dataset.dlhours, true).hours = Number.isNaN(min) ? null : min;
+        if (min !== null && !Number.isNaN(min)) t.value = dlHours(min);
+      } else if (t.dataset.dlfield === 'miles') {
+        const miles = t.value.trim() === '' ? null : Math.round(Number(t.value));
+        const ok = miles === null || (Number.isFinite(miles) && miles >= 0 && miles <= 9999);
+        if (!ok) { showToast('Enter miles between 0 and 9,999.', 'error'); t.value = ''; }
+        dlRecord(dlDate, true).miles = ok ? miles : null;
+      } else if (t.dataset.dlfield) {
+        dlRecord(dlDate, true)[t.dataset.dlfield] = dlText(t.value, t.maxLength);
+      } else return;
+      saveState();
+      renderDriverLog(dlDate, true);
+    });
+
+    document.getElementById('dlForm').addEventListener('submit', e => {
+      e.preventDefault();
+      if (!dlSheet) return;
+      if (dlSheet.kind === 'row') dlSaveRow();
+      else if (dlSheet.kind === 'profile') dlSaveProfile();
+      else dlSaveSignature();
+    });
+    document.getElementById('dlSheet').addEventListener('keydown', e => { if (e.key === 'Escape') dlCloseSheet(); });
+
+    // =========================================================================
     // VERSION 3.9 — ABOUT & SUPPORT
     // =========================================================================
     // Kept apart from the log data so saving the time never counts as a new change to back up.
@@ -10941,8 +12123,8 @@
     }
 
     // ---------- Android back button closes overlays, and returns Home from the manual, directory & prefixes ----------
-    const V3_BACK_TO_HOME_VIEWS = ['manual', 'directory', 'prefixes'];
-    function v3AnyOverlayOpen() { return v3SheetOpen || v3DrawerOpen || v3DetailsOpen || v3SavePopOpen || aboutOpen || Boolean(locationForm) || V3_BACK_TO_HOME_VIEWS.includes(v3CurrentView); }
+    const V3_BACK_TO_HOME_VIEWS = ['manual', 'directory', 'prefixes', 'driverlog'];
+    function v3AnyOverlayOpen() { return v3SheetOpen || v3DrawerOpen || v3DetailsOpen || v3SavePopOpen || aboutOpen || Boolean(locationForm) || Boolean(dlSheet) || V3_BACK_TO_HOME_VIEWS.includes(v3CurrentView); }
 
     function v3PushHistory() {
       if (v3HistoryPushed) return;
@@ -10962,6 +12144,11 @@
       if (locationForm) {
         // Back closes only the location form; the screen under it keeps everything typed.
         closeLocationForm(true);
+        if (v3AnyOverlayOpen()) v3PushHistory();
+        return;
+      }
+      if (dlSheet) {
+        dlCloseSheet(true);
         if (v3AnyOverlayOpen()) v3PushHistory();
         return;
       }
@@ -11196,7 +12383,7 @@
       if (title) {
         const formTitle = document.getElementById('formTitle');
         title.textContent = {
-          home: 'Feeder Daily Log', log: 'Daily Log', timeline: 'Timeline', pay: 'Daily Pay', directory: 'Facility Directory', prefixes: 'Trailer Prefixes', manual: 'Driver Manual',
+          home: 'Feeder Daily Log', log: 'Daily Log', timeline: 'Timeline', pay: 'Daily Pay', directory: 'Facility Directory', prefixes: 'Trailer Prefixes', driverlog: 'Driver’s Daily Log', manual: 'Driver Manual',
           form: formTitle ? formTitle.textContent : 'Feeder Daily Log'
         }[viewName] || 'Feeder Daily Log';
       }
