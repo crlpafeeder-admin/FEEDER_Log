@@ -1,5 +1,5 @@
 // Change CACHE_NAME with each release so old saved copies are removed.
-const CACHE_NAME = 'feeder-daily-log-v3.8.0';
+const CACHE_NAME = 'feeder-daily-log-v3.8.1';
 const ASSETS = [
   './',
   './index.html',

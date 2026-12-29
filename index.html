@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   =============================================================================
-  Feeder Daily Log — Version 3.8 (build 3.8.0+20261229.21)
+  Feeder Daily Log — Version 3.8 (build 3.8.1+20261229.22)
   Copyright 2026 Michael Pyles crlpa.feeder@gmail.com All Rights Reserved
 
   This software and its source code (HTML, CSS and JavaScript) are proprietary.
@@ -334,7 +334,6 @@
     #prefixSearch::placeholder { text-transform: none; }
     #prefixView td, #prefixView tbody th { overflow-wrap: anywhere; }
     .pfx-code { font-family: 'JetBrains Mono', monospace; font-weight: 800; color: var(--v3-yellow) !important; }
-    .pfx-none { font-weight: 600; color: rgba(255,255,255,0.65); }
     .pfx-range { display: block; font-family: 'JetBrains Mono', monospace; font-weight: 700; color: #fff; }
     .pfx-types th:nth-child(1) { width: 17%; } .pfx-types th:nth-child(3) { width: 21%; } .pfx-types th:nth-child(4) { width: 17%; }
     #prefixView .pfx-types th, #prefixView .pfx-types td { padding-left: 3px; padding-right: 3px; }
@@ -518,7 +517,7 @@
             <path d="M70 62h74l-8 26H98v20h32l-7 24H98v44H70z" fill="#FFFFFF"/>
           </svg>
           <div class="v3-wm-version">FEEDER DAILY LOG · VERSION <span data-app-version>3.8</span></div>
-          <div class="v3-wm-build" data-app-build>3.8.0+20261229.21</div>
+          <div class="v3-wm-build" data-app-build>3.8.1+20261229.22</div>
         </div>
         <div id="v3UndoSlot" class="v3-undo-slot" aria-live="polite"></div>
       </div>
@@ -1032,7 +1031,7 @@
     <section id="manualView" class="hidden v3-manual" aria-label="Driver Manual">
       <div class="v3-man-card v3-man-cover">
         <h2 id="manTop" class="v3-man-title" tabindex="-1">Driver Manual</h2>
-        <p class="v3-man-ver">Version <span data-app-version>3.8</span> · Build <span data-app-build>3.8.0+20261229.21</span></p>
+        <p class="v3-man-ver">Version <span data-app-version>3.8</span> · Build <span data-app-build>3.8.1+20261229.22</span></p>
         <p>Quick field reference for feeder drivers.</p>
         <p class="v3-man-flow">Log In → Pre-Trip → Depart → Arrive → Punch Out</p>
       </div>
@@ -1225,7 +1224,7 @@
       <article class="v3-man-card">
         <h3 id="man13" tabindex="-1">13. Support &amp; Version Info</h3>
         <p>App version and build number appear on the splash screen, watermark, and in the side menu’s About section. Tap the build number there to copy it. For questions or feedback contact the developer.</p>
-        <p><strong>Feeder Daily Log Version <span data-app-version>3.8</span></strong><br>Build <span class="v3-man-mono" data-app-build>3.8.0+20261229.21</span><br>&copy; 2026 Michael Pyles · <a href="mailto:crlpa.feeder@gmail.com">crlpa.feeder@gmail.com</a> · All Rights Reserved</p>
+        <p><strong>Feeder Daily Log Version <span data-app-version>3.8</span></strong><br>Build <span class="v3-man-mono" data-app-build>3.8.1+20261229.22</span><br>&copy; 2026 Michael Pyles · <a href="mailto:crlpa.feeder@gmail.com">crlpa.feeder@gmail.com</a> · All Rights Reserved</p>
       </article>
 
       <p class="v3-man-tip">This manual covers normal day-to-day use. The app enforces the correct sequence so you cannot log out-of-order actions, which keeps your records clean for payroll and audits.</p>
@@ -1322,7 +1321,7 @@
       </button>
       <div class="v3-drawer-about">
         <div class="font-black text-white/80">Feeder Daily Log · Version <span data-app-version>3.8</span></div>
-        <button type="button" onclick="copyAppBuild()" title="Tap to copy the build number" class="font-mono text-[11px] text-white/55 hover:text-[#FFB400]">Build <span data-app-build>3.8.0+20261229.21</span> ⧉</button>
+        <button type="button" onclick="copyAppBuild()" title="Tap to copy the build number" class="font-mono text-[11px] text-white/55 hover:text-[#FFB400]">Build <span data-app-build>3.8.1+20261229.22</span> ⧉</button>
         <div>&copy; Copyright 2026 Michael Pyles</div>
         <div><a href="mailto:crlpa.feeder@gmail.com" class="text-[#FFB400]">crlpa.feeder@gmail.com</a> · All Rights Reserved</div>
       </div>
@@ -1561,10 +1560,10 @@
 
     // ---------- App version & build number (bump these two lines each release) ----------
     // Build = release date (YYYYMMDD) + production release count. 3.0 was release 13.
-    const APP_VERSION = '3.8.0';
-    const APP_BUILD = '20261229.21';
+    const APP_VERSION = '3.8.1';
+    const APP_BUILD = '20261229.22';
     const APP_VERSION_SHORT = APP_VERSION.split('.').slice(0, 2).join('.');   // "3.8"
-    const APP_BUILD_FULL = `${APP_VERSION}+${APP_BUILD}`;                     // "3.8.0+20261229.21"
+    const APP_BUILD_FULL = `${APP_VERSION}+${APP_BUILD}`;                     // "3.8.1+20261229.22"
     const APP_BUILD_NUMBER = APP_BUILD.split('.').pop();                       // "20"
 
     // Fills every on-screen version label (watermark, drawer About, intro splash, tab title).
@@ -10617,18 +10616,6 @@
         ['YY', 871921, 872800, '45', 'Long box with pintle hook', 'UPOZ'],
         ['YY', 873400, 873699, '45', 'Long box with pintle hook', 'UPOZ']
       ] },
-      { title: 'CPU Trailers', note: 'CPU trailers have no prefix.', rows: [
-        ['X', 702000, 702999, '45', 'CPU trailer', ''],
-        ['XXX', 703000, 703999, '53', 'CPU trailer', ''],
-        ['F', 704000, 739999, '28', 'CPU trailer', ''],
-        ['XXX', 741000, 749999, '53', 'CPU trailer', ''],
-        ['X', 755500, 755699, '45', 'CPU trailer', ''],
-        ['XX', 755700, 755799, '48', 'CPU trailer', ''],
-        ['X', 755800, 756899, '45', 'CPU trailer', ''],
-        ['XXX', 756900, 756999, '53', 'CPU trailer', ''],
-        ['X', 757000, 757999, '45', 'CPU trailer', ''],
-        ['S', 848000, 848345, '45', 'CPU trailer', '']
-      ] },
       { title: 'Rented / Leased Trailers', rows: [
         ['ZZ', null, null, '45/48', 'Rental / lease long box', 'FSTZ'],
         ['ZZ', null, null, '45/48', 'Rental / lease long box', 'SCSZ'],
@@ -10665,12 +10652,11 @@
       ['UPSZ', '45\' and 53\' long boxes, including with trailer skirt', 'Owned'],
       ['UPSU', '53\' tan containers', 'Owned'],
       ...TRAILER_GROUPS.find(g => g.title.startsWith('Rented')).rows.filter(r => r.prefix !== 'NONZ')
-        .map(r => [r.prefix, `${r.length}' rental / lease long box`, 'Rented']),
-      ['', 'CPU trailers, various lengths', 'CPU']
+        .map(r => [r.prefix, `${r.length}' rental / lease long box`, 'Rented'])
     ];
 
     function trailerPrefixHTML(prefix) {
-      return prefix ? `<span class="pfx-code">${prefix}</span>` : '<span class="pfx-none">None</span>';
+      return `<span class="pfx-code">${prefix}</span>`;
     }
 
     function trailerTypesTableHTML(rows) {
@@ -10735,9 +10721,9 @@
       renderTrailerSearch();
       const tables = document.getElementById('prefixTables');
       if (tables.innerHTML) return;
-      const card = (title, table, note) => `<article class="v3-man-card"><h3>${title}</h3>${note ? `<p>${note}</p>` : ''}${table}</article>`;
-      tables.innerHTML = card('Quick Reference', trailerPrefixTableHTML('pfx-quick', ['Prefix', 'Equipment', 'Notes'], TRAILER_QUICK_REFERENCE))
-        + TRAILER_GROUPS.filter(g => !g.searchOnly).map(g => card(g.title, trailerTypesTableHTML(g.rows), g.note)).join('')
+      const card = (title, table) => `<article class="v3-man-card"><h3>${title}</h3>${table}</article>`;
+      tables.innerHTML = card('Quick Reference - Rail App Use', trailerPrefixTableHTML('pfx-quick', ['Prefix', 'Equipment', 'Notes'], TRAILER_QUICK_REFERENCE))
+        + TRAILER_GROUPS.filter(g => !g.searchOnly).map(g => card(g.title, trailerTypesTableHTML(g.rows))).join('')
         + card('Prefix Lookup', trailerPrefixTableHTML('pfx-lookup', ['Prefix', 'Length / use', 'Category'], TRAILER_PREFIX_LOOKUP));
     }
 
