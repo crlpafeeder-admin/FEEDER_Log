@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   =============================================================================
-  Feeder Daily Log — Version 3.5 (build 3.5.0+20261224.18)
+  Feeder Daily Log — Version 3.6 (build 3.6.0+20261229.19)
   Copyright 2026 Michael Pyles crlpa.feeder@gmail.com All Rights Reserved
 
   This software and its source code (HTML, CSS and JavaScript) are proprietary.
@@ -15,7 +15,7 @@
   <meta name="author" content="Michael Pyles" />
   <meta name="copyright" content="Copyright 2026 Michael Pyles crlpa.feeder@gmail.com All Rights Reserved" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Feeder Daily Log Version 3.5</title>
+  <title>Feeder Daily Log Version 3.6</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600;700;800&display=swap" rel="stylesheet">
   <script>
@@ -46,7 +46,7 @@
     };
   </script>
   <style>
-    /* Feeder Daily Log — Version 3.5 | Copyright 2026 Michael Pyles crlpa.feeder@gmail.com All Rights Reserved */
+    /* Feeder Daily Log — Version 3.6 | Copyright 2026 Michael Pyles crlpa.feeder@gmail.com All Rights Reserved */
     body {
       -webkit-tap-highlight-color: transparent;
       min-height: 100vh;
@@ -278,7 +278,7 @@
           FEEDER DAILY LOG
         </h1>
         <div class="text-sm font-mono font-extrabold tracking-[0.25em] text-feeder-gold">
-          VERSION <span data-app-version>3.5</span> · BUILD <span data-app-build-number>18</span>
+          VERSION <span data-app-version>3.6</span> · BUILD <span data-app-build-number>19</span>
         </div>
       </div>
 
@@ -422,8 +422,8 @@
             <path d="M100 6c30 20 60 28 92 30v76c0 56-40 92-92 112C48 204 8 168 8 112V36c32-2 62-10 92-30z" fill="#FFB400"/>
             <path d="M70 62h74l-8 26H98v20h32l-7 24H98v44H70z" fill="#FFFFFF"/>
           </svg>
-          <div class="v3-wm-version">FEEDER DAILY LOG · VERSION <span data-app-version>3.5</span></div>
-          <div class="v3-wm-build" data-app-build>3.5.0+20261224.18</div>
+          <div class="v3-wm-version">FEEDER DAILY LOG · VERSION <span data-app-version>3.6</span></div>
+          <div class="v3-wm-build" data-app-build>3.6.0+20261229.19</div>
         </div>
         <div id="v3UndoSlot" class="v3-undo-slot" aria-live="polite"></div>
       </div>
@@ -869,12 +869,12 @@
               </span>
               <h2 class="text-base sm:text-lg font-black tracking-tight">Pay — Daily &amp; Weekly</h2>
             </div>
-            <p class="text-xs text-stone-500 dark:text-stone-400 mt-0.5">Paid on-duty time × hourly rate • 1.5× after 8 h (5×8) or 10 h (4×10) • 2× on holidays &amp; the 7th consecutive day • holiday pay • doubles (+$0.50/hr) or triples premium</p>
+            <p class="text-xs text-stone-500 dark:text-stone-400 mt-0.5">Paid on-duty time × hourly rate • 1.5× after 8 h (5×8) or 10 h (4×10) • 2× on holidays &amp; the 7th consecutive day • holiday pay • your doubles or triples premium</p>
           </div>
 
           <button type="button" onclick="openHourlyRatePrompt()"
             class="text-xs font-extrabold px-3.5 py-2 rounded-xl bg-feeder-gold text-feeder-darkbrown hover:bg-amber-400 transition shadow-sm">
-            ✏️ Change Hourly Rate
+            ✏️ Change Pay Rates
           </button>
         </div>
 
@@ -899,7 +899,7 @@
     <section id="manualView" class="hidden v3-manual" aria-label="Driver Manual">
       <div class="v3-man-card v3-man-cover">
         <h2 id="manTop" class="v3-man-title" tabindex="-1">Driver Manual</h2>
-        <p class="v3-man-ver">Version <span data-app-version>3.5</span> · Build <span data-app-build>3.5.0+20261224.18</span></p>
+        <p class="v3-man-ver">Version <span data-app-version>3.6</span> · Build <span data-app-build>3.6.0+20261229.19</span></p>
         <p>Quick field reference for feeder drivers.</p>
         <p class="v3-man-flow">Log In → Pre-Trip → Depart → Arrive → Punch Out</p>
       </div>
@@ -949,6 +949,8 @@
           <li>From Home, tap the big yellow <strong>LOGIN (SW)</strong> button.</li>
           <li>Enter your <strong>Job #</strong> (becomes part of the Daily ID), <strong>SW (Start Work) time</strong>, and <strong>Home Domicile SLIC</strong>.</li>
           <li>Answer <strong>Triples Certified?</strong> Yes or No. The app remembers your answer for the next login. Yes does not add pay by itself: the triples premium applies only when you depart with three trailers.</li>
+          <li><strong>First login only:</strong> enter your <strong>Doubles premium</strong> and <strong>Triples premium</strong> — the extra dollars per hour added to your rate, not your full wage. The app remembers both and does not ask again. Change them any time with <strong>Change Pay Rates</strong> on the Pay page, or <strong>Pay Rates</strong> in the menu (☰).</li>
+          <li>Tap <strong>+ Add note</strong> if you want to save a note with your login.</li>
           <li>Date and GPS are captured automatically. Use “Stamp Now + GPS” if you need a fresh stamp.</li>
           <li>Save.</li>
         </ol>
@@ -1031,7 +1033,7 @@
           <li>View Timeline</li>
           <li>Daily Pay Calculation</li>
           <li><strong>Backup &amp; Data</strong> — Sync File, Export JSON, Restore Backup</li>
-          <li><strong>Settings</strong> — Hourly Rate, Replay Intro</li>
+          <li><strong>Settings</strong> — Pay Rates (hourly, doubles, triples), Replay Intro</li>
           <li><strong>Help</strong> — Driver Manual</li>
         </ul>
         <h4>Daily Log</h4>
@@ -1039,7 +1041,7 @@
         <h4>Timeline</h4>
         <p>Visual day view with nodes, durations, mileage, and GPS trail. Copy summary or export the day as PDF.</p>
         <h4>Pay</h4>
-        <p>Set your hourly rate once. The app applies overtime (1.5× after 8 h on 5×8 or 10 h on 4×10), double time on holidays and the 7th consecutive day, holiday pay, and the equipment premium: +$0.50/hr for doubles, or the triples premium (+$0.85/hr unless you change it) for triples. A premium covers the entire shift. The two do not stack; if you pull both in one shift, triples applies. Each workday keeps the triples premium it was logged with. Switch dates to see daily or weekly totals.</p>
+        <p>Set your hourly rate once. The app applies overtime (1.5× after 8 h on 5×8 or 10 h on 4×10), double time on holidays and the 7th consecutive day, holiday pay, and the equipment premium: the doubles or triples amount you entered. A premium covers the entire shift. The two do not stack; if you pull both in one shift, triples applies. Each workday keeps the premium rates it was logged with, so a rate change applies from your next login. To correct one day, edit its Login entry. Switch dates to see daily or weekly totals.</p>
       </article>
 
       <article class="v3-man-card">
@@ -1086,7 +1088,7 @@
       <article class="v3-man-card">
         <h3 id="man13" tabindex="-1">13. Support &amp; Version Info</h3>
         <p>App version and build number appear on the splash screen, watermark, and in the side menu’s About section. Tap the build number there to copy it. For questions or feedback contact the developer.</p>
-        <p><strong>Feeder Daily Log Version <span data-app-version>3.5</span></strong><br>Build <span class="v3-man-mono" data-app-build>3.5.0+20261224.18</span><br>&copy; 2026 Michael Pyles · <a href="mailto:crlpa.feeder@gmail.com">crlpa.feeder@gmail.com</a> · All Rights Reserved</p>
+        <p><strong>Feeder Daily Log Version <span data-app-version>3.6</span></strong><br>Build <span class="v3-man-mono" data-app-build>3.6.0+20261229.19</span><br>&copy; 2026 Michael Pyles · <a href="mailto:crlpa.feeder@gmail.com">crlpa.feeder@gmail.com</a> · All Rights Reserved</p>
       </article>
 
       <p class="v3-man-tip">This manual covers normal day-to-day use. The app enforces the correct sequence so you cannot log out-of-order actions, which keeps your records clean for payroll and audits.</p>
@@ -1165,7 +1167,7 @@
 
       <div class="v3-di-section">Settings</div>
       <button type="button" class="v3-drawer-item" onclick="v3CloseDrawer(); openHourlyRatePrompt()">
-        <span class="v3-di-icon">⚙</span><span class="v3-di-label">Hourly Rate</span>
+        <span class="v3-di-icon">⚙</span><span class="v3-di-label">Pay Rates</span>
       </button>
       <button type="button" class="v3-drawer-item" onclick="v3CloseDrawer(); replaySplashScreen()">
         <span class="v3-di-icon">▶</span><span class="v3-di-label">Replay Intro</span>
@@ -1176,8 +1178,8 @@
         <span class="v3-di-icon" aria-hidden="true">?</span><span class="v3-di-label">Driver Manual</span>
       </button>
       <div class="v3-drawer-about">
-        <div class="font-black text-white/80">Feeder Daily Log · Version <span data-app-version>3.5</span></div>
-        <button type="button" onclick="copyAppBuild()" title="Tap to copy the build number" class="font-mono text-[11px] text-white/55 hover:text-[#FFB400]">Build <span data-app-build>3.5.0+20261224.18</span> ⧉</button>
+        <div class="font-black text-white/80">Feeder Daily Log · Version <span data-app-version>3.6</span></div>
+        <button type="button" onclick="copyAppBuild()" title="Tap to copy the build number" class="font-mono text-[11px] text-white/55 hover:text-[#FFB400]">Build <span data-app-build>3.6.0+20261229.19</span> ⧉</button>
         <div>&copy; Copyright 2026 Michael Pyles</div>
         <div><a href="mailto:crlpa.feeder@gmail.com" class="text-[#FFB400]">crlpa.feeder@gmail.com</a> · All Rights Reserved</div>
       </div>
@@ -1267,9 +1269,9 @@
         <span class="px-2 py-0.5 text-[10px] font-mono font-extrabold uppercase tracking-wider rounded bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border border-emerald-500/35">
           Daily Pay Calculation
         </span>
-        <h3 class="text-base font-black mt-1">What is your current Hourly Rate?</h3>
+        <h3 class="text-base font-black mt-1">Your Pay Rates</h3>
         <p class="text-xs text-stone-500 dark:text-stone-400 mt-1">
-          Enter your base pay per hour. Overtime (1.5×), double time (2×), holiday pay and the doubles (+$0.50/hr) or triples premium are applied automatically.
+          Enter your base pay per hour. Overtime (1.5×), double time (2×), holiday pay and your doubles or triples premium are applied automatically.
         </p>
       </div>
       <div>
@@ -1281,13 +1283,26 @@
         </div>
       </div>
       <div>
-        <label for="triplesPremiumInput" class="block text-xs font-bold text-stone-500 dark:text-stone-400 mb-1">Triples Premium (extra $/hr, added to your rate)</label>
-        <div class="relative">
-          <span class="absolute left-3 top-1/2 -translate-y-1/2 font-mono font-black text-stone-400">$</span>
-          <input type="number" id="triplesPremiumInput" inputmode="decimal" step="0.01" min="0.01" required aria-describedby="triplesPremiumHint"
-            class="w-full rounded-xl bg-stone-50 dark:bg-cab-800 border border-stone-300 dark:border-cab-700 pl-7 pr-3 py-2.5 font-mono text-base font-black focus:outline-none focus:border-feeder-gold" />
+        <div class="grid grid-cols-2 gap-3">
+        <div>
+          <label for="doublesPremiumInput" class="block text-xs font-bold text-stone-500 dark:text-stone-400 mb-1">Doubles Premium (+$/hr)</label>
+          <div class="relative">
+            <span class="absolute left-3 top-1/2 -translate-y-1/2 font-mono font-black text-stone-400">$</span>
+            <input type="number" id="doublesPremiumInput" inputmode="decimal" step="0.01" min="0.01" required placeholder="e.g. 0.50" aria-describedby="premiumRatesHint"
+              class="w-full rounded-xl bg-stone-50 dark:bg-cab-800 border border-stone-300 dark:border-cab-700 pl-7 pr-3 py-2.5 font-mono text-base font-black focus:outline-none focus:border-feeder-gold" />
+          </div>
         </div>
-        <p id="triplesPremiumHint" class="text-[11px] text-stone-500 dark:text-stone-400 mt-1.5">A change applies from your next LOGIN. To correct a day already logged, edit its Login entry.</p>
+        <div>
+          <label for="triplesPremiumInput" class="block text-xs font-bold text-stone-500 dark:text-stone-400 mb-1">Triples Premium (+$/hr)</label>
+          <div class="relative">
+            <span class="absolute left-3 top-1/2 -translate-y-1/2 font-mono font-black text-stone-400">$</span>
+            <input type="number" id="triplesPremiumInput" inputmode="decimal" step="0.01" min="0.01" required placeholder="e.g. 0.85" aria-describedby="premiumRatesHint"
+              class="w-full rounded-xl bg-stone-50 dark:bg-cab-800 border border-stone-300 dark:border-cab-700 pl-7 pr-3 py-2.5 font-mono text-base font-black focus:outline-none focus:border-feeder-gold" />
+          </div>
+        </div>
+        </div>
+        <p id="savedTriplesHint" class="hidden text-[11px] font-bold text-stone-600 dark:text-stone-300 mt-1.5"></p>
+        <p id="premiumRatesHint" class="text-[11px] text-stone-500 dark:text-stone-400 mt-1.5">The extra amount per hour added to your rate. A change applies from your next LOGIN. To correct a day already logged, edit its Login entry.</p>
       </div>
       <div class="flex justify-end gap-2">
         <button type="button" onclick="closeHourlyRatePrompt()"
@@ -1296,7 +1311,7 @@
         </button>
         <button type="submit"
           class="px-4 py-2 rounded-xl text-xs font-extrabold bg-feeder-gold text-feeder-darkbrown hover:bg-amber-400 transition">
-          Calculate Pay
+          Save &amp; Calculate Pay
         </button>
       </div>
     </form>
@@ -1387,17 +1402,17 @@
 
   <script>
     // =========================================================================
-    // Feeder Daily Log — Version 3.5
+    // Feeder Daily Log — Version 3.6
     // Copyright 2026 Michael Pyles crlpa.feeder@gmail.com All Rights Reserved
     // =========================================================================
 
     // ---------- App version & build number (bump these two lines each release) ----------
     // Build = release date (YYYYMMDD) + production release count. 3.0 was release 13.
-    const APP_VERSION = '3.5.0';
-    const APP_BUILD = '20261224.18';
-    const APP_VERSION_SHORT = APP_VERSION.split('.').slice(0, 2).join('.');   // "3.5"
-    const APP_BUILD_FULL = `${APP_VERSION}+${APP_BUILD}`;                     // "3.5.0+20261224.18"
-    const APP_BUILD_NUMBER = APP_BUILD.split('.').pop();                       // "18"
+    const APP_VERSION = '3.6.0';
+    const APP_BUILD = '20261229.19';
+    const APP_VERSION_SHORT = APP_VERSION.split('.').slice(0, 2).join('.');   // "3.6"
+    const APP_BUILD_FULL = `${APP_VERSION}+${APP_BUILD}`;                     // "3.6.0+20261229.19"
+    const APP_BUILD_NUMBER = APP_BUILD.split('.').pop();                       // "19"
 
     // Fills every on-screen version label (watermark, drawer About, intro splash, tab title).
     function applyAppVersionLabels() {
@@ -2692,6 +2707,7 @@
             </div>
             <p id="loginTriplesHint" class="text-[11px] mt-1.5 text-stone-500 dark:text-stone-400">(Triples are paid at a higher rate than doubles)</p>
           </div>
+          ${hasPremiumRates() ? '' : loginPremiumRatesHtml(fieldCls)}
           <div>
             <label for="loginHomeDomicile" class="block text-xs font-bold text-stone-500 dark:text-stone-400 mb-1">Home Domicile SLIC *</label>
             <input type="text" id="loginHomeDomicile" required value="${escapeHtml(savedDomicile)}" placeholder="e.g. SUNPA" autocapitalize="characters" list="slicSuggestions" autocomplete="off"
@@ -2704,17 +2720,52 @@
             <span id="loginDailyIdPreview" class="font-mono text-sm font-black text-feeder-brown dark:text-feeder-gold">Enter Job #</span>
           </div>
           <div>
-            <label for="swNotes" class="block text-xs font-bold text-stone-500 dark:text-stone-400 mb-1">
-              Notes <span class="text-stone-400 font-normal">(Optional)</span>
-            </label>
-            <textarea id="swNotes" rows="2" placeholder="e.g. Building / bid run, dispatcher instructions..."
-              class="w-full rounded-xl bg-stone-50 dark:bg-cab-800 border border-stone-300 dark:border-cab-700 px-3.5 py-2.5 text-sm focus:outline-none focus:border-feeder-gold"></textarea>
+            <button type="button" id="loginAddNoteBtn" onclick="showLoginNote()" aria-expanded="false" aria-controls="loginNoteBox"
+              class="py-2 text-sm font-bold text-feeder-brown dark:text-feeder-gold underline underline-offset-4">+ Add note</button>
+            <div id="loginNoteBox" class="hidden">
+              <label for="swNotes" class="block text-xs font-bold text-stone-500 dark:text-stone-400 mb-1">
+                Notes <span class="text-stone-400 font-normal">(Optional)</span>
+              </label>
+              <textarea id="swNotes" rows="2" placeholder="e.g. Building / bid run, dispatcher instructions..."
+                class="w-full rounded-xl bg-stone-50 dark:bg-cab-800 border border-stone-300 dark:border-cab-700 px-3.5 py-2.5 text-sm focus:outline-none focus:border-feeder-gold"></textarea>
+            </div>
           </div>
         </div>
       `;
       setLoginSchedule(loadScheduleDefault());
       setLoginTriplesCertified(loadTriplesCertifiedDefault());
       updateLoginPreview();
+    }
+
+    // One-time question: shown at login until both premium rates have been entered on this device.
+    function loginPremiumRatesHtml(fieldCls) {
+      const savedTriples = loadPremiumRate(TRIPLES_PREMIUM_KEY);
+      const field = (id, label, example) => `
+        <div>
+          <label for="${id}" class="block text-xs font-bold text-stone-500 dark:text-stone-400 mb-1">${label}</label>
+          <div class="flex items-center gap-1.5">
+            <input type="number" id="${id}" inputmode="decimal" step="0.01" min="0.01" required placeholder="e.g. ${example}" aria-describedby="loginPremiumHint" class="${fieldCls} placeholder:text-xs placeholder:font-normal placeholder:normal-case" />
+            <span class="font-mono text-sm font-bold text-stone-500 dark:text-stone-400">/hr</span>
+          </div>
+        </div>`;
+      return `
+        <div id="loginPremiumRates" role="group" aria-labelledby="loginPremiumTitle" class="rounded-xl border-2 border-feeder-gold/60 p-3 space-y-2">
+          <span id="loginPremiumTitle" class="block text-sm font-black">Your premium rates (asked once)</span>
+          <div class="grid grid-cols-2 gap-3">
+            ${field('loginDoublesPremium', 'Doubles premium ($) *', '0.50')}
+            ${field('loginTriplesPremium', 'Triples premium ($) *', '0.85')}
+          </div>
+          ${savedTriples ? `<p class="text-[11px] font-bold text-stone-600 dark:text-stone-300">Triples currently saved: ${formatMoney(savedTriples)}/hr. Enter it again to confirm, or correct it.</p>` : ''}
+          <p id="loginPremiumHint" class="text-[11px] text-stone-500 dark:text-stone-400">The extra amount per hour added to your rate, not your full wage. Change it later under Pay Rates.</p>
+        </div>`;
+    }
+
+    function showLoginNote() {
+      const btn = document.getElementById('loginAddNoteBtn');
+      document.getElementById('loginNoteBox').classList.remove('hidden');
+      btn.setAttribute('aria-expanded', 'true');
+      btn.classList.add('hidden');
+      document.getElementById('swNotes').focus();
     }
 
     // true / false, or null until the driver answers for the first time.
@@ -2900,7 +2951,7 @@
         login.editHistory.push({ at: nowIso, changes: [`Triples Certified ${before} → Yes (changed in Pre-Trip)`] });
         login.editedAt = nowIso;
       }
-      setWorkdayTriples(s.dailyId, { certified: true });
+      setWorkdayPremiums(s.dailyId, { certified: true });
       saveTriplesCertifiedDefault(true);
       saveState();
       updatePreTripTriplesUI();
@@ -5453,16 +5504,19 @@
     //   worked the most hours that work week, paid whether or not the holiday is
     //   worked. Holidays on a Sunday move to Monday (Section 6). Paid once per date.
     // - Pulling doubles (two trailers, a trailer + dolly, or a bobtail with a dolly)
-    //   adds $0.50/hr to the straight-time rate for the entire shift.
-    // - Pulling triples (three trailers) adds the triples premium instead ($0.85/hr unless
-    //   changed) for the entire shift. The premiums never stack: triples wins.
+    //   adds the driver's doubles premium to the straight-time rate for the entire shift.
+    // - Pulling triples (three trailers) adds the driver's triples premium instead for the
+    //   entire shift. The premiums never stack: triples wins.
     // - A shift counts toward its SW (begin pay) date and is never split at midnight.
     // Hourly rate lives under its own key so it survives a Daily Log reset.
     // =========================================================================
     const HOURLY_RATE_KEY = 'feeder_hourly_rate_v1';
     const LEGACY_HOURLY_RATE_KEY = 'ups_feeder_hourly_rate_v1';
-    const DOUBLES_PREMIUM_PER_HOUR = 0.5;
+    // The defaults only price workdays logged before the driver's own rate was saved with them.
+    const DOUBLES_PREMIUM_DEFAULT = 0.5;
+    const DOUBLES_PREMIUM_KEY = 'feeder_doubles_premium_v1';
     const TRIPLES_PREMIUM_DEFAULT = 0.85;
+    const PREMIUM_RATE_LIMIT = 10;   // anything this high is a wage or a missed decimal point
     const TRIPLES_PREMIUM_KEY = 'feeder_triples_premium_v1';
     const TRIPLES_CERTIFIED_KEY = 'feeder_triples_certified_v1';
     const OVERTIME_AFTER_SECONDS = 8 * 3600;
@@ -5596,27 +5650,35 @@
       return countTrailers(eq) >= 2 || getDollyIds(eq).length > 0;
     }
 
-    // ---------- Triples certification & premium rate ----------
-    function isValidTriplesPremium(rate) {
+    // ---------- Doubles / triples premium rates & triples certification ----------
+    function isValidPremiumRate(rate) {
       return typeof rate === 'number' && isFinite(rate) && rate > 0;
     }
 
-    // Current rate setting, used for new workdays.
-    function loadTriplesPremium() {
+    // Current rate setting (used for new workdays), or null when it was never entered.
+    function loadPremiumRate(key) {
       try {
-        const rate = Number(window.localStorage ? localStorage.getItem(TRIPLES_PREMIUM_KEY) : null);
-        return isValidTriplesPremium(rate) ? rate : TRIPLES_PREMIUM_DEFAULT;
+        const rate = Number(window.localStorage ? localStorage.getItem(key) : null);
+        return isValidPremiumRate(rate) ? rate : null;
       } catch (err) {
-        return TRIPLES_PREMIUM_DEFAULT;
+        return null;
       }
     }
 
-    function saveTriplesPremium(rate) {
+    // Both rates are always saved together. The doubles rate did not exist before Version 3.6, so
+    // every driver confirms both once, even with a triples rate already on the device.
+    function savePremiumRates(rates) {
       try {
-        if (window.localStorage) localStorage.setItem(TRIPLES_PREMIUM_KEY, String(rate));
+        if (!window.localStorage) return;
+        localStorage.setItem(DOUBLES_PREMIUM_KEY, String(rates.doubles));
+        localStorage.setItem(TRIPLES_PREMIUM_KEY, String(rates.triples));
       } catch (err) {
-        console.warn('Could not persist triples premium:', err);
+        console.warn('Could not persist premium rates:', err);
       }
+    }
+
+    function hasPremiumRates() {
+      return loadPremiumRate(DOUBLES_PREMIUM_KEY) !== null && loadPremiumRate(TRIPLES_PREMIUM_KEY) !== null;
     }
 
     // Last "Triples Certified?" answer: true, false, or null before the first answer.
@@ -5638,35 +5700,56 @@
     }
 
     // Reads a typed premium. Returns null (after telling the driver why) when it can't be right.
-    function parseTriplesPremium(text, hourlyRate) {
+    function parsePremiumRate(text, type, hourlyRate) {
+      const example = (type === 'doubles' ? DOUBLES_PREMIUM_DEFAULT : TRIPLES_PREMIUM_DEFAULT).toFixed(2);
       const rate = Math.round(Number(text) * 100) / 100;
-      if (!isValidTriplesPremium(rate)) {
-        showToast('Please enter a valid triples premium, such as 0.85.', 'error');
+      if (!isValidPremiumRate(rate)) {
+        showToast(`Please enter a valid ${type} premium, such as ${example}.`, 'error');
         return null;
       }
-      if (hourlyRate && rate >= hourlyRate) {
-        showToast('The triples premium is only the extra amount per hour (such as 0.85), not your full wage.', 'error');
+      if (rate >= Math.min(hourlyRate || Infinity, PREMIUM_RATE_LIMIT)) {
+        showToast(`The ${type} premium is only the extra amount per hour (such as ${example}), not your full wage.`, 'error');
         return null;
       }
       return rate;
     }
 
-    // Rate saved with a workday. Days logged before triples support use the contract default,
-    // not the current setting, so changing the setting never alters past pay.
-    function getWorkdayTriplesRate(dailyId, logs) {
-      const login = (logs || []).find(l => l.actionType === 'LOGIN_SW' &&
-        (!dailyId || l.dailyId === dailyId) && isValidTriplesPremium(l.triplesPremiumRate));
-      return login ? login.triplesPremiumRate : TRIPLES_PREMIUM_DEFAULT;
+    // Reads a doubles + triples pair of inputs, or returns null when either one is wrong.
+    function readPremiumRateInputs(doublesId, triplesId, hourlyRate) {
+      const rates = {};
+      for (const [type, id] of [['doubles', doublesId], ['triples', triplesId]]) {
+        const input = document.getElementById(id);
+        rates[type] = parsePremiumRate(input?.value, type, hourlyRate);
+        if (rates[type] === null) { input?.focus(); return null; }
+      }
+      return rates;
     }
 
-    // Updates every place a workday keeps its triples answer / rate (a reopened day has several logins).
-    function setWorkdayTriples(dailyId, { certified, rate }) {
+    // Rate saved with a workday. Days logged before a rate was recorded use the contract default,
+    // not the current setting, so changing the setting never alters past pay.
+    function getWorkdayPremiumRate(field, fallback, dailyId, logs) {
+      const login = (logs || []).find(l => l.actionType === 'LOGIN_SW' &&
+        (!dailyId || l.dailyId === dailyId) && isValidPremiumRate(l[field]));
+      return login ? login[field] : fallback;
+    }
+
+    function getWorkdayDoublesRate(dailyId, logs) {
+      return getWorkdayPremiumRate('doublesPremiumRate', DOUBLES_PREMIUM_DEFAULT, dailyId, logs);
+    }
+
+    function getWorkdayTriplesRate(dailyId, logs) {
+      return getWorkdayPremiumRate('triplesPremiumRate', TRIPLES_PREMIUM_DEFAULT, dailyId, logs);
+    }
+
+    // Updates every place a workday keeps its triples answer / premium rates (a reopened day has several logins).
+    function setWorkdayPremiums(dailyId, { certified, doublesRate, triplesRate }) {
       if (!dailyId) return;
       const targets = appState.logs.filter(l => l.actionType === 'LOGIN_SW' && l.dailyId === dailyId);
       if (appState.dailyRecords[dailyId]) targets.push(appState.dailyRecords[dailyId]);
       targets.forEach(t => {
         if (certified !== undefined) t.triplesCertified = certified;
-        if (rate !== undefined) t.triplesPremiumRate = rate;
+        if (doublesRate !== undefined) t.doublesPremiumRate = doublesRate;
+        if (triplesRate !== undefined) t.triplesPremiumRate = triplesRate;
       });
       const s = appState.session;
       if (certified !== undefined && s && s.active && s.dailyId === dailyId) s.triplesCertified = certified;
@@ -5688,7 +5771,7 @@
       const triples = departs.find(l => isTriplesEquipment(l.equipment));
       if (triples) return { type: 'triples', label: 'Triples', depart: triples, perHour: getWorkdayTriplesRate(triples.dailyId, dayLogs) };
       const doubles = departs.find(l => isDoublesEquipment(l.equipment));
-      if (doubles) return { type: 'doubles', label: 'Doubles', depart: doubles, perHour: DOUBLES_PREMIUM_PER_HOUR };
+      if (doubles) return { type: 'doubles', label: 'Doubles', depart: doubles, perHour: getWorkdayDoublesRate(doubles.dailyId, dayLogs) };
       return null;
     }
 
@@ -5854,7 +5937,14 @@
       if (!modal || !input) return;
       const saved = loadHourlyRate();
       input.value = saved ? saved.toFixed(2) : '';
-      document.getElementById('triplesPremiumInput').value = loadTriplesPremium().toFixed(2);
+      // Until both rates have been entered, they start blank so nobody saves a rate they did not check.
+      const ready = hasPremiumRates();
+      const savedTriples = loadPremiumRate(TRIPLES_PREMIUM_KEY);
+      document.getElementById('doublesPremiumInput').value = ready ? loadPremiumRate(DOUBLES_PREMIUM_KEY).toFixed(2) : '';
+      document.getElementById('triplesPremiumInput').value = ready ? savedTriples.toFixed(2) : '';
+      const savedHint = document.getElementById('savedTriplesHint');
+      savedHint.textContent = savedTriples ? `Triples currently saved: ${formatMoney(savedTriples)}/hr. Enter it again to confirm, or correct it.` : '';
+      savedHint.classList.toggle('hidden', ready || !savedTriples);
       modal.classList.remove('hidden');
       modal.classList.add('flex');
       setTimeout(() => { input.focus(); input.select(); }, 50);
@@ -5876,14 +5966,14 @@
         return;
       }
       const rounded = Math.round(rate * 100) / 100;
-      const triplesRate = parseTriplesPremium(document.getElementById('triplesPremiumInput')?.value, rounded);
-      if (triplesRate === null) return;
+      const premiumRates = readPremiumRateInputs('doublesPremiumInput', 'triplesPremiumInput', rounded);
+      if (!premiumRates) return;
       saveHourlyRate(rounded);
-      saveTriplesPremium(triplesRate);
+      savePremiumRates(premiumRates);
       closeHourlyRatePrompt();
       renderDailyPay(currentPayDate || getLocalDateStr());
       updateHomePayBadge();
-      showToast(`Hourly rate set to ${formatMoney(rounded)}/hr.`, 'success');
+      showToast(`Pay rates saved: ${formatMoney(rounded)}/hr, doubles +${formatMoney(premiumRates.doubles)}, triples +${formatMoney(premiumRates.triples)}.`, 'success');
     }
 
     function shiftPayDate(deltaDays) {
@@ -6009,7 +6099,7 @@
               : 'bg-stone-50 dark:bg-cab-800 border-stone-200 dark:border-cab-700 text-stone-600 dark:text-stone-300'}">
               ${premium
                 ? `<strong>${premium.label} premium applied (+${formatMoney(premium.perHour)}/hr, entire shift)</strong> — Depart at ${escapeHtml(premium.depart.time)}: ${escapeHtml(describePremiumConfig(premium.depart.equipment))}.${premium.type === 'triples' ? ' This replaces the doubles premium.' : ''}`
-                : `No doubles or triples departure logged — base rate is your hourly rate. Departing with two trailers, a trailer + dolly, or bobtail with a dolly adds ${formatMoney(DOUBLES_PREMIUM_PER_HOUR)}/hr for the whole shift; triples add ${formatMoney(getWorkdayTriplesRate('', r.dayLogs))}/hr instead.`}
+                : `No doubles or triples departure logged — base rate is your hourly rate. Departing with two trailers, a trailer + dolly, or bobtail with a dolly adds ${formatMoney(getWorkdayDoublesRate('', r.dayLogs))}/hr for the whole shift; triples add ${formatMoney(getWorkdayTriplesRate('', r.dayLogs))}/hr instead.`}
             </div>
           ` : `
             <div class="rounded-xl px-3 py-2.5 border text-xs bg-feeder-gold/10 border-feeder-gold/40 text-stone-700 dark:text-amber-100">
@@ -6544,7 +6634,9 @@
         // Version 3.5 (triples): added at the end so existing spreadsheets keep their column order.
         'Trailer_3_ID', 'Trailer_3_Pos', 'Trailer_3_Current_SLIC', 'Trailer_3_Dest_SLIC', 'Trailer_3_Vol_%',
         'Trailer3_Inspection_Date', 'Trailer3_Registration_Verified', 'Trailer3_Certification',
-        'Dolly_2_ID', 'Dolly2_Certification', 'Triples_Certified', 'Triples_Premium_Per_Hour'
+        'Dolly_2_ID', 'Dolly2_Certification', 'Triples_Certified', 'Triples_Premium_Per_Hour',
+        // Version 3.6
+        'Doubles_Premium_Per_Hour'
       ];
 
       const esc = (v) => `"${(v === null || v === undefined ? '' : String(v)).replace(/"/g, '""')}"`;
@@ -6582,7 +6674,8 @@
           toInspMmYy(t3.inspectionDate), t3.id ? (t3.registrationVerified ? 'YES' : 'NO') : '', entryUnitCertText(item, 'trailer', t3.id),
           eq.dolly2Id, entryUnitCertText(item, 'dolly', eq.dolly2Id),
           typeof item.triplesCertified === 'boolean' ? (item.triplesCertified ? 'YES' : 'NO') : '',
-          isValidTriplesPremium(item.triplesPremiumRate) ? item.triplesPremiumRate.toFixed(2) : ''
+          isValidPremiumRate(item.triplesPremiumRate) ? item.triplesPremiumRate.toFixed(2) : '',
+          isValidPremiumRate(item.doublesPremiumRate) ? item.doublesPremiumRate.toFixed(2) : ''
         ].map(esc).join(',');
       });
 
@@ -7041,14 +7134,18 @@
               ${Object.keys(SCHEDULES).map(k => `<option value="${k}" ${k === getEntrySchedule(item) ? 'selected' : ''}>${escapeHtml(SCHEDULES[k].label)}</option>`).join('')}
             </select>
           </div>
+          <div>
+            ${editLabel('editTriplesCertified', 'Triples Certified?')}
+            <select id="editTriplesCertified" class="${editInputClass('font-bold')}">
+              ${typeof item.triplesCertified === 'boolean' ? '' : '<option value="" selected>Not answered</option>'}
+              <option value="yes" ${item.triplesCertified === true ? 'selected' : ''}>Yes</option>
+              <option value="no" ${item.triplesCertified === false ? 'selected' : ''}>No</option>
+            </select>
+          </div>
           <div class="grid grid-cols-2 gap-3">
             <div>
-              ${editLabel('editTriplesCertified', 'Triples Certified?')}
-              <select id="editTriplesCertified" class="${editInputClass('font-bold')}">
-                ${typeof item.triplesCertified === 'boolean' ? '' : '<option value="" selected>Not answered</option>'}
-                <option value="yes" ${item.triplesCertified === true ? 'selected' : ''}>Yes</option>
-                <option value="no" ${item.triplesCertified === false ? 'selected' : ''}>No</option>
-              </select>
+              ${editLabel('editDoublesPremium', 'Doubles Premium ($/hr)')}
+              <input type="number" id="editDoublesPremium" inputmode="decimal" step="0.01" min="0.01" required value="${getWorkdayDoublesRate(item.dailyId, [item]).toFixed(2)}" class="${editInputClass('font-mono font-bold')}" />
             </div>
             <div>
               ${editLabel('editTriplesPremium', 'Triples Premium ($/hr)')}
@@ -7264,10 +7361,10 @@
         newOdo = raw ? Number(raw) : null;
       }
 
-      let newTriplesRate = null;
+      let newPremiumRates = null;
       if (type === 'LOGIN_SW') {
-        newTriplesRate = parseTriplesPremium(val('editTriplesPremium'), loadHourlyRate());
-        if (newTriplesRate === null) return;
+        newPremiumRates = readPremiumRateInputs('editDoublesPremium', 'editTriplesPremium', loadHourlyRate());
+        if (!newPremiumRates) return;
       }
 
       track('Date', item.date, newDate);
@@ -7293,17 +7390,22 @@
         const yesNo = (v) => v === true ? 'Yes' : (v === false ? 'No' : '');
         const answer = val('editTriplesCertified');
         const newCertified = answer === 'yes' ? true : (answer === 'no' ? false : item.triplesCertified);
+        const oldDoublesRate = getWorkdayDoublesRate(item.dailyId, [item]);
         const oldTriplesRate = getWorkdayTriplesRate(item.dailyId, [item]);
-        const triplesUpdate = {};
+        const premiumUpdate = {};
         if (newCertified !== item.triplesCertified) {
           track('Triples Certified', yesNo(item.triplesCertified), yesNo(newCertified));
-          triplesUpdate.certified = item.triplesCertified = newCertified;
+          premiumUpdate.certified = item.triplesCertified = newCertified;
         }
-        if (newTriplesRate !== oldTriplesRate) {
-          track('Triples premium', formatMoney(oldTriplesRate), formatMoney(newTriplesRate));
-          triplesUpdate.rate = item.triplesPremiumRate = newTriplesRate;
+        if (newPremiumRates.doubles !== oldDoublesRate) {
+          track('Doubles premium', formatMoney(oldDoublesRate), formatMoney(newPremiumRates.doubles));
+          premiumUpdate.doublesRate = item.doublesPremiumRate = newPremiumRates.doubles;
         }
-        setWorkdayTriples(item.dailyId, triplesUpdate);
+        if (newPremiumRates.triples !== oldTriplesRate) {
+          track('Triples premium', formatMoney(oldTriplesRate), formatMoney(newPremiumRates.triples));
+          premiumUpdate.triplesRate = item.triplesPremiumRate = newPremiumRates.triples;
+        }
+        setWorkdayPremiums(item.dailyId, premiumUpdate);
       }
 
       let taskBase = '';
@@ -7894,6 +7996,11 @@
         document.getElementById('loginTriplesButtons')?.scrollIntoView({ block: 'center', behavior: 'smooth' });
         return null;
       }
+      let premiumRates = null;
+      if (document.getElementById('loginPremiumRates')) {
+        premiumRates = readPremiumRateInputs('loginDoublesPremium', 'loginTriplesPremium', loadHourlyRate());
+        if (!premiumRates) return null;
+      }
       if (!homeDomicile) { showToast('Please enter your Home Domicile SLIC.', 'error'); return null; }
       if (!/^\d{4}-\d{2}-\d{2}$/.test(dateVal)) { showToast('Please enter a valid date.', 'error'); return null; }
 
@@ -7907,7 +8014,7 @@
           'Daily ID Already Exists',
           `Daily ID ${dailyId} was already used${existing.punchOutAt ? ' and punched out' : ''}. ` +
           `Reopen this same workday instead of creating a duplicate? Leg numbering continues from Leg ${(existing.tripCount || 0) + 1}` +
-          ` and the Home Domicile recorded for this Daily ID (${recDom}) is kept.`,
+          ` and the Home Domicile (${recDom}) and premium rates recorded for this Daily ID are kept.`,
           () => {
             v2LoginReopenConfirmed = true;
             submitWorkflowAction({ preventDefault() {} });
@@ -7923,6 +8030,7 @@
         typedDomicile: homeDomicile,
         schedule: SCHEDULES[loginSelectedSchedule] ? loginSelectedSchedule : '5x8',
         triplesCertified: loginTriplesCertified,
+        premiumRates,
         homeDomicile: existing && existing.homeDomicile ? existing.homeDomicile : homeDomicile,
         reopen: Boolean(existing)
       };
@@ -7956,9 +8064,15 @@
       }
       rec.schedule = info.schedule || rec.schedule || '5x8';
       saveScheduleDefault(rec.schedule);
-      // The triples rate is fixed for the workday at its first login, so later rate changes
-      // never alter pay already earned.
-      if (!isValidTriplesPremium(rec.triplesPremiumRate)) rec.triplesPremiumRate = loadTriplesPremium();
+      if (info.premiumRates) savePremiumRates(info.premiumRates);
+      // Premium rates are fixed for the workday at its first login, so later rate changes never
+      // alter pay already earned. A reopened day keeps the rates it was worked under.
+      if (!isValidPremiumRate(rec.doublesPremiumRate)) {
+        rec.doublesPremiumRate = (info.reopen ? null : loadPremiumRate(DOUBLES_PREMIUM_KEY)) || getWorkdayDoublesRate(info.dailyId, appState.logs);
+      }
+      if (!isValidPremiumRate(rec.triplesPremiumRate)) {
+        rec.triplesPremiumRate = (info.reopen ? null : loadPremiumRate(TRIPLES_PREMIUM_KEY)) || getWorkdayTriplesRate(info.dailyId, appState.logs);
+      }
       rec.triplesCertified = info.triplesCertified;
       saveTriplesCertifiedDefault(info.triplesCertified);
 
@@ -7988,6 +8102,7 @@
       entry.swTime = info.swTime;
       entry.schedule = rec.schedule;
       entry.triplesCertified = rec.triplesCertified;
+      entry.doublesPremiumRate = rec.doublesPremiumRate;
       entry.triplesPremiumRate = rec.triplesPremiumRate;
       entry.reason = info.reopen ? 'Workday Reopened' : '';
     }
@@ -8850,7 +8965,8 @@
       document.getElementById('premiumPayDetails').innerHTML = `
         <div>Leg ${trip.tripNumber} • Departed ${escapeHtml(trip.departTime)}</div>
         <div>Daily ID ${escapeHtml(trip.dailyId)}</div>
-        ${isTriplesEquipment(trip.equipment) ? `<div class="font-black text-feeder-gold text-sm">Triples: +${formatMoney(getWorkdayTriplesRate(trip.dailyId, appState.logs))}/hr for the entire shift</div>` : ''}
+        ${isTriplesEquipment(trip.equipment) ? `<div class="font-black text-feeder-gold text-sm">Triples: +${formatMoney(getWorkdayTriplesRate(trip.dailyId, appState.logs))}/hr for the entire shift</div>`
+          : `<div class="font-black text-feeder-gold text-sm">Doubles: +${formatMoney(getWorkdayDoublesRate(trip.dailyId, appState.logs))}/hr for the entire shift</div>`}
       `;
       overlay.classList.remove('hidden');
       overlay.classList.add('flex');
