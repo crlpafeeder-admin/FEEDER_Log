@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   =============================================================================
-  Feeder Daily Log — Version 3.95 (build 3.95.0+20261229.27)
+  Feeder Daily Log — Version 3.96 (build 3.96.0+20261231.28)
   Copyright 2026 Michael Pyles crlpa.feeder@gmail.com All Rights Reserved
 
   This software and its source code (HTML, CSS and JavaScript) are proprietary.
@@ -15,7 +15,7 @@
   <meta name="author" content="Michael Pyles" />
   <meta name="copyright" content="Copyright 2026 Michael Pyles crlpa.feeder@gmail.com All Rights Reserved" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Feeder Daily Log Version 3.95</title>
+  <title>Feeder Daily Log Version 3.96</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600;700;800&display=swap" rel="stylesheet">
   <script>
@@ -46,7 +46,7 @@
     };
   </script>
   <style>
-    /* Feeder Daily Log — Version 3.95 | Copyright 2026 Michael Pyles crlpa.feeder@gmail.com All Rights Reserved */
+    /* Feeder Daily Log — Version 3.96 | Copyright 2026 Michael Pyles crlpa.feeder@gmail.com All Rights Reserved */
     body {
       -webkit-tap-highlight-color: transparent;
       min-height: 100vh;
@@ -308,6 +308,18 @@
     .slic-note button { min-height: 44px; padding: 0 16px; border-radius: 10px; font-size: 14px; font-weight: 800; color: #fff; }
     .slic-note button:first-child { background: var(--v3-yellow); color: #111; }
 
+    /* Nearby facilities from GPS, under a SLIC field. Suggestions only: nothing fills in without a tap. */
+    .gps-sug { grid-column: 1 / -1; }
+    .gps-sug-main { width: 100%; min-height: 56px; padding: 8px 8px 8px 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px; text-align: left; border-radius: 12px; background: #12281B; border: 1px solid var(--v3-green); }
+    .gps-sug-main > span:first-child { min-width: 0; overflow-wrap: anywhere; }
+    .gps-sug-main strong { display: block; font-size: 14px; line-height: 1.35; font-weight: 800; color: #fff; }
+    .gps-sug-main small { display: block; font-size: 13px; line-height: 1.35; color: rgba(255,255,255,0.75); }
+    .gps-sug-use { flex: none; padding: 9px 14px; border-radius: 9px; background: var(--v3-yellow); color: #111; font-size: 14px; font-weight: 900; }
+    .gps-sug-more { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 6px; font-size: 13px; font-weight: 700; color: #57534e; }
+    .dark .gps-sug-more { color: rgba(255,255,255,0.7); }
+    .gps-sug-more button { min-height: 44px; padding: 0 12px; border-radius: 10px; background: #1F1F22; border: 1px solid #3A3A3F; color: #fff; font-size: 13px; font-weight: 800; }
+    .gps-sug button:focus-visible { outline: 2px solid var(--v3-yellow); outline-offset: 2px; }
+
     /* Add / Edit Location form: slides up over the current screen */
     .dir-scrim { position: fixed; inset: 0; z-index: 57; background: rgba(0,0,0,0.6); }
     .dir-sheet { position: fixed; left: 0; right: 0; bottom: 0; z-index: 58; max-width: 40rem; margin: 0 auto; max-height: 92vh; max-height: 92dvh; overflow-y: auto; overscroll-behavior: contain; background: #141416; color: #fff; border: 1px solid var(--v3-border); border-bottom: 0; border-radius: 24px 24px 0 0; padding: 0 16px calc(16px + env(safe-area-inset-bottom)); animation: dirSheetIn 200ms cubic-bezier(0.22, 1, 0.36, 1); }
@@ -440,7 +452,7 @@
           FEEDER DAILY LOG
         </h1>
         <div class="text-sm font-mono font-extrabold tracking-[0.25em] text-feeder-gold">
-          VERSION <span data-app-version>3.95</span> · BUILD <span data-app-build-number>27</span>
+          VERSION <span data-app-version>3.96</span> · BUILD <span data-app-build-number>28</span>
         </div>
       </div>
 
@@ -584,8 +596,8 @@
             <path d="M100 6c30 20 60 28 92 30v76c0 56-40 92-92 112C48 204 8 168 8 112V36c32-2 62-10 92-30z" fill="#FFB400"/>
             <path d="M70 62h74l-8 26H98v20h32l-7 24H98v44H70z" fill="#FFFFFF"/>
           </svg>
-          <div class="v3-wm-version">FEEDER DAILY LOG · VERSION <span data-app-version>3.95</span></div>
-          <div class="v3-wm-build" data-app-build>3.95.0+20261229.27</div>
+          <div class="v3-wm-version">FEEDER DAILY LOG · VERSION <span data-app-version>3.96</span></div>
+          <div class="v3-wm-build" data-app-build>3.96.0+20261231.28</div>
         </div>
         <div id="v3UndoSlot" class="v3-undo-slot" aria-live="polite"></div>
       </div>
@@ -1102,7 +1114,7 @@
       <div class="dir-bar"><h3>Duty Status</h3><button type="button" class="dir-add" data-dlact="add">+ Sleeper or Correction</button></div>
       <div id="dlRows" class="dir-list"></div>
       <div id="dlChanges"></div>
-      <p class="dir-hint">Tap a line to add the city and state, or to correct it. Time outside your logged shifts is shown as off duty.</p>
+      <p class="dir-hint">Tap a line to add the city and state, or to correct it. Time outside your logged shifts is shown as off duty. Cities on the road come from GPS: © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener" class="underline">OpenStreetMap contributors</a>.</p>
 
       <div class="dl-card">
         <h3>Trip Details</h3>
@@ -1155,7 +1167,7 @@
     <section id="manualView" class="hidden v3-manual" aria-label="Driver Manual">
       <div class="v3-man-card v3-man-cover">
         <h2 id="manTop" class="v3-man-title" tabindex="-1">Driver Manual</h2>
-        <p class="v3-man-ver">Version <span data-app-version>3.95</span> · Build <span data-app-build>3.95.0+20261229.27</span></p>
+        <p class="v3-man-ver">Version <span data-app-version>3.96</span> · Build <span data-app-build>3.96.0+20261231.28</span></p>
         <p>Quick field reference for feeder drivers.</p>
         <p class="v3-man-flow">Log In → Pre-Trip → Depart → Arrive → Punch Out</p>
       </div>
@@ -1205,7 +1217,7 @@
           <li>From Home, tap the big yellow <strong>LOGIN (SW)</strong> button.</li>
           <li>Enter your <strong>Job #</strong> (becomes part of the Daily ID), <strong>SW (Start Work) time</strong>, and <strong>Home Domicile SLIC</strong>.</li>
           <li>Answer <strong>Triples Certified?</strong> Yes or No. The app remembers your answer for the next login. Yes does not add pay by itself: the triples premium applies only when you depart with three trailers.</li>
-          <li><strong>First login only:</strong> enter your <strong>Doubles premium</strong> and <strong>Triples premium</strong> — the extra dollars per hour added to your rate, not your full wage. The app remembers both and does not ask again. Change them any time with <strong>Change Pay Rates</strong> on the Pay page, or <strong>Pay Rates</strong> in the menu (☰).</li>
+          <li><strong>First login only:</strong> enter your <strong>Doubles premium</strong>, and your <strong>Triples premium</strong> if you answered Yes to Triples Certified — the extra dollars per hour added to your rate, not your full wage. The app remembers them and does not ask again. Change them any time with <strong>Change Pay Rates</strong> on the Pay page, or <strong>Pay Rates</strong> in the menu (☰).</li>
           <li>Tap <strong>+ Add note</strong> if you want to save a note with your login.</li>
           <li>Date and GPS are captured automatically. Use “Stamp Now + GPS” if you need a fresh stamp.</li>
           <li>Save.</li>
@@ -1247,7 +1259,7 @@
           <li>On Depart you can drop equipment at the hub if needed.</li>
           <li>On Arrive you choose what to keep or drop.</li>
           <li>Bobtail is detected automatically when there are no trailers and no dolly.</li>
-          <li><strong>Triples</strong> — Choose <strong>Middle</strong> or add a third trailer in Pre-Trip. The app then asks for Dolly #1 and Dolly #2; both are required. You must be Triples Certified for the workday.</li>
+          <li><strong>Triples</strong> — Choose <strong>Middle</strong> or add a third trailer in Pre-Trip. The app then asks for Dolly #1 and Dolly #2; both are required. You must be Triples Certified for the workday; <strong>Middle</strong> is not offered if you answered No at login.</li>
           <li>If you drop a trailer from a set of triples, the Middle trailer becomes Lead or Tail automatically.</li>
           <li>Premium Service Pay is calculated from the equipment on the Depart entry.</li>
         </ul>
@@ -1297,6 +1309,7 @@
         <h4 id="manDirectory">UPS Facility Directory</h4>
         <p>Look up a location by SLIC, code, name, address, or city. Tap a location for its address, phone, and notes. Tap ☆ to add it to Favorites.</p>
         <p>Tap <strong>Edit</strong> to correct a location, or <strong>+ Add Location</strong> for a new one. <strong>Restore Original</strong> undoes your edits. Your changes stay on this device and are included in Export JSON.</p>
+        <p>In Pre-Trip and Arrive, the app suggests the facility closest to your GPS position. Tap <strong>USE</strong> to fill it in; nothing changes unless you tap. It works without a signal. If a facility is never suggested, open it here while you are there, tap <strong>Edit</strong>, then <strong>Use My GPS</strong>.</p>
         <p>If you enter a SLIC that isn’t in the directory, a note appears under the field. Tap <strong>Add Location</strong> to save it, or <strong>Skip</strong> to stop the notes until your next Arrive. You can always save your entry without adding the location.</p>
         <h4>Timeline</h4>
         <p>Visual day view with nodes, durations, mileage, and GPS trail. Copy summary or export the day as PDF.</p>
@@ -1307,7 +1320,7 @@
           <li><strong>On duty</strong> — Everything else you are paid for, including paid breaks, pit stops, repairs, and hub holds.</li>
           <li><strong>Off duty</strong> — Unpaid meals and all time outside your shifts.</li>
         </ul>
-        <p>Tap a line to add the city and state or correct it. Use <strong>+ Sleeper or Correction</strong> to change any time range. Facility stops fill in from the directory; stops on the road need a place from you.</p>
+        <p>Tap a line to add the city and state or correct it. Use <strong>+ Sleeper or Correction</strong> to change any time range. Facility stops fill in from the directory. For a break, meal, or delay on the road, the city fills in from GPS when you have a signal, or as soon as it returns; if it is missing or wrong, tap the line and type it or use <strong>Use GPS Location</strong>. In rural areas GPS may give the township. City names © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>.</p>
         <p>Tap <strong>Review &amp; Sign</strong> once the day is over or you have punched out. If anything on that day changes later, the log shows as not signed until you sign it again. <strong>Download PDF</strong> works with or without a signature.</p>
         <h4>Pay</h4>
         <p>Set your hourly rate once. The app applies overtime (1.5× after 8 h on 5×8 or 10 h on 4×10), double time on holidays and the 7th consecutive day, holiday pay, and the equipment premium: the doubles or triples amount you entered. A premium covers the entire shift. The two do not stack; if you pull both in one shift, triples applies. Each workday keeps the premium rates it was logged with, so a rate change applies from your next login. To correct one day, edit its Login entry. Switch dates to see daily or weekly totals.</p>
@@ -1364,7 +1377,7 @@
           <li><strong>Check for Update</strong> — Looks for a newer version. If there is one, tap <strong>Update Now</strong> to reload the app. If you use a linked backup file, link it again afterwards with Sync File.</li>
           <li><strong>Email and support</strong> — Send a message, or buy the developer a cup of coffee with PayPal or Venmo.</li>
         </ul>
-        <p><strong>Feeder Daily Log Version <span data-app-version>3.95</span></strong><br>Build <span class="v3-man-mono" data-app-build>3.95.0+20261229.27</span><br>&copy; 2026 Michael Pyles · <a href="mailto:crlpa.feeder@gmail.com">crlpa.feeder@gmail.com</a> · All Rights Reserved</p>
+        <p><strong>Feeder Daily Log Version <span data-app-version>3.96</span></strong><br>Build <span class="v3-man-mono" data-app-build>3.96.0+20261231.28</span><br>&copy; 2026 Michael Pyles · <a href="mailto:crlpa.feeder@gmail.com">crlpa.feeder@gmail.com</a> · All Rights Reserved</p>
       </article>
 
       <p class="v3-man-tip">This manual covers normal day-to-day use. The app enforces the correct sequence so you cannot log out-of-order actions, which keeps your records clean for payroll and audits.</p>
@@ -1466,7 +1479,7 @@
       <button type="button" class="v3-drawer-item" onclick="openAboutCard()">
         <span class="v3-di-icon" aria-hidden="true"><svg class="w-5 h-5 mx-auto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.5v.01"/></svg></span><span class="v3-di-label">About &amp; Support</span>
       </button>
-      <div class="v3-drawer-about">Version <span data-app-version>3.95</span> · Build <span data-app-build-number>27</span></div>
+      <div class="v3-drawer-about">Version <span data-app-version>3.96</span> · Build <span data-app-build-number>28</span></div>
     </div>
   </nav>
 
@@ -1476,8 +1489,8 @@
     <div class="v3-modal-card about-card">
       <div class="text-center">
         <h3 id="aboutTitle" tabindex="-1" class="text-xl font-black text-[#FFB400]">About &amp; Support</h3>
-        <div class="text-[15px] font-bold text-white mt-1">Feeder Daily Log · Version <span data-app-version>3.95</span></div>
-        <button type="button" onclick="copyAppBuild()" title="Tap to copy the build number" class="min-h-[36px] px-2 font-mono text-[12px] text-white/65 hover:text-[#FFB400]">Build <span data-app-build>3.95.0+20261229.27</span> ⧉</button>
+        <div class="text-[15px] font-bold text-white mt-1">Feeder Daily Log · Version <span data-app-version>3.96</span></div>
+        <button type="button" onclick="copyAppBuild()" title="Tap to copy the build number" class="min-h-[36px] px-2 font-mono text-[12px] text-white/65 hover:text-[#FFB400]">Build <span data-app-build>3.96.0+20261231.28</span> ⧉</button>
       </div>
 
       <dl class="about-times">
@@ -1634,7 +1647,7 @@
         </div>
       </div>
       <div>
-        <div class="grid grid-cols-2 gap-3">
+        <div id="premiumRateFields" class="grid grid-cols-2 gap-3">
         <div>
           <label for="doublesPremiumInput" class="block text-xs font-bold text-stone-500 dark:text-stone-400 mb-1">Doubles Premium (+$/hr)</label>
           <div class="relative">
@@ -1643,7 +1656,7 @@
               class="w-full rounded-xl bg-stone-50 dark:bg-cab-800 border border-stone-300 dark:border-cab-700 pl-7 pr-3 py-2.5 font-mono text-base font-black focus:outline-none focus:border-feeder-gold" />
           </div>
         </div>
-        <div>
+        <div id="triplesPremiumBox">
           <label for="triplesPremiumInput" class="block text-xs font-bold text-stone-500 dark:text-stone-400 mb-1">Triples Premium (+$/hr)</label>
           <div class="relative">
             <span class="absolute left-3 top-1/2 -translate-y-1/2 font-mono font-black text-stone-400">$</span>
@@ -1753,18 +1766,18 @@
 
   <script>
     // =========================================================================
-    // Feeder Daily Log — Version 3.95
+    // Feeder Daily Log — Version 3.96
     // Copyright 2026 Michael Pyles crlpa.feeder@gmail.com All Rights Reserved
     // =========================================================================
 
     // ---------- App version & build number (bump these two lines each release) ----------
     // CACHE_NAME in sw.js must end with the same APP_VERSION: Check for Update compares the two.
     // Build = release date (YYYYMMDD) + production release count. 3.0 was release 13.
-    const APP_VERSION = '3.95.0';
-    const APP_BUILD = '20261229.27';
-    const APP_VERSION_SHORT = APP_VERSION.split('.').slice(0, 2).join('.');   // "3.95"
-    const APP_BUILD_FULL = `${APP_VERSION}+${APP_BUILD}`;                     // "3.95.0+20261229.27"
-    const APP_BUILD_NUMBER = APP_BUILD.split('.').pop();                       // "27"
+    const APP_VERSION = '3.96.0';
+    const APP_BUILD = '20261231.28';
+    const APP_VERSION_SHORT = APP_VERSION.split('.').slice(0, 2).join('.');   // "3.96"
+    const APP_BUILD_FULL = `${APP_VERSION}+${APP_BUILD}`;                     // "3.96.0+20261231.28"
+    const APP_BUILD_NUMBER = APP_BUILD.split('.').pop();                       // "28"
 
     // Fills every on-screen version label (watermark, side menu, About & Support, intro splash, tab title).
     function applyAppVersionLabels() {
@@ -2700,6 +2713,8 @@
                 formLink.classList.remove('hidden');
               }
               if (userInitiated) showToast(`GPS updated (±${acc}m)`, 'success');
+              renderGpsSuggestions();
+              applyLateFix();
             } catch (cbErr) {
               // Safe ignore
             }
@@ -2721,6 +2736,230 @@
         if (headerLabel) headerLabel.textContent = 'GPS Error';
       }
     }
+
+    // =========================================================================
+    // VERSION 3.96 — NEAREST FACILITY & CITY FROM GPS
+    //
+    // Nearest facility works offline: it compares the GPS fix with the positions in
+    // slic-directory.json. The city of an on-road stop needs a connection: it is asked for
+    // through /api/place (OpenStreetMap Nominatim) after the entry is saved, and retried
+    // later if there is no signal. Entries keep it as:
+    //   entry.place        = { city, state, source: 'gps' }
+    //   entry.placePending = true while the city still has to be looked up
+    // A city typed by the driver is stored with the Driver's Daily Log and always wins.
+    // =========================================================================
+    const PLACE_API = '/api/place';
+    const PLACE_CACHE_KEY = 'feeder_place_cache_v1';
+    const PLACE_CACHE_MAX = 500;
+    const PLACE_GAP_MS = 1100;                 // Nominatim allows at most one lookup per second
+    const ROAD_PLACE_ACTIONS = ['DELAY', 'PIT_STOP', 'NON_DRIVING', 'UNPAID_TIME', 'PUNCH_OUT_EW'];
+    const NEAR_MILES = 1;                      // close enough to say "Suggested"
+    const NEARBY_MILES = 25;
+
+    function haversineMiles(lat1, lon1, lat2, lon2) {
+      const rad = d => d * Math.PI / 180;
+      const a = Math.sin(rad(lat2 - lat1) / 2) ** 2 +
+        Math.cos(rad(lat1)) * Math.cos(rad(lat2)) * Math.sin(rad(lon2 - lon1) / 2) ** 2;
+      return 3958.8 * 2 * Math.asin(Math.min(1, Math.sqrt(a)));
+    }
+
+    // [{ it, miles }], closest first. Facilities with no map position are left out.
+    function nearestFacilities(lat, lon, directory, limit = 5) {
+      return directory
+        .filter(it => Number.isFinite(it.lat) && Number.isFinite(it.lon))
+        .map(it => ({ it, miles: haversineMiles(Number(lat), Number(lon), it.lat, it.lon) }))
+        .sort((a, b) => a.miles - b.miles)
+        .slice(0, limit);
+    }
+
+    // 'strong' = fresh and accurate, 'weak' = good enough for a list of nearby places, '' = don't use.
+    function getGpsQuality() {
+      if (!currentGPS.lat || !currentGPS.fixAt) return '';
+      const age = Date.now() - currentGPS.fixAt;
+      if (age < 120000 && currentGPS.accuracy <= 100) return 'strong';
+      return age < 600000 && currentGPS.accuracy <= 1000 ? 'weak' : '';
+    }
+
+    // Fills every suggestion box on the open form. Hidden when the field already has the closest one.
+    function renderGpsSuggestions() {
+      const boxes = document.querySelectorAll('[data-gpssug]');
+      if (!boxes.length) return;
+      const quality = getGpsQuality();
+      const near = quality ? nearestFacilities(currentGPS.lat, currentGPS.lng, directoryItems, 4).filter(n => n.miles <= NEARBY_MILES) : [];
+      const key = it => it.slic || it.code;
+      const miles = n => `${n.miles < 10 ? n.miles.toFixed(1) : Math.round(n.miles)} mi`;
+      boxes.forEach(box => {
+        const fieldId = box.dataset.gpssug;
+        const value = normalizeSlic(document.getElementById(fieldId)?.value);
+        const isSet = n => Boolean(value) && (n.it.slic === value || n.it.code === value);
+        const top = quality === 'strong' && near.length && near[0].miles <= NEAR_MILES ? near[0] : null;
+        if (!near.length || isSet(near[0])) {
+          box.innerHTML = '';
+          box.classList.add('hidden');
+          return;
+        }
+        const rest = near.filter(n => n !== top && !isSet(n)).slice(0, 3);
+        const info = top ? [locationPlace(top.it), top.it.phone.split(' / ')[0]].filter(Boolean).join(' · ') : '';
+        box.innerHTML = `
+          ${top ? `
+          <button type="button" class="gps-sug-main" data-slic="${escapeHtml(key(top.it))}">
+            <span><strong>📍 Suggested: ${escapeHtml(key(top.it))} – ${escapeHtml(locationTitle(top.it))} (${miles(top)})</strong>${info ? `<small>${escapeHtml(info)}</small>` : ''}</span>
+            <span class="gps-sug-use">USE</span>
+          </button>` : ''}
+          ${rest.length ? `<div class="gps-sug-more"><span>${top ? 'Also near:' : '📍 Nearest:'}</span>${rest.map(n => `
+            <button type="button" data-slic="${escapeHtml(key(n.it))}">${escapeHtml(key(n.it))} ${escapeHtml(locationTitle(n.it))} · ${miles(n)}</button>`).join('')}</div>` : ''}`;
+        box.classList.remove('hidden');
+      });
+    }
+
+    document.addEventListener('click', e => {
+      const btn = e.target.closest('[data-gpssug] [data-slic]');
+      if (btn) pickSlic(btn.closest('[data-gpssug]').dataset.gpssug, btn.dataset.slic);
+    });
+    document.addEventListener('input', e => {
+      if (document.querySelector(`[data-gpssug="${CSS.escape(e.target.id || '-')}"]`)) renderGpsSuggestions();
+    });
+
+    // City and state for a position: { city, state }, or null when it could not be looked up now
+    // (no signal, service busy). { city: '', state: '' } means there is no city there. Never throws.
+    // Positions are rounded to about 100 m, remembered on this device and asked for one at a time.
+    let placeQueue = Promise.resolve();
+    let placeAskedAt = 0;
+    function reverseGeocode(lat, lon) {
+      if (lat === null || lat === '' || lon === null || lon === '' || !Number.isFinite(Number(lat)) || !Number.isFinite(Number(lon))) {
+        return Promise.resolve(null);
+      }
+      const key = `${Number(lat).toFixed(3)},${Number(lon).toFixed(3)}`;
+      const job = placeQueue.then(() => lookUpPlace(key)).catch(() => null);
+      placeQueue = job;
+      return job;
+    }
+
+    function loadPlaceCache() {
+      try {
+        const cache = JSON.parse(localStorage.getItem(PLACE_CACHE_KEY));
+        return cache && typeof cache === 'object' && !Array.isArray(cache) ? cache : {};
+      } catch (err) {
+        return {};
+      }
+    }
+
+    async function lookUpPlace(key) {
+      const cache = loadPlaceCache();
+      if (cache[key]) return cache[key];
+      if (navigator.onLine === false) return null;
+      const wait = placeAskedAt + PLACE_GAP_MS - Date.now();
+      if (wait > 0) await new Promise(resolve => setTimeout(resolve, wait));
+      placeAskedAt = Date.now();
+      const abort = new AbortController();
+      const timer = setTimeout(() => abort.abort(), 10000);
+      try {
+        const [lat, lon] = key.split(',');
+        const res = await fetch(`${PLACE_API}?lat=${lat}&lon=${lon}`, { signal: abort.signal });
+        let place = { city: '', state: '' };
+        if (res.ok) {
+          const data = await res.json();
+          if (!data.city || !data.state) return null;
+          place = { city: String(data.city).toUpperCase().slice(0, 50), state: String(data.state).toUpperCase().slice(0, 2) };
+        } else if (res.status !== 404 || (await res.text()) !== 'No city here') {
+          return null;
+        }
+        cache[key] = place;
+        Object.keys(cache).slice(0, -PLACE_CACHE_MAX).forEach(k => { delete cache[k]; });
+        try { localStorage.setItem(PLACE_CACHE_KEY, JSON.stringify(cache)); } catch (err) {}
+        return place;
+      } catch (err) {
+        return null;
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
+    // The stop an entry belongs to: the end of a break or delay happened where it started.
+    function getPlaceEntry(entry) {
+      return (entry && entry.taskStartEntryId && appState.logs.find(l => l.id === entry.taskStartEntryId)) || entry;
+    }
+
+    // "HARRISBURG, PA" from GPS, or '' when it isn't known.
+    function getGpsPlace(entry) {
+      const src = getPlaceEntry(entry);
+      return src && src.place && typeof src.place === 'object' ? [src.place.city, src.place.state].filter(Boolean).join(', ') : '';
+    }
+
+    // Called for a new on-road entry. A fix that is old or rough, or an entry logged for another
+    // time, could name the wrong city, so those are left for the driver to fill in.
+    let lateFixEntryId = null;
+    function markEntryForPlace(entry) {
+      const [y, m, d] = entry.date.split('-').map(Number);
+      const logged = new Date(y, m - 1, d).getTime() + parseTimeToSeconds(entry.time) * 1000;
+      if (Math.abs(Date.parse(entry.createdAt) - logged) > 300000) return;
+      if (isFixUsableForPlace(entry.gps, Date.parse(entry.createdAt))) entry.placePending = true;
+      else { lateFixEntryId = entry.id; refreshGPS(false); }
+    }
+
+    function isFixUsableForPlace(gps, at) {
+      return Boolean(gps.lat && gps.fixAt) && at - gps.fixAt <= 300000 && gps.accuracy <= 5000;
+    }
+
+    // The entry was saved before the phone had a fix: use the first one within two minutes.
+    function applyLateFix() {
+      const entry = lateFixEntryId && appState.logs.find(l => l.id === lateFixEntryId);
+      if (!entry) { lateFixEntryId = null; return; }
+      const expired = Date.now() - Date.parse(entry.createdAt) > 120000;
+      if (!expired && !isFixUsableForPlace(currentGPS, Date.now())) return;
+      lateFixEntryId = null;
+      if (expired) return;
+      entry.gps = { lat: currentGPS.lat, lng: currentGPS.lng, accuracy: currentGPS.accuracy, fixAt: currentGPS.fixAt };
+      entry.placePending = true;
+      saveStateQuietly();
+      fillPendingPlaces();
+    }
+
+    // Saves a background change without cancelling the Undo bar for what the driver just did.
+    function saveStateQuietly() {
+      const undoIsCurrent = v3Undo && v3Undo.stamp === lastStateSaveStamp;
+      saveState();
+      if (undoIsCurrent) v3Undo.stamp = lastStateSaveStamp;
+    }
+
+    // Looks up the city of every entry still waiting for one. Stops at the first failure and
+    // tries again when the connection returns or the app is opened again.
+    let placeFillRunning = false;
+    async function fillPendingPlaces() {
+      if (placeFillRunning) return;
+      placeFillRunning = true;
+      try {
+        const tried = new Set();
+        for (;;) {
+          // A signed log is never changed behind the driver's back.
+          const next = appState.logs.find(l => l.placePending && !tried.has(l.id) && l.gps &&
+            !(appState.driverLogs[l.date] && appState.driverLogs[l.date].signed));
+          if (!next) break;
+          tried.add(next.id);
+          const place = await reverseGeocode(next.gps.lat, next.gps.lng);
+          if (!place) break;
+          // The entry may have been undone, deleted or reloaded while waiting.
+          const entry = appState.logs.find(l => l.id === next.id);
+          if (!entry || !entry.placePending) continue;
+          delete entry.placePending;
+          if (place.city) entry.place = { city: place.city, state: place.state, source: 'gps' };
+          saveStateQuietly();
+          refreshPlaceViews();
+        }
+      } finally {
+        placeFillRunning = false;
+      }
+    }
+
+    function refreshPlaceViews() {
+      const isShown = id => { const el = document.getElementById(id); return el && !el.classList.contains('hidden'); };
+      if (isShown('driverlogView') && !dlSheet) renderDriverLog(dlDate, true);
+      else if (isShown('timelineView')) renderDayTimeline(currentTimelineDate);
+      else if (isShown('logView')) renderDailyLog();
+    }
+
+    window.addEventListener('online', () => fillPendingPlaces());
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) fillPendingPlaces(); });
 
     function reStampNow() {
       const now = new Date();
@@ -3029,6 +3268,7 @@
       refreshSlicDatalist();
       builder(container);
       decorateV2Form(actionType, container);
+      renderGpsSuggestions();
       if (appState.activeTask && TASK_INTERRUPT_ACTIONS.includes(actionType)) {
         container.insertAdjacentHTML('afterbegin', `
           <div class="rounded-2xl bg-rose-500/10 border-2 border-rose-500/50 px-4 py-3 text-xs font-bold text-rose-700 dark:text-rose-300">
@@ -3084,10 +3324,10 @@
             </div>
             <p id="loginTriplesHint" class="text-[11px] mt-1.5 text-stone-500 dark:text-stone-400">(Triples are paid at a higher rate than doubles)</p>
           </div>
-          ${hasPremiumRates() ? '' : loginPremiumRatesHtml(fieldCls)}
+          ${needsPremiumRate('doubles') || needsPremiumRate('triples') ? loginPremiumRatesHtml(fieldCls) : ''}
           <div>
             <label for="loginHomeDomicile" class="block text-xs font-bold text-stone-500 dark:text-stone-400 mb-1">Home Domicile SLIC *</label>
-            <input type="text" id="loginHomeDomicile" required value="${escapeHtml(savedDomicile)}" placeholder="e.g. SUNPA" autocapitalize="characters" list="slicSuggestions" autocomplete="off"
+            <input type="text" id="loginHomeDomicile" required value="${escapeHtml(savedDomicile)}" placeholder="e.g. 1689" autocapitalize="characters" list="slicSuggestions" autocomplete="off"
               data-saved="${escapeHtml(savedDomicile)}" oninput="updateLoginPreview()" class="${fieldCls}" />
             ${slicQuickPicksHtml('loginHomeDomicile')}
             <p id="loginDomicileHint" class="text-[11px] mt-1.5 text-stone-500 dark:text-stone-400"></p>
@@ -3114,11 +3354,12 @@
       updateLoginPreview();
     }
 
-    // One-time question: shown at login until both premium rates have been entered on this device.
+    // One-time question: shown at login until the rates this driver needs have been entered on this
+    // device. The triples rate is asked only after answering Yes to "Triples Certified?".
     function loginPremiumRatesHtml(fieldCls) {
       const savedTriples = loadPremiumRate(TRIPLES_PREMIUM_KEY);
       const field = (id, label, example) => `
-        <div>
+        <div id="${id}Box">
           <label for="${id}" class="block text-xs font-bold text-stone-500 dark:text-stone-400 mb-1">${label}</label>
           <div class="flex items-center gap-1.5">
             <input type="number" id="${id}" inputmode="decimal" step="0.01" min="0.01" required placeholder="e.g. ${example}" aria-describedby="loginPremiumHint" class="${fieldCls} placeholder:text-xs placeholder:font-normal placeholder:normal-case" />
@@ -3126,15 +3367,30 @@
           </div>
         </div>`;
       return `
-        <div id="loginPremiumRates" role="group" aria-labelledby="loginPremiumTitle" class="rounded-xl border-2 border-feeder-gold/60 p-3 space-y-2">
+        <div id="loginPremiumRates" role="group" aria-labelledby="loginPremiumTitle" class="hidden rounded-xl border-2 border-feeder-gold/60 p-3 space-y-2">
           <span id="loginPremiumTitle" class="block text-sm font-black">Your premium rates (asked once)</span>
-          <div class="grid grid-cols-2 gap-3">
+          <div id="loginPremiumFields" class="grid gap-3">
             ${field('loginDoublesPremium', 'Doubles premium ($) *', '0.50')}
             ${field('loginTriplesPremium', 'Triples premium ($) *', '0.85')}
           </div>
-          ${savedTriples ? `<p class="text-[11px] font-bold text-stone-600 dark:text-stone-300">Triples currently saved: ${formatMoney(savedTriples)}/hr. Enter it again to confirm, or correct it.</p>` : ''}
+          ${savedTriples ? `<p id="loginSavedTriples" class="text-[11px] font-bold text-stone-600 dark:text-stone-300">Triples currently saved: ${formatMoney(savedTriples)}/hr. Enter it again to confirm, or correct it.</p>` : ''}
           <p id="loginPremiumHint" class="text-[11px] text-stone-500 dark:text-stone-400">The extra amount per hour added to your rate, not your full wage. Change it later under Pay Rates.</p>
         </div>`;
+    }
+
+    // Shows only the premium boxes this driver needs. Answering No removes the triples one.
+    function updateLoginPremiumFields() {
+      const box = document.getElementById('loginPremiumRates');
+      if (!box) return;
+      const show = { doubles: needsPremiumRate('doubles'), triples: loginTriplesCertified === true && needsPremiumRate('triples') };
+      [['doubles', 'loginDoublesPremium'], ['triples', 'loginTriplesPremium']].forEach(([type, id]) => {
+        document.getElementById(id + 'Box').classList.toggle('hidden', !show[type]);
+        document.getElementById(id).required = show[type];
+      });
+      document.getElementById('loginPremiumFields').classList.toggle('grid-cols-2', show.doubles && show.triples);
+      const saved = document.getElementById('loginSavedTriples');
+      if (saved) saved.classList.toggle('hidden', !show.triples);
+      box.classList.toggle('hidden', !show.doubles && !show.triples);
     }
 
     function showLoginNote() {
@@ -3156,6 +3412,7 @@
           : 'bg-stone-50 dark:bg-cab-800 text-stone-600 dark:text-stone-300 border-stone-300 dark:border-cab-700 hover:border-feeder-gold'}`;
         btn.setAttribute('aria-pressed', on ? 'true' : 'false');
       });
+      updateLoginPremiumFields();
     }
 
     let loginSelectedSchedule = '5x8';
@@ -3302,6 +3559,8 @@
       const notice = document.getElementById('ptTriplesNotice');
       const certified = appState.session.triplesCertified;
       const blocked = triples && certified !== true;
+      // Confirming here also needs the triples rate if login never asked for it.
+      const typedRate = document.getElementById('ptTriplesPremium')?.value || '';
       notice.classList.toggle('hidden', !blocked);
       notice.innerHTML = blocked ? `
         <div class="rounded-xl bg-amber-500/15 border-2 border-amber-500/70 px-3.5 py-3 space-y-2.5">
@@ -3310,6 +3569,12 @@
               ? 'You answered No to Triples Certified. Change to Yes, or correct your trailers.'
               : 'This looks like triples. Confirm you are Triples Certified, or correct your trailers.'}
           </p>
+          ${needsPremiumRate('triples') ? `
+          <div>
+            <label for="ptTriplesPremium" class="block text-xs font-bold mb-1">Triples premium (+$/hr, asked once)</label>
+            <input type="number" id="ptTriplesPremium" inputmode="decimal" step="0.01" min="0.01" placeholder="e.g. 0.85" value="${escapeHtml(typedRate)}"
+              class="w-full rounded-xl bg-stone-50 dark:bg-cab-800 border border-stone-300 dark:border-cab-700 px-3.5 py-3 font-mono text-base font-extrabold focus:outline-none focus:border-feeder-gold" />
+          </div>` : ''}
           <button type="button" onclick="confirmTriplesCertified()"
             class="px-3.5 py-2.5 rounded-xl text-xs font-extrabold bg-feeder-gold text-feeder-darkbrown hover:bg-amber-400 transition">
             ${certified === false ? 'Change to Yes' : 'Yes, I’m Triples Certified'}
@@ -3320,6 +3585,9 @@
     function confirmTriplesCertified() {
       const s = appState.session;
       if (!s || !s.active) return;
+      const rateInput = document.getElementById('ptTriplesPremium');
+      const rate = rateInput ? parsePremiumRate(rateInput.value, 'triples', loadHourlyRate()) : loadPremiumRate(TRIPLES_PREMIUM_KEY);
+      if (rateInput && rate === null) { rateInput.focus(); return; }
       const login = appState.logs.find(l => l.id === s.loginEntryId);
       if (login) {
         const nowIso = new Date().toISOString();
@@ -3328,16 +3596,35 @@
         login.editHistory.push({ at: nowIso, changes: [`Triples Certified ${before} → Yes (changed in Pre-Trip)`] });
         login.editedAt = nowIso;
       }
-      setWorkdayPremiums(s.dailyId, { certified: true });
+      // A rate already recorded for this workday is kept.
+      const hasRate = login && isValidPremiumRate(login.triplesPremiumRate);
+      setWorkdayPremiums(s.dailyId, { certified: true, triplesRate: hasRate || !rate ? undefined : rate });
+      if (rateInput) savePremiumRates({ triples: rate });
       saveTriplesCertifiedDefault(true);
       saveState();
-      updatePreTripTriplesUI();
+      // The third trailer could not be set to Middle before: give it the open position now.
+      const draft = getPreTripDraftTrailers();
+      if (draft.length >= TRIPLES_TRAILER_COUNT && !draft.some(t => t.position === 'Middle')) {
+        const extra = [...draft].reverse().find(t => draft.some(o => o !== t && o.position === t.position));
+        if (extra) {
+          extra.position = 'Middle';
+          if ('chosenPosition' in extra) {
+            formDraftCarryOver.filter(t => t.keep).forEach(t => { t.chosenPosition = t.position; });
+          }
+        }
+      }
+      refreshPreTripTrailers();
       showToast('Triples Certified set to Yes for this workday.', 'success');
     }
 
-    const trailerPositionButtons = (current, handler) => `
-      <div class="grid grid-cols-2 min-[370px]:grid-cols-4 gap-1.5" role="group" aria-label="Trailer position">
-        ${TRAILER_POSITIONS.map(pos => {
+    // "Middle" is offered only to Triples Certified drivers. A trailer already saved as Middle keeps it.
+    function getPositionChoices(current, certified) {
+      return TRAILER_POSITIONS.filter(p => p !== 'Middle' || certified === true || current === 'Middle');
+    }
+
+    const trailerPositionButtons = (current, handler, choices = getPositionChoices(current, appState.session.triplesCertified)) => `
+      <div class="grid ${choices.length === 3 ? 'grid-cols-3' : 'grid-cols-2 min-[370px]:grid-cols-4'} gap-1.5" role="group" aria-label="Trailer position">
+        ${choices.map(pos => {
           const isChecked = current === pos;
           return `
             <button type="button" onclick="${handler(pos)}" aria-pressed="${isChecked}"
@@ -3460,7 +3747,7 @@
       syncCarryOverPositions();              // a third trailer brings back a kept "Middle"
       const others = getPreTripDraftTrailers().filter(t => t !== row).map(t => t.position);
       if (others.length === 1) row.position = 'Tail';
-      else if (others.length >= 2) row.position = ['Middle', 'Tail', 'Lead'].find(p => !others.includes(p)) || 'Tail';
+      else if (others.length >= 2) row.position = (appState.session.triplesCertified === true ? ['Middle', 'Tail', 'Lead'] : ['Tail', 'Lead']).find(p => !others.includes(p)) || 'Tail';
       renderCarryOverList();
       renderPreTripTrailerRows();
     }
@@ -3562,6 +3849,7 @@
                 class="w-full rounded-xl bg-white dark:bg-cab-900 border border-stone-300 dark:border-cab-700 px-3 py-2.5 font-mono text-sm font-extrabold uppercase focus:outline-none focus:border-feeder-gold" />
               ${slicQuickPicksHtml('trlCur_' + trl.uid)}
             </div>
+            <div class="gps-sug hidden" data-gpssug="trlCur_${trl.uid}"></div>
           </div>
 
           <div class="grid grid-cols-2 gap-2.5">
@@ -3589,6 +3877,7 @@
           </div>
         </div>
       `).join('');
+      renderGpsSuggestions();
       refreshSlicNotes();                    // redrawing the rows removed any "SLIC not found" notes
     }
 
@@ -4025,6 +4314,7 @@
                 class="w-full rounded-xl bg-stone-50 dark:bg-cab-800 border border-stone-300 dark:border-cab-700 px-3.5 py-3 font-mono text-base font-extrabold uppercase focus:outline-none focus:border-feeder-gold" />
               ${slicQuickPicksHtml('arrSlic')}
             </div>
+            <div class="gps-sug hidden" data-gpssug="arrSlic"></div>
           </div>
 
           <div id="legMilesPreview" class="hidden rounded-xl bg-emerald-500/10 border border-emerald-500/30 px-3.5 py-2 text-xs font-mono font-bold text-emerald-700 dark:text-emerald-400">
@@ -4489,7 +4779,8 @@
       const gpsSnapshot = {
         lat: currentGPS.lat,
         lng: currentGPS.lng,
-        accuracy: currentGPS.accuracy
+        accuracy: currentGPS.accuracy,
+        fixAt: currentGPS.fixAt || null
       };
 
       const omitsEquipment = actionType === 'UNPAID_TIME';
@@ -4773,6 +5064,7 @@
         appState.shiftStatus = 'Off Duty (Punched Out)';
       }
 
+      const onRoad = Boolean(getActiveTrip()) && ROAD_PLACE_ACTIONS.includes(actionType);
       const v2Result = applyV2EntryContext(entry, actionType, v2Login, statusBeforeEntry);
 
       appState.logs.push(entry);
@@ -4790,7 +5082,9 @@
         arriveDraftDollies = [];
         clearDepartPendingDrops();
       }
+      if (onRoad) markEntryForPlace(entry);
       saveState();
+      if (onRoad) fillPendingPlaces();         // in the background: saving never waits for it
 
       if (actionType === 'PUNCH_OUT_EW') {
         if (appState.autoBackupOnPunchOut) {
@@ -5517,7 +5811,7 @@
                   ${hasGps ? `
                     <a href="${mapUrl}" target="_blank" rel="noopener noreferrer"
                       class="inline-flex items-center gap-1 text-emerald-600 dark:text-emerald-400 hover:underline font-semibold">
-                      📍 ${escapeHtml(item.gps.lat)}, ${escapeHtml(item.gps.lng)}
+                      📍 ${getGpsPlace(item) ? `<strong>${escapeHtml(getGpsPlace(item))}</strong> · ` : ''}${escapeHtml(item.gps.lat)}, ${escapeHtml(item.gps.lng)}
                       ${item.gps.accuracy ? `<span class="text-[10px] text-stone-400">(±${escapeHtml(String(item.gps.accuracy))}m)</span>` : ''}
                     </a>
                   ` : `<span class="text-stone-400">📍 GPS unavailable</span>`}
@@ -5583,6 +5877,7 @@
         if (item.odometer !== null && item.odometer !== undefined) {
           lines.push(`    Odometer: ${item.odometer}${item.legMiles !== null ? ' (+' + item.legMiles + ' mi)' : ''}`);
         }
+        if (getGpsPlace(item)) lines.push(`    City: ${getGpsPlace(item)}`);
         if (item.gps && item.gps.lat) {
           lines.push(`    GPS: ${item.gps.lat}, ${item.gps.lng}`);
         }
@@ -5670,6 +5965,7 @@
         parts.push([eq.tractorId ? `Tractor #${eq.tractorId}` : '', trls.length ? `Trailers ${trls.join(', ')}` : '', eq.dollyId ? `${eq.dolly2Id ? 'Dollies' : 'Dolly'} #${dollyText(eq, ', #')}` : ''].filter(Boolean).join(', '));
       }
       if (item.arrivalSlic) parts.push(`At ${item.arrivalSlic}`);
+      if (getGpsPlace(item)) parts.push(getGpsPlace(item));
       if (item.odometer !== null && item.odometer !== undefined && item.odometer !== '') parts.push(`Odo ${Number(item.odometer).toLocaleString()}`);
       if (item.legMiles !== null && item.legMiles !== undefined) parts.push(`${Number(item.legMiles).toLocaleString()} mi`);
       // Start of a timed task: show when it ended & how long it took
@@ -6044,20 +6340,36 @@
       }
     }
 
-    // Both rates are always saved together. The doubles rate did not exist before Version 3.6, so
-    // every driver confirms both once, even with a triples rate already on the device.
+    // Saves the rates that were asked for; a rate that was not asked for keeps its saved value.
     function savePremiumRates(rates) {
       try {
         if (!window.localStorage) return;
-        localStorage.setItem(DOUBLES_PREMIUM_KEY, String(rates.doubles));
-        localStorage.setItem(TRIPLES_PREMIUM_KEY, String(rates.triples));
+        if (isValidPremiumRate(rates.doubles)) localStorage.setItem(DOUBLES_PREMIUM_KEY, String(rates.doubles));
+        if (isValidPremiumRate(rates.triples)) localStorage.setItem(TRIPLES_PREMIUM_KEY, String(rates.triples));
       } catch (err) {
         console.warn('Could not persist premium rates:', err);
       }
     }
 
-    function hasPremiumRates() {
-      return loadPremiumRate(DOUBLES_PREMIUM_KEY) !== null && loadPremiumRate(TRIPLES_PREMIUM_KEY) !== null;
+    // The doubles rate did not exist before Version 3.6: until it is entered, a triples rate already
+    // on the device is confirmed too.
+    function needsPremiumRate(type) {
+      return loadPremiumRate(DOUBLES_PREMIUM_KEY) === null ||
+        (type === 'triples' && loadPremiumRate(TRIPLES_PREMIUM_KEY) === null);
+    }
+
+    // True once the driver has answered No to "Triples Certified?" (this workday, else the last login).
+    function isTriplesTurnedOff() {
+      const s = appState.session;
+      return (s && s.active && typeof s.triplesCertified === 'boolean' ? s.triplesCertified : loadTriplesCertifiedDefault()) === false;
+    }
+
+    // The answer for the workday an entry belongs to: true, false, or null when it was never asked.
+    function getWorkdayTriplesCertified(dailyId) {
+      const s = appState.session;
+      if (s && s.active && s.dailyId === dailyId && typeof s.triplesCertified === 'boolean') return s.triplesCertified;
+      const login = appState.logs.find(l => l.actionType === 'LOGIN_SW' && l.dailyId === dailyId && typeof l.triplesCertified === 'boolean');
+      return login ? login.triplesCertified : null;
     }
 
     // Last "Triples Certified?" answer: true, false, or null before the first answer.
@@ -6093,10 +6405,11 @@
       return rate;
     }
 
-    // Reads a doubles + triples pair of inputs, or returns null when either one is wrong.
+    // Reads the doubles and triples inputs ('' skips one), or returns null when either one is wrong.
     function readPremiumRateInputs(doublesId, triplesId, hourlyRate) {
       const rates = {};
       for (const [type, id] of [['doubles', doublesId], ['triples', triplesId]]) {
+        if (!id) continue;
         const input = document.getElementById(id);
         rates[type] = parsePremiumRate(input?.value, type, hourlyRate);
         if (rates[type] === null) { input?.focus(); return null; }
@@ -6317,13 +6630,17 @@
       const saved = loadHourlyRate();
       input.value = saved ? saved.toFixed(2) : '';
       // Until both rates have been entered, they start blank so nobody saves a rate they did not check.
-      const ready = hasPremiumRates();
+      const noTriples = isTriplesTurnedOff();
+      const ready = !needsPremiumRate(noTriples ? 'doubles' : 'triples');
       const savedTriples = loadPremiumRate(TRIPLES_PREMIUM_KEY);
       document.getElementById('doublesPremiumInput').value = ready ? loadPremiumRate(DOUBLES_PREMIUM_KEY).toFixed(2) : '';
-      document.getElementById('triplesPremiumInput').value = ready ? savedTriples.toFixed(2) : '';
+      document.getElementById('triplesPremiumInput').value = ready && savedTriples ? savedTriples.toFixed(2) : '';
+      document.getElementById('triplesPremiumInput').required = !noTriples;
+      document.getElementById('triplesPremiumBox').classList.toggle('hidden', noTriples);
+      document.getElementById('premiumRateFields').classList.toggle('grid-cols-2', !noTriples);
       const savedHint = document.getElementById('savedTriplesHint');
       savedHint.textContent = savedTriples ? `Triples currently saved: ${formatMoney(savedTriples)}/hr. Enter it again to confirm, or correct it.` : '';
-      savedHint.classList.toggle('hidden', ready || !savedTriples);
+      savedHint.classList.toggle('hidden', ready || !savedTriples || noTriples);
       modal.classList.remove('hidden');
       modal.classList.add('flex');
       setTimeout(() => { input.focus(); input.select(); }, 50);
@@ -6345,14 +6662,14 @@
         return;
       }
       const rounded = Math.round(rate * 100) / 100;
-      const premiumRates = readPremiumRateInputs('doublesPremiumInput', 'triplesPremiumInput', rounded);
+      const premiumRates = readPremiumRateInputs('doublesPremiumInput', isTriplesTurnedOff() ? '' : 'triplesPremiumInput', rounded);
       if (!premiumRates) return;
       saveHourlyRate(rounded);
       savePremiumRates(premiumRates);
       closeHourlyRatePrompt();
       renderDailyPay(currentPayDate || getLocalDateStr());
       updateHomePayBadge();
-      showToast(`Pay rates saved: ${formatMoney(rounded)}/hr, doubles +${formatMoney(premiumRates.doubles)}, triples +${formatMoney(premiumRates.triples)}.`, 'success');
+      showToast(`Pay rates saved: ${formatMoney(rounded)}/hr, doubles +${formatMoney(premiumRates.doubles)}${premiumRates.triples ? `, triples +${formatMoney(premiumRates.triples)}` : ''}.`, 'success');
     }
 
     function shiftPayDate(deltaDays) {
@@ -6781,7 +7098,7 @@
               ${hasGps ? `
                 <a href="${mapUrl}" target="_blank" rel="noopener noreferrer"
                   class="inline-flex items-center gap-1 font-mono font-semibold text-emerald-600 dark:text-emerald-400 hover:underline">
-                  📍 ${escapeHtml(item.gps.lat)}, ${escapeHtml(item.gps.lng)}
+                  📍 ${getGpsPlace(item) ? `<strong>${escapeHtml(getGpsPlace(item))}</strong> · ` : ''}${escapeHtml(item.gps.lat)}, ${escapeHtml(item.gps.lng)}
                   ${item.gps.accuracy ? `<span class="text-[10px] text-stone-400">(±${escapeHtml(String(item.gps.accuracy))}m)</span>` : ''}
                 </a>
               ` : `
@@ -6840,6 +7157,7 @@
         if (item.odometer !== null && item.odometer !== undefined) {
           lines.push(`   Odometer: ${item.odometer}${item.legMiles !== null ? ' (Leg: +' + item.legMiles + ' mi)' : ''}`);
         }
+        if (getGpsPlace(item)) lines.push(`   City: ${getGpsPlace(item)}`);
         if (item.gps && item.gps.lat) {
           lines.push(`   GPS: ${item.gps.lat}, ${item.gps.lng} (https://maps.google.com/?q=${item.gps.lat},${item.gps.lng})`);
         }
@@ -7015,7 +7333,9 @@
         'Trailer3_Inspection_Date', 'Trailer3_Registration_Verified', 'Trailer3_Certification',
         'Dolly_2_ID', 'Dolly2_Certification', 'Triples_Certified', 'Triples_Premium_Per_Hour',
         // Version 3.6
-        'Doubles_Premium_Per_Hour'
+        'Doubles_Premium_Per_Hour',
+        // Version 3.96: city of an on-road stop, from GPS
+        'GPS_City_State'
       ];
 
       const esc = (v) => `"${(v === null || v === undefined ? '' : String(v)).replace(/"/g, '""')}"`;
@@ -7054,7 +7374,8 @@
           eq.dolly2Id, entryUnitCertText(item, 'dolly', eq.dolly2Id),
           typeof item.triplesCertified === 'boolean' ? (item.triplesCertified ? 'YES' : 'NO') : '',
           isValidPremiumRate(item.triplesPremiumRate) ? item.triplesPremiumRate.toFixed(2) : '',
-          isValidPremiumRate(item.doublesPremiumRate) ? item.doublesPremiumRate.toFixed(2) : ''
+          isValidPremiumRate(item.doublesPremiumRate) ? item.doublesPremiumRate.toFixed(2) : '',
+          getGpsPlace(item)
         ].map(esc).join(',');
       });
 
@@ -7430,6 +7751,12 @@
       return `<label for="${forId}" class="block text-[11px] font-bold uppercase tracking-wider text-stone-500 dark:text-stone-400 mb-1">${text}</label>`;
     }
 
+    function toggleEditTriplesPremium() {
+      const off = document.getElementById('editTriplesCertified').value === 'no';
+      document.getElementById('editTriplesPremiumBox').classList.toggle('hidden', off);
+      document.getElementById('editTriplesPremium').required = !off;
+    }
+
     function openEditEntry(id, typeOverride) {
       const item = appState.logs.find(l => l.id === id);
       if (!item) {
@@ -7522,7 +7849,7 @@
           </div>
           <div>
             ${editLabel('editTriplesCertified', 'Triples Certified?')}
-            <select id="editTriplesCertified" class="${editInputClass('font-bold')}">
+            <select id="editTriplesCertified" onchange="toggleEditTriplesPremium()" class="${editInputClass('font-bold')}">
               ${typeof item.triplesCertified === 'boolean' ? '' : '<option value="" selected>Not answered</option>'}
               <option value="yes" ${item.triplesCertified === true ? 'selected' : ''}>Yes</option>
               <option value="no" ${item.triplesCertified === false ? 'selected' : ''}>No</option>
@@ -7533,9 +7860,9 @@
               ${editLabel('editDoublesPremium', 'Doubles Premium ($/hr)')}
               <input type="number" id="editDoublesPremium" inputmode="decimal" step="0.01" min="0.01" required value="${getWorkdayDoublesRate(item.dailyId, [item]).toFixed(2)}" class="${editInputClass('font-mono font-bold')}" />
             </div>
-            <div>
+            <div id="editTriplesPremiumBox" class="${item.triplesCertified === false ? 'hidden' : ''}">
               ${editLabel('editTriplesPremium', 'Triples Premium ($/hr)')}
-              <input type="number" id="editTriplesPremium" inputmode="decimal" step="0.01" min="0.01" required value="${getWorkdayTriplesRate(item.dailyId, [item]).toFixed(2)}" class="${editInputClass('font-mono font-bold')}" />
+              <input type="number" id="editTriplesPremium" inputmode="decimal" step="0.01" min="0.01" ${item.triplesCertified === false ? '' : 'required'} value="${item.triplesCertified === false && !isValidPremiumRate(item.triplesPremiumRate) ? (loadPremiumRate(TRIPLES_PREMIUM_KEY) || '') : getWorkdayTriplesRate(item.dailyId, [item]).toFixed(2)}" class="${editInputClass('font-mono font-bold')}" />
             </div>
           </div>
         ` : ''}
@@ -7576,7 +7903,7 @@
               <div class="rounded-xl border border-stone-200 dark:border-cab-700 p-2.5 grid grid-cols-2 sm:grid-cols-5 gap-2">
                 <input type="text" id="editTrlId_${i}" aria-label="Trailer ${i + 1} ID" placeholder="Trailer #" value="${escapeHtml(t.id || '')}" class="${editInputClass('font-mono font-bold uppercase col-span-2 sm:col-span-1')}" />
                 <select id="editTrlPos_${i}" aria-label="Trailer ${i + 1} position" class="${editInputClass('font-bold')}">
-                  ${[...new Set([t.position || 'Single', ...TRAILER_POSITIONS])].map(p => `<option value="${escapeHtml(p)}" ${p === (t.position || 'Single') ? 'selected' : ''}>${escapeHtml(p)}</option>`).join('')}
+                  ${[...new Set([t.position || 'Single', ...getPositionChoices(t.position, trailers.length >= TRIPLES_TRAILER_COUNT || getWorkdayTriplesCertified(item.dailyId))])].map(p => `<option value="${escapeHtml(p)}" ${p === (t.position || 'Single') ? 'selected' : ''}>${escapeHtml(p)}</option>`).join('')}
                 </select>
                 <input type="text" id="editTrlCur_${i}" aria-label="Trailer ${i + 1} current SLIC" placeholder="Current SLIC" value="${escapeHtml(t.currentSlic || '')}" class="${editInputClass('font-mono uppercase')}" />
                 <input type="text" id="editTrlDest_${i}" aria-label="Trailer ${i + 1} destination SLIC" placeholder="Dest SLIC" value="${escapeHtml(t.destSlic || '')}" class="${editInputClass('font-mono uppercase')}" />
@@ -7750,7 +8077,7 @@
 
       let newPremiumRates = null;
       if (type === 'LOGIN_SW') {
-        newPremiumRates = readPremiumRateInputs('editDoublesPremium', 'editTriplesPremium', loadHourlyRate());
+        newPremiumRates = readPremiumRateInputs('editDoublesPremium', val('editTriplesCertified') === 'no' ? '' : 'editTriplesPremium', loadHourlyRate());
         if (!newPremiumRates) return;
       }
 
@@ -7788,7 +8115,7 @@
           track('Doubles premium', formatMoney(oldDoublesRate), formatMoney(newPremiumRates.doubles));
           premiumUpdate.doublesRate = item.doublesPremiumRate = newPremiumRates.doubles;
         }
-        if (newPremiumRates.triples !== oldTriplesRate) {
+        if (newPremiumRates.triples && newPremiumRates.triples !== oldTriplesRate) {
           track('Triples premium', formatMoney(oldTriplesRate), formatMoney(newPremiumRates.triples));
           premiumUpdate.triplesRate = item.triplesPremiumRate = newPremiumRates.triples;
         }
@@ -8386,7 +8713,9 @@
       }
       let premiumRates = null;
       if (document.getElementById('loginPremiumRates')) {
-        premiumRates = readPremiumRateInputs('loginDoublesPremium', 'loginTriplesPremium', loadHourlyRate());
+        premiumRates = readPremiumRateInputs(
+          needsPremiumRate('doubles') ? 'loginDoublesPremium' : '',
+          loginTriplesCertified && needsPremiumRate('triples') ? 'loginTriplesPremium' : '', loadHourlyRate());
         if (!premiumRates) return null;
       }
       if (!homeDomicile) { showToast('Please enter your Home Domicile SLIC.', 'error'); return null; }
@@ -8458,7 +8787,8 @@
       if (!isValidPremiumRate(rec.doublesPremiumRate)) {
         rec.doublesPremiumRate = (info.reopen ? null : loadPremiumRate(DOUBLES_PREMIUM_KEY)) || getWorkdayDoublesRate(info.dailyId, appState.logs);
       }
-      if (!isValidPremiumRate(rec.triplesPremiumRate)) {
+      // A driver who is not Triples Certified has no triples rate to record.
+      if (!isValidPremiumRate(rec.triplesPremiumRate) && info.triplesCertified) {
         rec.triplesPremiumRate = (info.reopen ? null : loadPremiumRate(TRIPLES_PREMIUM_KEY)) || getWorkdayTriplesRate(info.dailyId, appState.logs);
       }
       rec.triplesCertified = info.triplesCertified;
@@ -9054,7 +9384,7 @@
           stepLabel: ACTION_META[actionType].title,
           date: endDate,
           time: endTime,
-          gps: { lat: currentGPS.lat, lng: currentGPS.lng, accuracy: currentGPS.accuracy },
+          gps: { lat: currentGPS.lat, lng: currentGPS.lng, accuracy: currentGPS.accuracy, fixAt: currentGPS.fixAt || null },
           equipment: JSON.parse(JSON.stringify(appState.activeEquipment)),
           odometer: null,
           legMiles: null,
@@ -10261,7 +10591,18 @@
         const text = String((raw && raw[f]) || '').trim().slice(0, 300);
         loc[f] = f === 'notes' || f === 'phone' ? text : text.toUpperCase();
       });
-      return loc;
+      return Object.assign(loc, cleanPosition(raw));
+    }
+
+    // Map position of a facility: { lat, lon }, or {} when it is missing or not a real place.
+    function cleanPosition(raw) {
+      const lat = raw && raw.lat;
+      const lon = raw && raw.lon;
+      return Number.isFinite(lat) && Number.isFinite(lon) && Math.abs(lat) <= 90 && Math.abs(lon) <= 180 && (lat || lon) ? { lat, lon } : {};
+    }
+
+    function isSameAddress(a, b) {
+      return ['address', 'city', 'state'].every(f => a[f] === b[f]);
     }
 
     // Accepts saved data or a backup file; anything malformed is dropped.
@@ -10325,7 +10666,9 @@
         const edit = directoryUser.edits[base.slic];
         // A location the driver added wins if a later app update ships the same SLIC.
         if (!edit && mine.has(base.slic)) return;
-        items.push({ id: base.slic, ...(edit || base), edited: Boolean(edit), added: false });
+        // An edit made before positions existed still uses the shipped one, unless it moved the facility.
+        const position = edit && !Number.isFinite(edit.lat) && isSameAddress(edit, base) ? cleanPosition(base) : {};
+        items.push({ id: base.slic, ...(edit || base), ...position, edited: Boolean(edit), added: false });
       });
       directoryUser.added.forEach(a => items.push({ ...a, edited: false, added: true }));
       items.forEach(it => {
@@ -10346,6 +10689,7 @@
             if (!Array.isArray(list) || !list.length) throw new Error('Empty directory');
             directoryBase = list.map(cleanLocation);
             rebuildDirectory();
+            renderGpsSuggestions();
             return true;
           })
           .catch(err => { console.warn('Facility directory did not load:', err); return false; })
@@ -10553,7 +10897,7 @@
       if (opts.suggest) values[guessLocationKey(opts.suggest)] = opts.suggest;
       const lock = opts.typed ? guessLocationKey(opts.typed) : '';
       if (lock) values[lock] = opts.typed;
-      locationForm = { id: item ? item.id : null, lock, typed: opts.typed || '', opener: document.activeElement };
+      locationForm = { id: item ? item.id : null, lock, typed: opts.typed || '', opener: document.activeElement, original: values, position: cleanPosition(values), positionFromGps: false };
       document.getElementById('dirSheetTitle').textContent = item ? 'Edit Location' : 'Add Location';
       renderLocationForm(values);
       locationForm.start = JSON.stringify(readLocationForm());
@@ -10601,9 +10945,32 @@
           <label for="locNotes">Notes</label>
           <textarea id="locNotes" rows="2" maxlength="300" class="dir-field">${escapeHtml(v.notes)}</textarea>
         </div>
+        <div>
+          <button type="button" class="dir-btn w-full" onclick="useGpsForLocation()">📍 I’m Here Now: Use My GPS</button>
+          <p id="locPosition" class="dir-hint mt-1.5" role="status">${locationPositionText()}</p>
+        </div>
         <p id="locError" class="dir-error hidden" role="alert"></p>
         <button type="submit" class="v3-btn-yellow">Save to My Directory</button>
         <p class="dir-hint">Saved on this device only.</p>`;
+    }
+
+    function locationPositionText() {
+      if (locationForm.positionFromGps) return 'Position set from your GPS. Save to keep it.';
+      return Number.isFinite(locationForm.position.lat)
+        ? 'This location has a map position, so the app can suggest it when you are nearby.'
+        : 'No map position yet. Set it while you are at the facility and the app can suggest it next time.';
+    }
+
+    function useGpsForLocation() {
+      if (!locationForm) return;
+      if (getGpsQuality() !== 'strong') {
+        refreshGPS(false);
+        showToast('Waiting for an accurate GPS fix. Try again in a few seconds.', 'info');
+        return;
+      }
+      locationForm.position = { lat: Number(currentGPS.lat), lon: Number(currentGPS.lng) };
+      locationForm.positionFromGps = true;
+      document.getElementById('locPosition').textContent = locationPositionText();
     }
 
     function readLocationForm() {
@@ -10612,7 +10979,10 @@
         const el = document.getElementById('loc' + f[0].toUpperCase() + f.slice(1));
         raw[f] = el ? el.value : '';
       });
-      return cleanLocation(raw);
+      const v = cleanLocation(raw);
+      // A new street address makes the old map position wrong, unless GPS has just set it.
+      const keep = locationForm.positionFromGps || isSameAddress(v, locationForm.original);
+      return keep ? Object.assign(v, locationForm.position) : v;
     }
 
     // Moves the locked value between SLIC and Code, keeping everything else typed so far.
@@ -10659,7 +11029,7 @@
       } else if (id) {
         const base = (directoryBase || []).find(b => b.slic === id);
         // Saving a location back to its shipped details is no longer an edit.
-        if (base && DIRECTORY_FIELDS.every(f => base[f] === v[f])) delete directoryUser.edits[id];
+        if (base && [...DIRECTORY_FIELDS, 'lat', 'lon'].every(f => base[f] === v[f])) delete directoryUser.edits[id];
         else directoryUser.edits[id] = v;
       } else {
         const newId = `my_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
@@ -10672,6 +11042,7 @@
       }
       const ok = saveDirectoryUser();
       refreshSlicNotes();
+      renderGpsSuggestions();
       closeLocationForm();
       if (v3CurrentView === 'directory') renderDirectory();
       if (ok) showToast(`${v.name} saved to your directory.`, 'success');
@@ -11119,6 +11490,14 @@
       }
     }
 
+    // "Leg 1 to 1689" reads "Leg 1 to CARLISLE, PA" when the directory knows the SLIC.
+    function dlShowDestination(text) {
+      return text.replace(/^(Leg \d+|Depart) to (\S+)$/, (all, leg, slic) => {
+        const place = dlFacilityPlace(slic);
+        return place.startsWith('SLIC ') ? all : `${leg} to ${place}`;
+      });
+    }
+
     // One shift as duty status pieces, in minutes from midnight of `day`.
     function dlShiftPieces(shift, day, nowMin) {
       const { logs, start } = shift;
@@ -11202,7 +11581,9 @@
         if (!p.entry) return { place: p.place, source: p.place };
         const typed = rec.places[p.entry.id] || (p.stopId && rec.places[p.stopId]) || '';
         if (typed) return { place: typed, source: typed };
-        return { place: dlFacilityPlace(p.slic), source: p.slic ? `SLIC ${p.slic}` : '' };
+        if (p.slic) return { place: dlFacilityPlace(p.slic), source: `SLIC ${p.slic}` };
+        const gpsPlace = getGpsPlace(p.entry);
+        return { place: gpsPlace, source: gpsPlace, fromGps: Boolean(gpsPlace) };
       };
 
       const rows = [];
@@ -11212,9 +11593,9 @@
         totals[status]++;
         let row = rows[rows.length - 1];
         if (!row || row.status !== status) {
-          const { place, source } = placeOf(p);
+          const { place, source, fromGps } = placeOf(p);
           row = {
-            from: m, to: m + 1, status, piece: p, place, source, texts: [],
+            from: m, to: m + 1, status, piece: p, place, source, fromGps: Boolean(fromGps), texts: [], rawTexts: [],
             key: p && p.entry ? p.entry.id : '', change: p && !p.entry ? p : null,
             // Nothing changed at midnight, so no place is needed for a status carried into the day.
             carried: m === 0 && (!p || (p.entry ? p.from < 0 : !p.place))
@@ -11223,13 +11604,20 @@
         }
         row.to = m + 1;
         if (p && p !== row.last) {
-          (p.entry ? p.texts : [p.note]).forEach(t => { if (t && !row.texts.includes(t)) row.texts.push(t); });
+          (p.entry ? p.texts : [p.note]).forEach(t => {
+            if (!t || row.rawTexts.includes(t)) return;
+            row.rawTexts.push(t);
+            row.texts.push(p.entry ? dlShowDestination(t) : t);
+          });
           row.last = p;
         }
       });
       rows.forEach(r => {
-        r.autoText = r.carried && r.status === 'OFF' && !r.change ? '' : r.texts.join(', ') || (r.carried || r.status !== 'D' ? '' : 'Resume driving');
-        r.text = !r.change && r.key && rec.notes[r.key] !== undefined ? rec.notes[r.key] : r.autoText;
+        const auto = list => r.carried && r.status === 'OFF' && !r.change ? '' : list.join(', ') || (r.carried || r.status !== 'D' ? '' : 'Resume driving');
+        const typedNote = !r.change && r.key ? rec.notes[r.key] : undefined;
+        r.autoText = auto(r.texts);
+        r.text = typedNote !== undefined ? typedNote : r.autoText;
+        r.signText = typedNote !== undefined ? typedNote : auto(r.rawTexts);   // with the SLIC as logged
         r.needsPlace = !r.carried && !r.place;
       });
       return { rows, totals, limit, running, shifts, worked: totals.D + totals.ON };
@@ -11302,7 +11690,7 @@
 
       // Changing what goes into this list makes every saved signature read as out of date.
       m.fp = dlHash(JSON.stringify([
-        m.rows.map(r => [r.from, r.to, r.status, r.carried ? '' : r.source, r.text]), m.miles, m.tractors, m.trailers, m.dollies,
+        m.rows.map(r => [r.from, r.to, r.status, r.carried ? '' : r.source, r.signText]), m.miles, m.tractors, m.trailers, m.dollies,
         inspection, history.map(h => h.min), rec.coDriver, rec.shipping
       ]));
       m.signed = m.complete && rec.signed && rec.signed.fp === m.fp ? rec.signed : null;
@@ -11584,7 +11972,7 @@
       // ---- Foot ----
       put("Personal copy for the driver's own reference. Not an ELD record or an official record of duty status.", L, 574, 8, { bold: true, color: RED });
       put(`* ${m.cycle.label}, before today's hours. A 34-hour restart is not taken into account. Hours are shown as hours:minutes.`, L, 585, 7, { color: GREY });
-      put(`Feeder Daily Log ${APP_BUILD_FULL}  |  Generated ${getLocalDateStr()} ${getLocalTimeStr().slice(0, 5)}`, L, 595, 7, { color: GREY });
+      put(`Feeder Daily Log ${APP_BUILD_FULL}  |  Generated ${getLocalDateStr()} ${getLocalTimeStr().slice(0, 5)}${m.rows.some(r => r.fromGps) ? '  |  City names from GPS: \u00a9 OpenStreetMap contributors' : ''}`, L, 595, 7, { color: GREY });
     }
 
     async function exportDriverLogPDF() {
@@ -11758,7 +12146,8 @@
 
     // row: the line tapped, or null to add a correction for any time range.
     function dlOpenRow(row) {
-      const gps = row && row.piece && row.piece.entry && row.piece.entry.gps;
+      const gpsEntry = row && row.piece && getPlaceEntry(row.piece.entry);
+      const gps = gpsEntry && gpsEntry.gps;
       const hasGps = gps && gps.lat && gps.lng;
       const editable = row && row.piece && row.piece.entry;
       dlOpenSheet({ kind: 'row', row }, row ? `${DL_STATUS[row.status].label}, ${dlClock(row.from)} to ${dlClock(row.to)}` : 'Change a Time Range', `
@@ -11768,12 +12157,32 @@
           ${DL_KEYS.map(k => `<label><input type="radio" name="dlStatus" value="${k}" required ${row && row.status === k ? 'checked' : ''} /><span>${DL_STATUS[k].label}</span></label>`).join('')}
         </div></fieldset>
         <div><label for="dlPlace">City and state where this status began</label><input id="dlPlace" type="text" maxlength="60" autocapitalize="characters" autocomplete="off" placeholder="e.g. CARLISLE, PA" class="dir-field dir-upper" value="${row ? escapeHtml(row.place) : ''}" />
-          ${hasGps ? `<p class="dir-hint">GPS at this entry: ${escapeHtml(String(gps.lat))}, ${escapeHtml(String(gps.lng))}. <a href="https://maps.google.com/?q=${encodeURIComponent(`${gps.lat},${gps.lng}`)}" target="_blank" rel="noopener">Open map</a></p>` : ''}</div>
+          ${hasGps ? `<button type="button" id="dlGpsBtn" class="dir-btn w-full mt-2" data-dlact="gpsPlace">📍 Use GPS Location</button><p id="dlGpsMsg" class="dir-hint" role="status"></p>` : ''}
+          ${hasGps ? `<p class="dir-hint">GPS at this entry: ${escapeHtml(String(gps.lat))}, ${escapeHtml(String(gps.lng))}. <a href="https://maps.google.com/?q=${encodeURIComponent(`${gps.lat},${gps.lng}`)}" target="_blank" rel="noopener">Open map</a> City names © OpenStreetMap contributors.</p>` : ''}</div>
         <div><label for="dlNote">Remark</label><input id="dlNote" type="text" maxlength="80" autocomplete="off" class="dir-field" value="${row ? escapeHtml(row.text) : ''}" /></div>
         <p id="dlError" class="dir-error hidden" role="alert"></p>
         <button type="submit" class="v3-btn-yellow">Save</button>
         ${editable ? '<button type="button" class="dir-btn" data-dlact="editEntry">Edit the Log Entry Instead</button>' : ''}
         <p class="dir-hint">Changes here affect only this log. To correct the time an entry was made${editable ? ', edit the log entry' : ', edit it in the Daily Log'}: that also updates your timeline and pay.</p>`);
+    }
+
+    // Fills in the city for the driver to check; nothing is kept until Save.
+    async function dlUseGpsPlace() {
+      const sheet = dlSheet;
+      const gps = getPlaceEntry(sheet.row.piece.entry).gps;
+      const btn = document.getElementById('dlGpsBtn');
+      const msg = document.getElementById('dlGpsMsg');
+      btn.disabled = true;
+      msg.textContent = 'Looking up the city…';
+      const place = await reverseGeocode(gps.lat, gps.lng);
+      if (dlSheet !== sheet) return;           // closed while waiting
+      btn.disabled = false;
+      if (place && place.city) {
+        document.getElementById('dlPlace').value = `${place.city}, ${place.state}`;
+        msg.textContent = 'Filled in from GPS. Correct it if needed, then Save.';
+      } else {
+        msg.textContent = place ? 'No city found at that position. Please type it.' : 'Couldn’t look up the city. Check your signal, or type it.';
+      }
     }
 
     function dlSaveRow() {
@@ -11932,6 +12341,7 @@
       else if (act === 'sign') dlOpenSign();
       else if (act === 'pdf') exportDriverLogPDF();
       else if (act === 'close') dlCloseSheet();
+      else if (act === 'gpsPlace') dlUseGpsPlace();
       else if (act === 'clearPad') { dlSheet.strokes.length = 0; dlDrawPad(); }
       else if (act === 'unsign') {
         openConfirmModal('Remove Signature?', `Your signature is removed from the ${dlDate} log. You can sign it again.`, () => {
@@ -12472,6 +12882,8 @@
         loadDirectoryUser();
         loadDirectoryBase();
       } catch (e) {}
+
+      fillPendingPlaces().catch(() => {});
 
       try {
         requestBrowserPersistentStorage();
