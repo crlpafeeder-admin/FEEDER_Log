@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   =============================================================================
-  Feeder Daily Log — Version 3.97 (build 3.97.0+20261231.29)
+  Feeder Daily Log — Version 3.98 (build 3.98.0+20261231.30)
   Copyright 2026 Michael Pyles crlpa.feeder@gmail.com All Rights Reserved
 
   This software and its source code (HTML, CSS and JavaScript) are proprietary.
@@ -15,7 +15,7 @@
   <meta name="author" content="Michael Pyles" />
   <meta name="copyright" content="Copyright 2026 Michael Pyles crlpa.feeder@gmail.com All Rights Reserved" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Feeder Daily Log Version 3.97</title>
+  <title>Feeder Daily Log Version 3.98</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600;700;800&display=swap" rel="stylesheet">
   <script>
@@ -46,7 +46,7 @@
     };
   </script>
   <style>
-    /* Feeder Daily Log — Version 3.97 | Copyright 2026 Michael Pyles crlpa.feeder@gmail.com All Rights Reserved */
+    /* Feeder Daily Log — Version 3.98 | Copyright 2026 Michael Pyles crlpa.feeder@gmail.com All Rights Reserved */
     body {
       -webkit-tap-highlight-color: transparent;
       min-height: 100vh;
@@ -81,6 +81,48 @@
     .premium-pop { animation: premiumPopIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both; }
     .premium-glow { animation: premiumGlow 1.6s ease-in-out infinite; }
     .v2-task-timer, .v2-trip-timer { font-variant-numeric: tabular-nums; }
+    /* ===================== Version 3.98 — compact entry forms on phones ===================== */
+    .form-narrow-only { display: none; }
+    @media (max-width: 639px) {
+      .form-narrow-only { display: block; }
+      #formView .form-wide-only, #formTopRow, #formHeadRow, body.v3-on-form > footer { display: none; }
+      html:has(body.v3-on-form) { scroll-padding-bottom: 84px; }
+      body.v3-on-form main { padding: 8px 12px 0; }
+      #formView, #workflowForm { margin-top: 0 !important; }
+      #formView .space-y-4 > :not([hidden]) ~ :not([hidden]), #formView .space-y-3 > :not([hidden]) ~ :not([hidden]) { margin-top: 8px; margin-bottom: 0; }
+      #workflowForm > .rounded-2xl, #dynamicFormFields > .rounded-2xl { padding: 10px 12px; }
+      #workflowForm > #dynamicFormFields:empty { display: none; }
+      #formWhenRow { gap: 8px; margin-top: 0 !important; grid-template-columns: minmax(0, 15fr) minmax(0, 16fr); }
+      #formWhenRow label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+      #formWhenRow input { height: 44px; padding: 0 8px; font-size: 16px; }
+      #formWhenRow input::-webkit-calendar-picker-indicator { margin-left: 0; }
+      #formGpsRow { flex-wrap: nowrap; padding: 0 4px 0 8px; min-height: 44px; }
+      #formGpsRow > div { flex: 0 0 auto; }
+      #formGpsRow > div:first-child { flex: 1 1 auto; min-width: 0; display: flex; align-items: center; gap: 6px; }
+      #formGpsAccBadge { white-space: nowrap; }
+      #formGpsCoordsText { min-width: 0; margin-top: 0; font-size: 11px; line-height: 1.25; }
+      /* With a fix, accuracy and Map are enough; without one, the reason shows here. */
+      #formGpsRow:has(#formGpsMapLink:not(.hidden)) #formGpsCoordsText { display: none; }
+      #formGpsRow > div:last-child { gap: 4px; }
+      #formGpsRow a, #formGpsRow button { min-height: 36px; min-width: 40px; align-items: center; justify-content: center; white-space: nowrap; }
+      #formGpsRow a:not(.hidden), #formGpsRow .form-stamp-btn { display: inline-flex; }
+      #dynamicFormFields .form-wide-only + * { margin-top: 0 !important; }
+      #formView .nd-btn, #formView .delay-reason-btn { min-height: 44px; padding: 6px 4px; font-size: 14px; }
+      #formView .grid:has(> .nd-btn), #formView .grid:has(> .delay-reason-btn) { gap: 8px; }
+      #formView textarea { display: block; height: 44px; min-height: 44px; overflow-y: hidden; resize: none; }
+      #formView textarea.form-notes-open { min-height: 88px; }
+      #formView textarea::placeholder { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      /* Save stays in reach at the bottom of the screen however long the form is. */
+      .form-save-bar { position: sticky; bottom: 0; z-index: 15; margin-left: -12px; margin-right: -12px; padding: 8px 12px calc(8px + env(safe-area-inset-bottom)); background: #f5f5f4; }
+      html.dark .form-save-bar { background: var(--v3-bg); }
+      .v3-sheet-list { gap: 8px; }
+      .v3-sheet-btn { min-height: 48px; }
+      .v3-sheet-btn.v3-is-next { min-height: 54px; }
+      .v3-sheet-footer { padding: 8px 16px 10px; }
+      .v3-sheet-footer .v3-btn-small { min-height: 44px; }
+      #formSubmitBtn { padding: 0 12px; min-height: 52px; }
+    }
+
     /* ===================== Version 3.0 — single-screen home ===================== */
     :root {
       --v3-bg: #0E0E0F; --v3-card: #18181A; --v3-card2: #1F1F22; --v3-border: #2A2A2D;
@@ -452,7 +494,7 @@
           FEEDER DAILY LOG
         </h1>
         <div class="text-sm font-mono font-extrabold tracking-[0.25em] text-feeder-gold">
-          VERSION <span data-app-version>3.97</span> · BUILD <span data-app-build-number>29</span>
+          VERSION <span data-app-version>3.98</span> · BUILD <span data-app-build-number>30</span>
         </div>
       </div>
 
@@ -596,8 +638,8 @@
             <path d="M100 6c30 20 60 28 92 30v76c0 56-40 92-92 112C48 204 8 168 8 112V36c32-2 62-10 92-30z" fill="#FFB400"/>
             <path d="M70 62h74l-8 26H98v20h32l-7 24H98v44H70z" fill="#FFFFFF"/>
           </svg>
-          <div class="v3-wm-version">FEEDER DAILY LOG · VERSION <span data-app-version>3.97</span></div>
-          <div class="v3-wm-build" data-app-build>3.97.0+20261231.29</div>
+          <div class="v3-wm-version">FEEDER DAILY LOG · VERSION <span data-app-version>3.98</span></div>
+          <div class="v3-wm-build" data-app-build>3.98.0+20261231.30</div>
         </div>
         <div id="v3UndoSlot" class="v3-undo-slot" aria-live="polite"></div>
       </div>
@@ -750,7 +792,7 @@
             </div>
             <div class="min-w-0 flex-1">
               <div class="font-extrabold text-base text-stone-900 dark:text-white group-hover:text-feeder-gold transition">Non-Driving Activity</div>
-              <div class="text-xs text-stone-500 dark:text-stone-400 truncate">Shift, Break, Fuel, Wash, Clean Out</div>
+              <div class="text-xs text-stone-500 dark:text-stone-400 truncate">Shift, Break, Fuel, Wash, Clean Out, Training, Central Sort</div>
             </div>
           </button>
 
@@ -800,7 +842,7 @@
 
     <!-- ==================== VIEW 2: WORKFLOW ACTION FORM ==================== -->
     <section id="formView" class="hidden space-y-4">
-      <div class="flex items-center justify-between">
+      <div id="formTopRow" class="flex items-center justify-between">
         <button type="button" onclick="closeActionForm()"
           class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-extrabold bg-white dark:bg-cab-900 border border-stone-200 dark:border-cab-700 hover:border-feeder-gold transition">
           ← Back to Home
@@ -815,7 +857,7 @@
 
         <!-- Universal Date, Timestamp & GPS Header Card -->
         <div class="bg-white dark:bg-cab-900 rounded-2xl p-4 sm:p-5 border border-stone-200 dark:border-cab-700 shadow-sm space-y-3">
-          <div class="flex flex-wrap items-center justify-between gap-2">
+          <div id="formHeadRow" class="flex flex-wrap items-center justify-between gap-2">
             <div>
               <h2 id="formTitle" class="text-lg font-black tracking-tight">Action Title</h2>
               <p id="formSubtitle" class="text-xs text-stone-500 dark:text-stone-400">Auto-captured timestamp and GPS location</p>
@@ -826,7 +868,7 @@
             </button>
           </div>
 
-          <div class="grid grid-cols-2 gap-3">
+          <div id="formWhenRow" class="grid grid-cols-2 gap-3">
             <div>
               <label for="formDate" class="block text-[11px] font-bold uppercase tracking-wider text-stone-500 dark:text-stone-400 mb-1">Date</label>
               <input type="date" id="formDate" required
@@ -840,10 +882,10 @@
           </div>
 
           <!-- GPS Location Box -->
-          <div class="rounded-xl bg-stone-50 dark:bg-cab-800/90 border border-stone-200 dark:border-cab-700 p-3 flex flex-wrap items-center justify-between gap-2">
+          <div id="formGpsRow" class="rounded-xl bg-stone-50 dark:bg-cab-800/90 border border-stone-200 dark:border-cab-700 p-3 flex flex-wrap items-center justify-between gap-2">
             <div>
               <div class="flex items-center gap-2">
-                <span class="text-[11px] font-bold uppercase tracking-wider text-stone-500 dark:text-stone-400">GPS Location</span>
+                <span class="form-wide-only text-[11px] font-bold uppercase tracking-wider text-stone-500 dark:text-stone-400">GPS Location</span>
                 <span id="formGpsAccBadge" class="text-[10px] font-mono px-2 py-0.5 rounded bg-stone-200 dark:bg-cab-700 text-stone-600 dark:text-stone-300">Checking...</span>
               </div>
               <div id="formGpsCoordsText" class="font-mono text-xs sm:text-sm font-bold text-emerald-600 dark:text-emerald-400 mt-0.5">
@@ -855,8 +897,12 @@
                 class="hidden text-xs font-bold px-2.5 py-1.5 rounded-lg bg-stone-200 dark:bg-cab-700 text-stone-700 dark:text-stone-200">
                 Map ↗
               </a>
+              <button type="button" onclick="reStampNow()"
+                class="form-narrow-only form-stamp-btn text-xs font-extrabold px-3 rounded-lg bg-feeder-gold text-feeder-darkbrown active:scale-95 transition">
+                ⏱ Stamp Now
+              </button>
               <button type="button" onclick="refreshGPS(true)"
-                class="text-xs font-bold px-2.5 py-1.5 rounded-lg bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border border-emerald-500/30">
+                class="form-wide-only text-xs font-bold px-2.5 py-1.5 rounded-lg bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border border-emerald-500/30">
                 ↻ Refresh
               </button>
             </div>
@@ -867,10 +913,12 @@
         <div id="dynamicFormFields" class="space-y-4"></div>
 
         <!-- Primary Submit Button -->
+        <div class="form-save-bar">
         <button type="submit" id="formSubmitBtn"
           class="w-full py-4 px-6 rounded-2xl bg-feeder-gold hover:bg-amber-400 active:scale-[0.99] text-feeder-darkbrown font-black text-base tracking-wide shadow-lg shadow-amber-500/20 transition flex items-center justify-center gap-2">
           SAVE LOG ENTRY
         </button>
+        </div>
       </form>
     </section>
 
@@ -1172,7 +1220,7 @@
     <section id="manualView" class="hidden v3-manual" aria-label="Driver Manual">
       <div class="v3-man-card v3-man-cover">
         <h2 id="manTop" class="v3-man-title" tabindex="-1">Driver Manual</h2>
-        <p class="v3-man-ver">Version <span data-app-version>3.97</span> · Build <span data-app-build>3.97.0+20261231.29</span></p>
+        <p class="v3-man-ver">Version <span data-app-version>3.98</span> · Build <span data-app-build>3.98.0+20261231.30</span></p>
         <p>Quick field reference for feeder drivers.</p>
         <p class="v3-man-flow">Log In → Pre-Trip → Depart → Arrive → Punch Out</p>
       </div>
@@ -1200,6 +1248,12 @@
       <!-- Add each release here, newest first -->
       <article class="v3-man-card">
         <h3 id="manNew" tabindex="-1">What’s New</h3>
+        <h4>Version 3.98</h4>
+        <ul>
+          <li><strong>Training and Central Sort</strong> — Two new choices under Non-Driving Activity. Both are paid and timed.</li>
+          <li><strong>Central Sort daily total</strong> — Adds up every Central Sort session in the workday.</li>
+          <li><strong>Less scrolling on phones</strong> — Entry screens are shorter, and the Save button stays at the bottom of the screen.</li>
+        </ul>
         <h4>Version 3.97</h4>
         <ul>
           <li><strong>Driver’s Daily Log in the Timeline PDF</strong> — The app asks each time whether to include it.</li>
@@ -1302,6 +1356,7 @@
             <tr><th scope="row">LEG</th><td>From Depart until Arrive</td></tr>
             <tr><th scope="row">TASK</th><td>Pre-Trip, Delay, Pit Stop, Non-Driving, or Unpaid Meal</td></tr>
             <tr><th scope="row">ON PROP</th><td>On-property time (live while open)</td></tr>
+            <tr><th scope="row">SORT TODAY</th><td>All Central Sort time this workday. Shows while Central Sort is running and starts over at your next Login. The total is also in Shift Details and the Timeline.</td></tr>
           </tbody>
         </table>
       </article>
@@ -1309,8 +1364,9 @@
       <article class="v3-man-card">
         <h3 id="man8" tabindex="-1">8. Other Common Actions</h3>
         <ul>
-          <li><strong>Non-Driving Activity</strong> — Shift, Break, Fuel, Wash, Clean Out, or Other (timed). While en route, only <strong>Break</strong> is available.</li>
+          <li><strong>Non-Driving Activity</strong> — Shift, Break, Fuel, Wash, Clean Out, Training, Central Sort, or Other (timed). While en route, only <strong>Break</strong> is available.</li>
           <li><strong>Break</strong> — Paid on-duty break. En route, tap More actions, then Break; ending it resumes the leg. At other times, choose it under Non-Driving Activity.</li>
+          <li><strong>Central Sort</strong> — Paid time working the sort. You can start and end it more than once; the app adds the sessions into one total for the workday.</li>
           <li><strong>Unpaid Meal</strong> — Meal Start/End — explicitly unpaid, no equipment required. Available any time you are logged in, unless a meal is already running.</li>
           <li><strong>Tractor Post Trip</strong> — End-of-shift tractor inspection (recommended before Punch Out).</li>
           <li><strong>Delay</strong> — Can be started before you depart or while en route. Ending an en route Delay resumes the leg.</li>
@@ -1418,7 +1474,7 @@
           <li><strong>Check for Update</strong> — Looks for a newer version. If there is one, tap <strong>Update Now</strong> to reload the app. If you use a linked backup file, link it again afterwards with Sync File.</li>
           <li><strong>Email and support</strong> — Send a message, or buy the developer a cup of coffee with PayPal or Venmo.</li>
         </ul>
-        <p><strong>Feeder Daily Log Version <span data-app-version>3.97</span></strong><br>Build <span class="v3-man-mono" data-app-build>3.97.0+20261231.29</span><br>&copy; 2026 Michael Pyles · <a href="mailto:crlpa.feeder@gmail.com">crlpa.feeder@gmail.com</a> · All Rights Reserved</p>
+        <p><strong>Feeder Daily Log Version <span data-app-version>3.98</span></strong><br>Build <span class="v3-man-mono" data-app-build>3.98.0+20261231.30</span><br>&copy; 2026 Michael Pyles · <a href="mailto:crlpa.feeder@gmail.com">crlpa.feeder@gmail.com</a> · All Rights Reserved</p>
       </article>
 
       <p class="v3-man-tip">This manual covers normal day-to-day use. The app enforces the correct sequence so you cannot log out-of-order actions, which keeps your records clean for payroll and audits.</p>
@@ -1520,7 +1576,7 @@
       <button type="button" class="v3-drawer-item" onclick="openAboutCard()">
         <span class="v3-di-icon" aria-hidden="true"><svg class="w-5 h-5 mx-auto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.5v.01"/></svg></span><span class="v3-di-label">About &amp; Support</span>
       </button>
-      <div class="v3-drawer-about">Version <span data-app-version>3.97</span> · Build <span data-app-build-number>29</span></div>
+      <div class="v3-drawer-about">Version <span data-app-version>3.98</span> · Build <span data-app-build-number>30</span></div>
     </div>
   </nav>
 
@@ -1530,8 +1586,8 @@
     <div class="v3-modal-card about-card">
       <div class="text-center">
         <h3 id="aboutTitle" tabindex="-1" class="text-xl font-black text-[#FFB400]">About &amp; Support</h3>
-        <div class="text-[15px] font-bold text-white mt-1">Feeder Daily Log · Version <span data-app-version>3.97</span></div>
-        <button type="button" onclick="copyAppBuild()" title="Tap to copy the build number" class="min-h-[36px] px-2 font-mono text-[12px] text-white/65 hover:text-[#FFB400]">Build <span data-app-build>3.97.0+20261231.29</span> ⧉</button>
+        <div class="text-[15px] font-bold text-white mt-1">Feeder Daily Log · Version <span data-app-version>3.98</span></div>
+        <button type="button" onclick="copyAppBuild()" title="Tap to copy the build number" class="min-h-[36px] px-2 font-mono text-[12px] text-white/65 hover:text-[#FFB400]">Build <span data-app-build>3.98.0+20261231.30</span> ⧉</button>
       </div>
 
       <dl class="about-times">
@@ -1807,18 +1863,18 @@
 
   <script>
     // =========================================================================
-    // Feeder Daily Log — Version 3.97
+    // Feeder Daily Log — Version 3.98
     // Copyright 2026 Michael Pyles crlpa.feeder@gmail.com All Rights Reserved
     // =========================================================================
 
     // ---------- App version & build number (bump these two lines each release) ----------
     // CACHE_NAME in sw.js must end with the same APP_VERSION: Check for Update compares the two.
     // Build = release date (YYYYMMDD) + production release count. 3.0 was release 13.
-    const APP_VERSION = '3.97.0';
-    const APP_BUILD = '20261231.29';
-    const APP_VERSION_SHORT = APP_VERSION.split('.').slice(0, 2).join('.');   // "3.97"
-    const APP_BUILD_FULL = `${APP_VERSION}+${APP_BUILD}`;                     // "3.97.0+20261231.29"
-    const APP_BUILD_NUMBER = APP_BUILD.split('.').pop();                       // "29"
+    const APP_VERSION = '3.98.0';
+    const APP_BUILD = '20261231.30';
+    const APP_VERSION_SHORT = APP_VERSION.split('.').slice(0, 2).join('.');   // "3.98"
+    const APP_BUILD_FULL = `${APP_VERSION}+${APP_BUILD}`;                     // "3.98.0+20261231.30"
+    const APP_BUILD_NUMBER = APP_BUILD.split('.').pop();                       // "30"
 
     // Fills every on-screen version label (watermark, side menu, About & Support, intro splash, tab title).
     function applyAppVersionLabels() {
@@ -1900,7 +1956,7 @@
       NON_DRIVING: {
         step: 7,
         title: 'Non-Driving Activity',
-        subtitle: 'Shift (Start/End), Break (Start/End), Fuel, Wash, Clean Out, or Other',
+        subtitle: 'Shift (Start/End), Break (Start/End), Fuel, Wash, Clean Out, Training, Central Sort, or Other',
         btnText: 'SAVE NON-DRIVING ACTIVITY',
         badgeColor: 'bg-purple-500/15 text-purple-700 dark:text-purple-300 border-purple-500/35'
       },
@@ -3231,6 +3287,7 @@
     // =========================================================================
     // OPEN / CLOSE WORKFLOW ACTION FORM
     // =========================================================================
+    const PHONE_FORM_QUERY = '(max-width: 639px)';   // same width as the compact form styles
     const FORM_BUILDERS = {
       LOGIN_SW: buildLoginSWForm,
       PRE_TRIP: buildPreTripForm,
@@ -3319,6 +3376,16 @@
 
       switchView('form');
     }
+
+    // Phones show notes as one line; the box grows as the driver types.
+    document.addEventListener('input', (e) => {
+      const el = e.target;
+      if (!el || el.tagName !== 'TEXTAREA' || !el.closest('#formView')) return;
+      el.style.height = '';
+      if (window.matchMedia(PHONE_FORM_QUERY).matches && el.scrollHeight > el.clientHeight) {
+        el.style.height = `${el.scrollHeight + 2}px`;
+      }
+    });
 
     function closeActionForm() {
       clearDepartPendingDrops();               // cancelled: dropped equipment stays attached
@@ -4225,7 +4292,7 @@
         ${renderActiveTripContextBanner(tripRef, isEnRouteDelay ? 'Active Equipment (From Depart)' : 'Active Equipment (Pre-Departure)')}
 
         <div class="bg-white dark:bg-cab-900 rounded-2xl p-4 sm:p-5 border border-stone-200 dark:border-cab-700 shadow-sm space-y-4">
-          <h3 class="text-xs font-black uppercase tracking-wider text-rose-600 dark:text-rose-400">Select Delay Reason</h3>
+          <h3 class="form-wide-only text-xs font-black uppercase tracking-wider text-rose-600 dark:text-rose-400">Select Delay Reason</h3>
 
           <div class="grid grid-cols-2 gap-2.5">
             ${delayReasons.map((r, idx) => `
@@ -4267,11 +4334,13 @@
         reqTag.textContent = '(Required for Other)';
         reqTag.className = 'text-rose-500 font-bold';
         notesInput.required = true;
+        notesInput.classList.add('form-notes-open');
         notesInput.focus();
       } else {
         reqTag.textContent = '(Optional — highway/milepost, bay hold, or dispatch info)';
         reqTag.className = 'text-stone-400 font-normal';
         notesInput.required = false;
+        notesInput.classList.remove('form-notes-open');
       }
     }
 
@@ -4468,7 +4537,7 @@
       }
     }
 
-    // --- NON-DRIVING ACTIVITY (SHIFT, BREAK, FUEL, WASH, CLEAN OUT, OTHER) ---
+    // --- NON-DRIVING ACTIVITY (SHIFT, BREAK, FUEL, WASH, CLEAN OUT, TRAINING, CENTRAL SORT, OTHER) ---
     function buildNonDrivingForm(container) {
       if (isEnRouteBreakOnly('NON_DRIVING')) {
         selectedSubReason = 'Break';
@@ -4496,12 +4565,14 @@
         { code: 'Fuel', label: '⛽ Fuel' },
         { code: 'Tractor Wash', label: '🚿 Tractor Wash' },
         { code: 'Trailer Clean Out', label: '🧹 Trailer Clean Out' },
+        { code: 'Training', label: '🎓 Training' },
+        { code: 'Central Sort', label: '📦 Central Sort' },
         { code: 'Other', label: '📝 Other' }
       ];
 
       container.innerHTML = `
         <div class="bg-white dark:bg-cab-900 rounded-2xl p-4 sm:p-5 border border-stone-200 dark:border-cab-700 shadow-sm space-y-4">
-          <h3 class="text-xs font-black uppercase tracking-wider text-purple-600 dark:text-purple-400">Select Non-Driving Activity</h3>
+          <h3 class="form-wide-only text-xs font-black uppercase tracking-wider text-purple-600 dark:text-purple-400">Select Non-Driving Activity</h3>
 
           <div class="grid grid-cols-2 gap-2.5">
             ${activities.map((act, i) => `
@@ -4578,15 +4649,21 @@
         reqTag.textContent = '(Required for Other)';
         reqTag.className = 'text-rose-500 font-bold';
         notesInput.required = true;
+        notesInput.classList.add('form-notes-open');
         notesInput.focus();
       } else {
         reqTag.textContent = code === 'Shift'
           ? '(Optional — trailer # or yard move details)'
           : code === 'Break'
             ? '(Optional — break location or notes)'
+          : code === 'Training'
+            ? '(Optional — class, trainer, or topic)'
+          : code === 'Central Sort'
+            ? '(Optional — door, area, or details)'
             : '(Optional — gallons, trailer #, yard bay, or details)';
         reqTag.className = 'text-stone-400 font-normal';
         notesInput.required = false;
+        notesInput.classList.remove('form-notes-open');
       }
     }
 
@@ -5328,6 +5405,37 @@
       return { ...res, currentSec };
     }
 
+    // CENTRAL SORT time for a workday: every Central Sort session added together. Worked out
+    // from the saved entries; `live` runs an open session up to the current time.
+    function computeCentralSort(logs, live) {
+      const ordered = sortLogsChrono(logs || []);
+      const result = { totalSec: 0, sessions: 0, isOpen: false };
+      ordered.forEach((l, i) => {
+        if (l.actionType !== 'NON_DRIVING' || isTaskEndEntry(l) || stripTaskPhase(l.reason) !== 'Central Sort') return;
+        result.sessions++;
+        let end = ordered.find(e => e.taskStartEntryId === l.id);
+        if (!end) {
+          const task = appState.activeTask;
+          if (live && task && task.entryId === l.id) {
+            const now = new Date();
+            end = { date: getLocalDateStr(now), time: getLocalTimeStr(now) };
+            result.isOpen = true;
+          } else {
+            end = ordered[i + 1];     // no saved End: the session stops at the next entry
+          }
+        }
+        if (end) result.totalSec += computeDurationSeconds(l, end);
+      });
+      return result;
+    }
+
+    // Central Sort total for the open workday (null when logged out).
+    function getLiveCentralSort() {
+      const s = appState.session;
+      if (!s || !s.active || !s.dailyId) return null;
+      return computeCentralSort(getShiftLogs(s.dailyId), true);
+    }
+
     // "from xxx to xxx" for each Depart → Arrive leg of a day.
     function buildLegRoutes(dayLogs) {
       const login = dayLogs.find(l => l.actionType === 'LOGIN_SW');
@@ -5611,6 +5719,7 @@
       const shiftTotals = computeShiftTotals(dayLogs, currentTimelineDate);
       const { totalElapsedSec, paidOnDutySec, drivingSec, delaySec, unpaidSec } = shiftTotals;
       const onProperty = computeOnProperty(dayLogs, shiftTotals.isLive);
+      const centralSort = computeCentralSort(dayLogs, shiftTotals.isLive);
 
       let totalMiles = 0;
 
@@ -5676,6 +5785,7 @@
         unpaidText: formatDurationHuman(unpaidSec),
         delayText: formatDurationHuman(delaySec),
         onPropertyText: formatDurationHuman(onProperty.totalSec),
+        centralSortText: centralSort.sessions ? formatDurationHuman(centralSort.totalSec) : '',
         totalMiles,
         eqSummaryText,
         dayLogs,
@@ -5739,6 +5849,12 @@
               </div>
             </div>
           </div>
+          ${centralSort.sessions ? `
+            <div class="rounded-xl bg-purple-500/10 px-3 py-2.5 border border-purple-500/30 flex items-center justify-between gap-2">
+              <div class="text-xs font-bold text-purple-700 dark:text-purple-300">Central Sort today${centralSort.isOpen ? ' <span class="inline-block w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse align-middle" title="Running to current time"></span>' : ''}
+                <span class="font-normal text-stone-500 dark:text-stone-400">• ${centralSort.sessions} session${centralSort.sessions === 1 ? '' : 's'}</span></div>
+              <div class="font-mono text-sm font-black text-purple-700 dark:text-purple-300">${escapeHtml(latestTimelineReport.centralSortText)}</div>
+            </div>` : ''}
           ${legRoutes.length ? `
             <div class="rounded-xl border border-stone-200 dark:border-cab-700 bg-stone-50 dark:bg-cab-800/80 p-3 space-y-1.5">
               <div class="text-[10px] font-bold uppercase tracking-wider text-stone-400">Legs</div>
@@ -5899,7 +6015,7 @@
         `FEEDER DAILY LOG — DAY TIMELINE (${r.date})`,
         `Start (SW): ${r.swTime} | ${r.isLive ? 'Now (live)' : (r.hasEW ? 'End (EW)' : 'Latest')}: ${r.isLive ? r.nowTime : r.ewTime}`,
         `Total Shift: ${r.totalElapsedText} | Paid On-Duty: ${r.paidOnDutyText} | Driving: ${r.drivingText}`,
-        `Unpaid Meal: ${r.unpaidText} | Delay: ${r.delayText} | On Property: ${r.onPropertyText} | Total Miles: ${r.totalMiles} mi | YTD Miles: ${r.ytdMiles} mi`,
+        `Unpaid Meal: ${r.unpaidText} | Delay: ${r.delayText} | On Property: ${r.onPropertyText}${r.centralSortText ? ' | Central Sort: ' + r.centralSortText : ''} | Total Miles: ${r.totalMiles} mi | YTD Miles: ${r.ytdMiles} mi`,
         `Equipment: ${r.eqSummaryText}`,
         ...(r.legRoutes || []).map(leg => `Leg ${leg.tripNumber}: ${formatLegRoute(leg)} | ${leg.depart.time.slice(0, 5)}–${leg.arrive ? leg.arrive.time.slice(0, 5) : 'en route'}${leg.miles !== null ? ' | ' + leg.miles + ' mi' : ''}`),
         ...v2TimelineWorkdayTextLines(r.dayLogs),
@@ -6036,6 +6152,7 @@
       legs.forEach(leg => { legByDepartId[leg.depart.id] = leg; });
       const miles = dayLogs.reduce((t, l) => t + (Number(l.legMiles) || 0), 0);
       const ytd = computeYtdMiles(date);
+      const centralSort = computeCentralSort(dayLogs, totals.isLive);
       const rate = includePay ? loadHourlyRate() : null;
       const pay = rate ? computeDailyPay(date, rate) : null;
       const weekday = new Date(date + 'T12:00:00').toLocaleDateString(undefined, { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
@@ -6073,6 +6190,7 @@
         ['Delay', formatDurationHuman(totals.delaySec)],
         ['Unpaid', formatDurationHuman(totals.unpaidSec)],
         ['On Property', formatDurationHuman(computeOnProperty(dayLogs, totals.isLive).totalSec)],
+        ...(centralSort.sessions ? [['Central Sort', formatDurationHuman(centralSort.totalSec)]] : []),
         ['Total Miles', `${miles.toLocaleString()} mi`],
         ['YTD Miles', `${ytd.toLocaleString()} mi`],
         ...(pay ? [['Daily Pay', formatMoney(pay.totalPay)]] : [])
@@ -7646,7 +7764,7 @@
     // =========================================================================
     const EDIT_REASON_OPTIONS = {
       DELAY: ['Traffic', 'Weather', 'Mechanical', 'Hub/Yard Hold', 'Accident/Detour', 'Other'],
-      NON_DRIVING: ['Shift (Start)', 'Shift (End)', 'Break (Start)', 'Break (End)', 'Fuel', 'Fuel (Start)', 'Fuel (End)', 'Tractor Wash', 'Tractor Wash (Start)', 'Tractor Wash (End)', 'Trailer Clean Out', 'Trailer Clean Out (Start)', 'Trailer Clean Out (End)', 'Other', 'Other (Start)', 'Other (End)'],
+      NON_DRIVING: ['Shift (Start)', 'Shift (End)', 'Break (Start)', 'Break (End)', 'Fuel', 'Fuel (Start)', 'Fuel (End)', 'Tractor Wash', 'Tractor Wash (Start)', 'Tractor Wash (End)', 'Trailer Clean Out', 'Trailer Clean Out (Start)', 'Trailer Clean Out (End)', 'Training (Start)', 'Training (End)', 'Central Sort (Start)', 'Central Sort (End)', 'Other', 'Other (Start)', 'Other (End)'],
       UNPAID_TIME: ['Meal (Start)', 'Meal (End)'],
       TRACTOR_POST_TRIP: ['No Defects', 'Defects Noted']
     };
@@ -7664,7 +7782,7 @@
     const EDIT_TASK_BASE_REASONS = {
       DELAY: ['Traffic', 'Weather', 'Mechanical', 'Hub/Yard Hold', 'Accident/Detour', 'Other'],
       PIT_STOP: ['Restroom Break'],
-      NON_DRIVING: ['Shift', 'Break', 'Fuel', 'Tractor Wash', 'Trailer Clean Out', 'Other'],
+      NON_DRIVING: ['Shift', 'Break', 'Fuel', 'Tractor Wash', 'Trailer Clean Out', 'Training', 'Central Sort', 'Other'],
       UNPAID_TIME: ['Meal']
     };
 
@@ -9654,7 +9772,7 @@
         const taskName = breakOnly ? 'Break' : { PRE_TRIP: 'Pre-Trip', DELAY: 'Delay', PIT_STOP: 'Pit Stop', NON_DRIVING: 'Non-Driving', UNPAID_TIME: 'Unpaid Meal' }[actionType];
         const endLabel = getEndTaskButtonLabel({ actionType, reason: breakOnly ? 'Break' : '', context: getActiveTrip() ? 'enroute' : 'pre' });
         container.insertAdjacentHTML('afterbegin', `
-          <div class="rounded-2xl bg-feeder-gold/15 border-2 border-feeder-gold/60 px-4 py-3 text-xs text-stone-700 dark:text-amber-100/90">
+          <div class="form-wide-only rounded-2xl bg-feeder-gold/15 border-2 border-feeder-gold/60 px-4 py-3 text-xs text-stone-700 dark:text-amber-100/90">
             <strong class="text-feeder-brown dark:text-feeder-gold">⏱ Timed Task:</strong>
             Saving starts the ${taskName} timer from the timestamp above. Other activities stay hidden until you tap
             <strong class="font-mono">${escapeHtml(endLabel)}</strong>.
@@ -10110,7 +10228,7 @@
       return { state, allowed, primary, secondary };
     }
 
-    // ---------- Timers (SHIFT / LEG / TASK / ON PROP) ----------
+    // ---------- Timers (SHIFT / LEG / TASK / ON PROP / SORT TODAY) ----------
     function v3ShiftStartMs() {
       const s = appState.session;
       if (!s || !s.active) return NaN;
@@ -10140,6 +10258,10 @@
         const op = getLiveOnProperty();
         return op && op.isOpen ? op.currentSec : null;
       }
+      if (kind === 'SORT TODAY') {
+        const sort = getLiveCentralSort();
+        return sort && sort.sessions ? sort.totalSec : null;
+      }
       return null;
     }
 
@@ -10154,6 +10276,7 @@
         case 'ARRIVED': return ['ON PROP', 'SHIFT'];
         case 'ACTIVE_TASK':
           if (getActiveTrip()) return ['TASK', 'LEG'];
+          if (appState.activeTask.actionType === 'NON_DRIVING' && stripTaskPhase(appState.activeTask.reason) === 'Central Sort') return ['TASK', 'SORT TODAY'];
           return legsStarted ? ['TASK', 'ON PROP'] : ['TASK', 'SHIFT'];
         default: return [];
       }
@@ -10194,7 +10317,9 @@
       if (state === 'LOGGED_OUT') return '<span class="v3-badge v3-badge-off">Off Duty</span>';
       if (state === 'ACTIVE_TASK') {
         const isBreak = task && task.actionType === 'NON_DRIVING' && /^Break\b/.test(task.reason || '');
-        const name = isBreak ? 'BREAK' : (V3_TASK_BADGE[task && task.actionType] || 'TASK');
+        // Named in the badge so the long SORT TODAY timer has room on the line below.
+        const isSort = task && task.actionType === 'NON_DRIVING' && stripTaskPhase(task.reason) === 'Central Sort';
+        const name = isBreak ? 'BREAK' : isSort ? 'CENTRAL SORT' : (V3_TASK_BADGE[task && task.actionType] || 'TASK');
         return `<span class="v3-badge v3-badge-task">${escapeHtml(name)}${trip ? ' · Leg ' + escapeHtml(trip.tripNumber) : ''}</span>`;
       }
       if (state === 'EN_ROUTE') return `<span class="v3-badge">En Route · Leg ${escapeHtml(trip ? trip.tripNumber : '')}</span>`;
@@ -10277,7 +10402,7 @@
           const last = v3LastClosedTrip();
           line3 = last ? `At ${escapeHtml(last.arrivalSlic || last.destSlic || '—')} · Arr ${escapeHtml(v3HM(last.arriveTime))}` : 'Arrived';
         } else if (state === 'ACTIVE_TASK') {
-          line3 = `Started ${escapeHtml(v3HM(task && task.startTime))}${task && task.reason ? ' · ' + escapeHtml(String(task.reason).replace(/\s*\(Start\)\s*$/, '')) : ''}`;
+          line3 = `Started ${escapeHtml(v3HM(task && task.startTime))}${task && task.reason && timers[1] !== 'SORT TODAY' ? ' · ' + escapeHtml(String(task.reason).replace(/\s*\(Start\)\s*$/, '')) : ''}`;
         } else if (state === 'PRE_TRIP_DONE') {
           const held = getUnclearedUnits(eq);
           line3 = held.length
@@ -10465,6 +10590,8 @@
         if (trip.premiumServicePay) rows.push(['Premium Service Pay', trip.premiumServiceConfig || 'Yes']);
       }
       rows.push(['On Property (shift)', op ? formatDurationHuman(op.totalSec) : '—']);
+      const sort = getLiveCentralSort();
+      if (sort && sort.sessions) rows.push(['Central Sort (today)', formatDurationHuman(sort.totalSec)]);
       rows.push(['Last GPS fix', currentGPS.fixAt ? `${getLocalTimeStr(new Date(currentGPS.fixAt)).slice(0, 5)} · ±${currentGPS.accuracy}m` : (currentGPS.status === 'error' ? 'Unavailable' : 'Waiting…')]);
       el.innerHTML = `
         <div class="flex items-center justify-between px-4 pt-3">
@@ -12996,6 +13123,7 @@
       const leavingBackView = V3_BACK_TO_HOME_VIEWS.includes(v3CurrentView) && !backToHome;
       v3CurrentView = viewName;
       document.body.classList.toggle('v3-on-home', viewName === 'home');
+      document.body.classList.toggle('v3-on-form', viewName === 'form');
       const menuBtn = document.getElementById('v3MenuBtn');
       if (menuBtn) menuBtn.classList.toggle('hidden', viewName !== 'home');
       const title = document.getElementById('v3TopTitle');
