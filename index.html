@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   =============================================================================
-  Feeder Daily Log — Version 3.96 (build 3.96.0+20261231.28)
+  Feeder Daily Log — Version 3.97 (build 3.97.0+20261231.29)
   Copyright 2026 Michael Pyles crlpa.feeder@gmail.com All Rights Reserved
 
   This software and its source code (HTML, CSS and JavaScript) are proprietary.
@@ -15,7 +15,7 @@
   <meta name="author" content="Michael Pyles" />
   <meta name="copyright" content="Copyright 2026 Michael Pyles crlpa.feeder@gmail.com All Rights Reserved" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Feeder Daily Log Version 3.96</title>
+  <title>Feeder Daily Log Version 3.97</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600;700;800&display=swap" rel="stylesheet">
   <script>
@@ -46,7 +46,7 @@
     };
   </script>
   <style>
-    /* Feeder Daily Log — Version 3.96 | Copyright 2026 Michael Pyles crlpa.feeder@gmail.com All Rights Reserved */
+    /* Feeder Daily Log — Version 3.97 | Copyright 2026 Michael Pyles crlpa.feeder@gmail.com All Rights Reserved */
     body {
       -webkit-tap-highlight-color: transparent;
       min-height: 100vh;
@@ -452,7 +452,7 @@
           FEEDER DAILY LOG
         </h1>
         <div class="text-sm font-mono font-extrabold tracking-[0.25em] text-feeder-gold">
-          VERSION <span data-app-version>3.96</span> · BUILD <span data-app-build-number>28</span>
+          VERSION <span data-app-version>3.97</span> · BUILD <span data-app-build-number>29</span>
         </div>
       </div>
 
@@ -596,8 +596,8 @@
             <path d="M100 6c30 20 60 28 92 30v76c0 56-40 92-92 112C48 204 8 168 8 112V36c32-2 62-10 92-30z" fill="#FFB400"/>
             <path d="M70 62h74l-8 26H98v20h32l-7 24H98v44H70z" fill="#FFFFFF"/>
           </svg>
-          <div class="v3-wm-version">FEEDER DAILY LOG · VERSION <span data-app-version>3.96</span></div>
-          <div class="v3-wm-build" data-app-build>3.96.0+20261231.28</div>
+          <div class="v3-wm-version">FEEDER DAILY LOG · VERSION <span data-app-version>3.97</span></div>
+          <div class="v3-wm-build" data-app-build>3.97.0+20261231.29</div>
         </div>
         <div id="v3UndoSlot" class="v3-undo-slot" aria-live="polite"></div>
       </div>
@@ -1000,9 +1000,13 @@
               class="text-xs font-extrabold px-3.5 py-2 rounded-xl bg-feeder-gold text-feeder-darkbrown hover:bg-amber-400 transition shadow-sm">
               📋 Copy Timeline Summary
             </button>
-            <button type="button" id="exportDayPdfBtn" onclick="exportDayPDF()"
+            <button type="button" id="exportDayPdfBtn" onclick="openDayPdfSheet('download')"
               class="text-xs font-extrabold px-3.5 py-2 rounded-xl bg-feeder-brown text-feeder-gold border border-feeder-gold/60 hover:bg-feeder-darkbrown transition shadow-sm">
               📄 Export Day as PDF
+            </button>
+            <button type="button" id="emailDayPdfBtn" onclick="openDayPdfSheet('email')"
+              class="text-xs font-extrabold px-3.5 py-2 rounded-xl bg-feeder-brown text-feeder-gold border border-feeder-gold/60 hover:bg-feeder-darkbrown transition shadow-sm">
+              ✉️ Email PDF
             </button>
             <button type="button" onclick="openDriverLog(currentTimelineDate)"
               class="text-xs font-extrabold px-3.5 py-2 rounded-xl bg-feeder-brown text-feeder-gold border border-feeder-gold/60 hover:bg-feeder-darkbrown transition shadow-sm">
@@ -1144,6 +1148,7 @@
       <p id="dlSignHint" class="dir-hint"></p>
       <button type="button" id="dlSignBtn" class="v3-btn-yellow" data-dlact="sign">Review &amp; Sign</button>
       <button type="button" id="dlPdfBtn" class="v3-btn-outline" data-dlact="pdf">Download PDF</button>
+      <button type="button" id="dlEmailBtn" class="v3-btn-outline" data-dlact="emailLog">Email PDF</button>
       <button type="button" id="dlUnsignBtn" class="dir-btn w-full hidden" data-dlact="unsign">Remove Signature</button>
     </section>
 
@@ -1167,13 +1172,14 @@
     <section id="manualView" class="hidden v3-manual" aria-label="Driver Manual">
       <div class="v3-man-card v3-man-cover">
         <h2 id="manTop" class="v3-man-title" tabindex="-1">Driver Manual</h2>
-        <p class="v3-man-ver">Version <span data-app-version>3.96</span> · Build <span data-app-build>3.96.0+20261231.28</span></p>
+        <p class="v3-man-ver">Version <span data-app-version>3.97</span> · Build <span data-app-build>3.97.0+20261231.29</span></p>
         <p>Quick field reference for feeder drivers.</p>
         <p class="v3-man-flow">Log In → Pre-Trip → Depart → Arrive → Punch Out</p>
       </div>
 
       <nav class="v3-man-card v3-man-toc" aria-label="Manual contents">
         <h3 class="v3-man-toc-head">Contents</h3>
+        <button type="button" onclick="v3ManualJump('manNew')"><span>★</span>What’s New</button>
         <button type="button" onclick="v3ManualJump('man1')"><span>1</span>What the App Does</button>
         <button type="button" onclick="v3ManualJump('man2')"><span>2</span>First Launch &amp; Home Screen</button>
         <button type="button" onclick="v3ManualJump('man3')"><span>3</span>Starting Your Workday — LOGIN (SW)</button>
@@ -1191,10 +1197,31 @@
 
       <p class="v3-man-tip"><strong>Tip:</strong> This manual is always in the menu (☰) under Help. The big yellow button on the Home screen always shows the next recommended action.</p>
 
+      <!-- Add each release here, newest first -->
+      <article class="v3-man-card">
+        <h3 id="manNew" tabindex="-1">What’s New</h3>
+        <h4>Version 3.97</h4>
+        <ul>
+          <li><strong>Driver’s Daily Log in the Timeline PDF</strong> — The app asks each time whether to include it.</li>
+          <li><strong>Email PDF</strong> — Send the Timeline or the Driver’s Daily Log from your own email app. Daily Pay is left out of emailed PDFs.</li>
+        </ul>
+        <h4>Version 3.96</h4>
+        <ul>
+          <li><strong>Nearest facility</strong> — Pre-Trip and Arrive suggest the closest facility from GPS. Tap <strong>USE</strong> to fill it in.</li>
+          <li><strong>City from GPS</strong> — Breaks, meals, and delays on the road get their city and state automatically.</li>
+          <li><strong>Triples options only when you need them</strong> — If you answer No to Triples Certified, the app hides the triples premium and the <strong>Middle</strong> trailer position.</li>
+        </ul>
+        <h4>Version 3.95</h4>
+        <ul>
+          <li><strong>Driver’s Daily Log</strong> — A 24-hour graph made from your entries that you can correct, sign, and save as a PDF. It is a personal copy, not an official log.</li>
+        </ul>
+        <p>See section 9 for how to use these. Triples is covered in sections 3 and 6.</p>
+      </article>
+
       <article class="v3-man-card">
         <h3 id="man1" tabindex="-1">1. What the App Does</h3>
         <p>Feeder Daily Log records your entire workday with automatic date, time, and GPS for every entry. It tracks equipment (tractor, trailers, dolly), legs (trips), delays, pit stops, non-driving time, unpaid meals, on-property time, and Premium Service Pay.</p>
-        <p>The app creates a Daily ID, runs live timers, and calculates pay including overtime and premiums. Everything is stored on your device; you can also link a backup file or export JSON/CSV at any time.</p>
+        <p>The app creates a Daily ID, runs live timers, and calculates pay including overtime and premiums. It can also turn your entries into a 24-hour Driver’s Daily Log for your own reference, and save or email your day as a PDF. Everything is stored on your device; you can also link a backup file or export JSON/CSV at any time.</p>
       </article>
 
       <article class="v3-man-card">
@@ -1298,11 +1325,12 @@
           <li>Home</li>
           <li>Log / Daily Workflow</li>
           <li>View Timeline</li>
+          <li>Driver’s Daily Log</li>
           <li>Daily Pay Calculation</li>
           <li>UPS Facility Directory</li>
           <li><strong>Data</strong> — View Daily Log, Sync File, Export JSON, Restore Backup</li>
           <li><strong>Settings</strong> — Pay Rates (hourly, doubles, triples), Replay Intro</li>
-          <li><strong>Help</strong> — Trailer Prefixes (look up a trailer number, prefix or type), Driver Manual</li>
+          <li><strong>Help</strong> — Trailer Prefixes (look up a trailer number, prefix or type), Driver Manual, About &amp; Support</li>
         </ul>
         <h4>Daily Log</h4>
         <p>Filter by search or date, newest/oldest order, edit any entry, export CSV (choose workdays) or JSON, and import/restore a previous JSON backup (merge or replace).</p>
@@ -1312,7 +1340,15 @@
         <p>In Pre-Trip and Arrive, the app suggests the facility closest to your GPS position. Tap <strong>USE</strong> to fill it in; nothing changes unless you tap. It works without a signal. If a facility is never suggested, open it here while you are there, tap <strong>Edit</strong>, then <strong>Use My GPS</strong>.</p>
         <p>If you enter a SLIC that isn’t in the directory, a note appears under the field. Tap <strong>Add Location</strong> to save it, or <strong>Skip</strong> to stop the notes until your next Arrive. You can always save your entry without adding the location.</p>
         <h4>Timeline</h4>
-        <p>Visual day view with nodes, durations, mileage, and GPS trail. Copy summary or export the day as PDF.</p>
+        <p>Visual day view with nodes, durations, mileage, and GPS trail. An overnight shift stays together under the date it started. Tap <strong>Copy Timeline Summary</strong> to paste the day as text somewhere else.</p>
+        <h4 id="manPdf">Save or Email a PDF</h4>
+        <ol>
+          <li>Open the day in the Timeline and tap <strong>Export Day as PDF</strong> to save it, or <strong>Email PDF</strong> to send it.</li>
+          <li>Choose <strong>Yes, Include the Log</strong> or <strong>No, Timeline Only</strong>. The app shows whether each log is signed and if any places are missing. An overnight shift adds one log page for each calendar day.</li>
+          <li>If you are emailing, check what the PDF shows, such as your name, employee number, and signature. Then tap <strong>Choose Email App</strong>, pick your email app, enter the address, and send.</li>
+        </ol>
+        <p>The email goes from your own account. If your browser can’t attach files, tap <strong>Download and Open Email</strong>, then attach the downloaded PDF yourself. To send only the log, use <strong>Email PDF</strong> on the Driver’s Daily Log page.</p>
+        <p class="v3-man-tip"><strong>Pay:</strong> Daily Pay is left out of emailed PDFs. A Timeline PDF you save with <strong>Export Day as PDF</strong> still shows it if you set an hourly rate, so check before you share that file.</p>
         <h4>Driver’s Daily Log (24-hour graph)</h4>
         <p>Open it from the menu or the Timeline. It turns your entries into a paper-style log for one day, midnight to midnight, so an overnight shift is split between two days. <strong>It is a personal copy for reference only, not an ELD record or an official log.</strong></p>
         <ul>
@@ -1320,10 +1356,12 @@
           <li><strong>On duty</strong> — Everything else you are paid for, including paid breaks, pit stops, repairs, and hub holds.</li>
           <li><strong>Off duty</strong> — Unpaid meals and all time outside your shifts.</li>
         </ul>
+        <p><strong>Set up once:</strong> under <strong>My Details</strong>, add your name, employee number, carrier, and the hours limit your terminal uses (60 hours / 7 days or 70 hours / 8 days). They print on every log.</p>
         <p>Tap a line to add the city and state or correct it. Use <strong>+ Sleeper or Correction</strong> to change any time range. Facility stops fill in from the directory. For a break, meal, or delay on the road, the city fills in from GPS when you have a signal, or as soon as it returns; if it is missing or wrong, tap the line and type it or use <strong>Use GPS Location</strong>. In rural areas GPS may give the township. City names © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>.</p>
-        <p>Tap <strong>Review &amp; Sign</strong> once the day is over or you have punched out. If anything on that day changes later, the log shows as not signed until you sign it again. <strong>Download PDF</strong> works with or without a signature.</p>
+        <p><strong>Trip Details</strong> fills in your equipment and miles. You can correct the miles and add shipping document numbers or a co-driver. Under <strong>Hours Worked, Last 7 Days</strong>, enter the hours for any day you worked without this app so the hours available today are right. A 34-hour restart is not taken into account.</p>
+        <p>Tap <strong>Review &amp; Sign</strong> once the day is over or you have punched out. If anything on that day changes later, the log shows as not signed until you sign it again. Check that every city is filled in first: GPS does not add cities to a signed log. <strong>Download PDF</strong> and <strong>Email PDF</strong> work with or without a signature.</p>
         <h4>Pay</h4>
-        <p>Set your hourly rate once. The app applies overtime (1.5× after 8 h on 5×8 or 10 h on 4×10), double time on holidays and the 7th consecutive day, holiday pay, and the equipment premium: the doubles or triples amount you entered. A premium covers the entire shift. The two do not stack; if you pull both in one shift, triples applies. Each workday keeps the premium rates it was logged with, so a rate change applies from your next login. To correct one day, edit its Login entry. Switch dates to see daily or weekly totals.</p>
+        <p>Set your hourly rate once. The app applies overtime (1.5× after 8 h on 5×8 or 10 h on 4×10), double time on holidays and the 7th consecutive day, holiday pay, and the equipment premium: the doubles or triples amount you entered. A premium covers the entire shift. The two do not stack; if you pull both in one shift, triples applies. Each workday keeps the premium rates it was logged with, so a rate change applies from your next login. The triples rate is hidden while your answer to Triples Certified is No. To correct one day, edit its Login entry. Switch dates to see daily or weekly totals.</p>
       </article>
 
       <article class="v3-man-card">
@@ -1332,6 +1370,8 @@
           <li>The app auto-saves to your browser/device storage.</li>
           <li><strong>Link Backup File</strong> (where supported) writes a live JSON file every time you save.</li>
           <li><strong>Auto-Backup on Punch Out</strong> downloads a JSON file when you end the day (recommended to leave ON).</li>
+          <li>Your backup also includes your Driver’s Daily Logs, signatures, and My Details. Keep it somewhere private.</li>
+          <li>A PDF is for reading and sharing. Only a JSON backup can be restored.</li>
           <li>Export JSON from the side menu, or JSON and CSV from the Daily Log, at any time.</li>
           <li>GPS and storage status are shown as colored dots in the top bar.</li>
           <li><strong>Undo</strong> — After most actions a green Undo bar appears for 10 seconds. Tap it immediately if you made a mistake.</li>
@@ -1342,6 +1382,7 @@
         <h3 id="man11" tabindex="-1">11. Tips for Drivers</h3>
         <ul>
           <li>Always check the GPS dot before Depart or Arrive.</li>
+          <li>Before you email a Driver’s Daily Log, fill in any missing places and sign it. An unsigned log prints “NOT SIGNED.”</li>
           <li>Use the big yellow button — it is the next logical step.</li>
           <li>Tap the status strip anytime for full Shift Details (Daily ID, equipment, odometer, on-property time, etc.).</li>
           <li>If a shift from a previous day is still open, the app will warn you.</li>
@@ -1377,7 +1418,7 @@
           <li><strong>Check for Update</strong> — Looks for a newer version. If there is one, tap <strong>Update Now</strong> to reload the app. If you use a linked backup file, link it again afterwards with Sync File.</li>
           <li><strong>Email and support</strong> — Send a message, or buy the developer a cup of coffee with PayPal or Venmo.</li>
         </ul>
-        <p><strong>Feeder Daily Log Version <span data-app-version>3.96</span></strong><br>Build <span class="v3-man-mono" data-app-build>3.96.0+20261231.28</span><br>&copy; 2026 Michael Pyles · <a href="mailto:crlpa.feeder@gmail.com">crlpa.feeder@gmail.com</a> · All Rights Reserved</p>
+        <p><strong>Feeder Daily Log Version <span data-app-version>3.97</span></strong><br>Build <span class="v3-man-mono" data-app-build>3.97.0+20261231.29</span><br>&copy; 2026 Michael Pyles · <a href="mailto:crlpa.feeder@gmail.com">crlpa.feeder@gmail.com</a> · All Rights Reserved</p>
       </article>
 
       <p class="v3-man-tip">This manual covers normal day-to-day use. The app enforces the correct sequence so you cannot log out-of-order actions, which keeps your records clean for payroll and audits.</p>
@@ -1479,7 +1520,7 @@
       <button type="button" class="v3-drawer-item" onclick="openAboutCard()">
         <span class="v3-di-icon" aria-hidden="true"><svg class="w-5 h-5 mx-auto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.5v.01"/></svg></span><span class="v3-di-label">About &amp; Support</span>
       </button>
-      <div class="v3-drawer-about">Version <span data-app-version>3.96</span> · Build <span data-app-build-number>28</span></div>
+      <div class="v3-drawer-about">Version <span data-app-version>3.97</span> · Build <span data-app-build-number>29</span></div>
     </div>
   </nav>
 
@@ -1489,8 +1530,8 @@
     <div class="v3-modal-card about-card">
       <div class="text-center">
         <h3 id="aboutTitle" tabindex="-1" class="text-xl font-black text-[#FFB400]">About &amp; Support</h3>
-        <div class="text-[15px] font-bold text-white mt-1">Feeder Daily Log · Version <span data-app-version>3.96</span></div>
-        <button type="button" onclick="copyAppBuild()" title="Tap to copy the build number" class="min-h-[36px] px-2 font-mono text-[12px] text-white/65 hover:text-[#FFB400]">Build <span data-app-build>3.96.0+20261231.28</span> ⧉</button>
+        <div class="text-[15px] font-bold text-white mt-1">Feeder Daily Log · Version <span data-app-version>3.97</span></div>
+        <button type="button" onclick="copyAppBuild()" title="Tap to copy the build number" class="min-h-[36px] px-2 font-mono text-[12px] text-white/65 hover:text-[#FFB400]">Build <span data-app-build>3.97.0+20261231.29</span> ⧉</button>
       </div>
 
       <dl class="about-times">
@@ -1766,18 +1807,18 @@
 
   <script>
     // =========================================================================
-    // Feeder Daily Log — Version 3.96
+    // Feeder Daily Log — Version 3.97
     // Copyright 2026 Michael Pyles crlpa.feeder@gmail.com All Rights Reserved
     // =========================================================================
 
     // ---------- App version & build number (bump these two lines each release) ----------
     // CACHE_NAME in sw.js must end with the same APP_VERSION: Check for Update compares the two.
     // Build = release date (YYYYMMDD) + production release count. 3.0 was release 13.
-    const APP_VERSION = '3.96.0';
-    const APP_BUILD = '20261231.28';
-    const APP_VERSION_SHORT = APP_VERSION.split('.').slice(0, 2).join('.');   // "3.96"
-    const APP_BUILD_FULL = `${APP_VERSION}+${APP_BUILD}`;                     // "3.96.0+20261231.28"
-    const APP_BUILD_NUMBER = APP_BUILD.split('.').pop();                       // "28"
+    const APP_VERSION = '3.97.0';
+    const APP_BUILD = '20261231.29';
+    const APP_VERSION_SHORT = APP_VERSION.split('.').slice(0, 2).join('.');   // "3.97"
+    const APP_BUILD_FULL = `${APP_VERSION}+${APP_BUILD}`;                     // "3.97.0+20261231.29"
+    const APP_BUILD_NUMBER = APP_BUILD.split('.').pop();                       // "29"
 
     // Fills every on-screen version label (watermark, side menu, About & Support, intro splash, tab title).
     function applyAppVersionLabels() {
@@ -5977,188 +6018,201 @@
       return parts.filter(Boolean).join('  |  ');
     }
 
-    async function exportDayPDF(dateStr = currentTimelineDate) {
-      const date = dateStr || getDefaultShiftDate();
+    // Download and Email both use this. logDays: calendar days whose Driver's Daily Log page is
+    // added after the timeline. includePay: false leaves out everything about pay.
+    async function buildDayPDF(date, { logDays = [], includePay = true } = {}) {
       const dayLogs = getDayLogsSorted(date);
-      if (!dayLogs.length) {
-        showToast('No timeline events to export for this date.', 'error');
-        return;
+      const JsPDF = await loadJsPdf();
+      if (logDays.length) await loadDirectoryBase();       // city names for the log pages
+      const doc = new JsPDF({ unit: 'pt', format: 'letter' });
+      const W = doc.internal.pageSize.getWidth();
+      const H = doc.internal.pageSize.getHeight();
+      const M = 40;
+      const totals = computeShiftTotals(dayLogs, date);
+      const login = dayLogs.find(l => l.actionType === 'LOGIN_SW');
+      const ew = [...dayLogs].reverse().find(l => l.actionType === 'PUNCH_OUT_EW');
+      const legs = buildLegRoutes(dayLogs);
+      const legByDepartId = {};
+      legs.forEach(leg => { legByDepartId[leg.depart.id] = leg; });
+      const miles = dayLogs.reduce((t, l) => t + (Number(l.legMiles) || 0), 0);
+      const ytd = computeYtdMiles(date);
+      const rate = includePay ? loadHourlyRate() : null;
+      const pay = rate ? computeDailyPay(date, rate) : null;
+      const weekday = new Date(date + 'T12:00:00').toLocaleDateString(undefined, { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+      const dailyId = (login && login.dailyId) || '';
+
+      const header = (first) => {
+        doc.setFillColor(53, 28, 21);
+        doc.rect(0, 0, W, first ? 78 : 40, 'F');
+        doc.setFillColor(255, 181, 0);
+        doc.rect(0, first ? 78 : 40, W, 3, 'F');
+        doc.setTextColor(255, 181, 0);
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(first ? 18 : 12);
+        doc.text(pdfSafe('Feeder Daily Log - Day Timeline'), M, first ? 32 : 25);
+        doc.setTextColor(255, 240, 220);
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(first ? 10 : 9);
+        if (first) {
+          doc.text(pdfSafe(weekday), M, 50);
+          doc.text(pdfSafe([dailyId && `Daily ID ${dailyId}`, login && login.jobNumber && `Job # ${login.jobNumber}`, login && login.homeDomicile && `Home ${login.homeDomicile}`].filter(Boolean).join('   |   ')), M, 65);
+        } else {
+          doc.text(pdfSafe(`${date}${dailyId ? '  |  Daily ID ' + dailyId : ''}  (continued)`), W - M, 25, { align: 'right' });
+        }
+      };
+      header(true);
+
+      // Summary boxes
+      let y = 100;
+      const stats = [
+        ['Start (SW)', totals.payStartTime ? totals.payStartTime.slice(0, 5) : '-'],
+        [totals.isLive ? 'Now (live)' : 'End (EW)', totals.isLive ? totals.nowTime.slice(0, 5) : (ew ? ew.time.slice(0, 5) : '-')],
+        ['Total Shift', formatDurationHuman(totals.totalElapsedSec)],
+        ['Paid On-Duty', formatDurationHuman(totals.paidOnDutySec)],
+        ['Driving', formatDurationHuman(totals.drivingSec)],
+        ['Delay', formatDurationHuman(totals.delaySec)],
+        ['Unpaid', formatDurationHuman(totals.unpaidSec)],
+        ['On Property', formatDurationHuman(computeOnProperty(dayLogs, totals.isLive).totalSec)],
+        ['Total Miles', `${miles.toLocaleString()} mi`],
+        ['YTD Miles', `${ytd.toLocaleString()} mi`],
+        ...(pay ? [['Daily Pay', formatMoney(pay.totalPay)]] : [])
+      ];
+      const perRow = 5;
+      const boxW = (W - M * 2 - (perRow - 1) * 6) / perRow;
+      stats.forEach(([label, value], i) => {
+        const col = i % perRow;
+        const row = Math.floor(i / perRow);
+        const x = M + col * (boxW + 6);
+        const by = y + row * 44;
+        doc.setDrawColor(255, 181, 0);
+        doc.setFillColor(255, 248, 230);
+        doc.roundedRect(x, by, boxW, 38, 4, 4, 'FD');
+        doc.setTextColor(120, 100, 80);
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(7);
+        doc.text(pdfSafe(label.toUpperCase()), x + 6, by + 13);
+        doc.setTextColor(35, 18, 13);
+        doc.setFontSize(11);
+        doc.text(pdfSafe(value), x + 6, by + 29);
+      });
+      y += Math.ceil(stats.length / perRow) * 44 + 8;
+
+      if (pay && (pay.isDoubleTime || pay.holidays.length)) {
+        doc.setTextColor(190, 18, 60);
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(9);
+        doc.text(pdfSafe([pay.holidays.length ? `Holiday: ${describeHolidays(pay.holidays)}` : '', pay.isDoubleTime ? `Double time (2x): ${pay.doubleTimeReason}` : ''].filter(Boolean).join('   |   ')), M, y + 4);
+        y += 16;
       }
-      const btn = document.getElementById('exportDayPdfBtn');
-      if (btn) { btn.disabled = true; btn.textContent = '⏳ Building PDF...'; }
-      try {
-        const JsPDF = await loadJsPdf();
-        const doc = new JsPDF({ unit: 'pt', format: 'letter' });
-        const W = doc.internal.pageSize.getWidth();
-        const H = doc.internal.pageSize.getHeight();
-        const M = 40;
-        const totals = computeShiftTotals(dayLogs, date);
-        const login = dayLogs.find(l => l.actionType === 'LOGIN_SW');
-        const ew = [...dayLogs].reverse().find(l => l.actionType === 'PUNCH_OUT_EW');
-        const legs = buildLegRoutes(dayLogs);
-        const legByDepartId = {};
-        legs.forEach(leg => { legByDepartId[leg.depart.id] = leg; });
-        const miles = dayLogs.reduce((t, l) => t + (Number(l.legMiles) || 0), 0);
-        const ytd = computeYtdMiles(date);
-        const rate = loadHourlyRate();
-        const pay = rate ? computeDailyPay(date, rate) : null;
-        const weekday = new Date(date + 'T12:00:00').toLocaleDateString(undefined, { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
-        const dailyId = (login && login.dailyId) || '';
 
-        const header = (first) => {
-          doc.setFillColor(53, 28, 21);
-          doc.rect(0, 0, W, first ? 78 : 40, 'F');
-          doc.setFillColor(255, 181, 0);
-          doc.rect(0, first ? 78 : 40, W, 3, 'F');
-          doc.setTextColor(255, 181, 0);
-          doc.setFont('helvetica', 'bold');
-          doc.setFontSize(first ? 18 : 12);
-          doc.text(pdfSafe('Feeder Daily Log - Day Timeline'), M, first ? 32 : 25);
-          doc.setTextColor(255, 240, 220);
-          doc.setFont('helvetica', 'normal');
-          doc.setFontSize(first ? 10 : 9);
-          if (first) {
-            doc.text(pdfSafe(weekday), M, 50);
-            doc.text(pdfSafe([dailyId && `Daily ID ${dailyId}`, login && login.jobNumber && `Job # ${login.jobNumber}`, login && login.homeDomicile && `Home ${login.homeDomicile}`].filter(Boolean).join('   |   ')), M, 65);
-          } else {
-            doc.text(pdfSafe(`${date}${dailyId ? '  |  Daily ID ' + dailyId : ''}  (continued)`), W - M, 25, { align: 'right' });
-          }
-        };
-        header(true);
-
-        // Summary boxes
-        let y = 100;
-        const stats = [
-          ['Start (SW)', totals.payStartTime ? totals.payStartTime.slice(0, 5) : '-'],
-          [totals.isLive ? 'Now (live)' : 'End (EW)', totals.isLive ? totals.nowTime.slice(0, 5) : (ew ? ew.time.slice(0, 5) : '-')],
-          ['Total Shift', formatDurationHuman(totals.totalElapsedSec)],
-          ['Paid On-Duty', formatDurationHuman(totals.paidOnDutySec)],
-          ['Driving', formatDurationHuman(totals.drivingSec)],
-          ['Delay', formatDurationHuman(totals.delaySec)],
-          ['Unpaid', formatDurationHuman(totals.unpaidSec)],
-          ['On Property', formatDurationHuman(computeOnProperty(dayLogs, totals.isLive).totalSec)],
-          ['Total Miles', `${miles.toLocaleString()} mi`],
-          ['YTD Miles', `${ytd.toLocaleString()} mi`],
-          ...(pay ? [['Daily Pay', formatMoney(pay.totalPay)]] : [])
-        ];
-        const perRow = 5;
-        const boxW = (W - M * 2 - (perRow - 1) * 6) / perRow;
-        stats.forEach(([label, value], i) => {
-          const col = i % perRow;
-          const row = Math.floor(i / perRow);
-          const x = M + col * (boxW + 6);
-          const by = y + row * 44;
-          doc.setDrawColor(255, 181, 0);
-          doc.setFillColor(255, 248, 230);
-          doc.roundedRect(x, by, boxW, 38, 4, 4, 'FD');
-          doc.setTextColor(120, 100, 80);
-          doc.setFont('helvetica', 'bold');
-          doc.setFontSize(7);
-          doc.text(pdfSafe(label.toUpperCase()), x + 6, by + 13);
-          doc.setTextColor(35, 18, 13);
-          doc.setFontSize(11);
-          doc.text(pdfSafe(value), x + 6, by + 29);
-        });
-        y += Math.ceil(stats.length / perRow) * 44 + 8;
-
-        if (pay && (pay.isDoubleTime || pay.holidays.length)) {
-          doc.setTextColor(190, 18, 60);
-          doc.setFont('helvetica', 'bold');
-          doc.setFontSize(9);
-          doc.text(pdfSafe([pay.holidays.length ? `Holiday: ${describeHolidays(pay.holidays)}` : '', pay.isDoubleTime ? `Double time (2x): ${pay.doubleTimeReason}` : ''].filter(Boolean).join('   |   ')), M, y + 4);
-          y += 16;
-        }
-
-        // Legs
-        if (legs.length) {
-          doc.setTextColor(53, 28, 21);
-          doc.setFont('helvetica', 'bold');
-          doc.setFontSize(10);
-          doc.text('LEGS', M, y + 8);
-          y += 22;
-          doc.setFont('helvetica', 'normal');
-          doc.setFontSize(9);
-          legs.forEach(leg => {
-            doc.setTextColor(35, 18, 13);
-            doc.text(pdfSafe(`Leg ${leg.tripNumber}: ${formatLegRoute(leg)}`), M, y);
-            doc.setTextColor(100, 90, 80);
-            doc.text(pdfSafe(`${leg.depart.time.slice(0, 5)} - ${leg.arrive ? leg.arrive.time.slice(0, 5) : 'en route'}${leg.miles !== null ? '   ' + leg.miles.toLocaleString() + ' mi' : ''}`), W - M, y, { align: 'right' });
-            y += 14;
-          });
-          y += 6;
-        }
-
-        // Timeline
-        doc.setDrawColor(220, 205, 185);
-        doc.line(M, y, W - M, y);
-        y += 20;
+      // Legs
+      if (legs.length) {
         doc.setTextColor(53, 28, 21);
         doc.setFont('helvetica', 'bold');
         doc.setFontSize(10);
-        doc.text('TIMELINE', M, y);
-        y += 20;
-
-        const events = dayLogs.filter(l => PDF_TIMELINE_TYPES.includes(l.actionType) ||
-          (l.actionType === 'NON_DRIVING' && l.tripId) ||   // a Break taken during a leg
-          getEntryCertRows(l).length > 0);                  // equipment certifications (Pre-Trip end)
-        const lineX = M + 62;
-        const textX = lineX + 16;
-        const textW = W - M - textX;
-        events.forEach((item, i) => {
-          doc.setFont('helvetica', 'normal');
-          doc.setFontSize(8.5);
-          const detail = pdfSafe(pdfEntryDetails(item, dayLogs, legByDepartId));
-          const detailLines = detail ? doc.splitTextToSize(detail, textW) : [];
-          const blockH = 16 + detailLines.length * 11 + 12;
-          if (y + blockH > H - 50) {
-            doc.addPage();
-            header(false);
-            y = 70;
-          }
-          const color = PDF_COLORS[item.actionType] || [120, 113, 108];
-          if (i < events.length - 1) {
-            doc.setDrawColor(215, 200, 180);
-            doc.setLineWidth(1.5);
-            doc.line(lineX, y + 2, lineX, y + blockH - 4);
-            doc.setLineWidth(1);
-          }
-          doc.setFillColor(...color);
-          doc.circle(lineX, y - 3.5, 5, 'F');
+        doc.text('LEGS', M, y + 8);
+        y += 22;
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(9);
+        legs.forEach(leg => {
           doc.setTextColor(35, 18, 13);
-          doc.setFont('helvetica', 'bold');
-          doc.setFontSize(11);
-          doc.text(pdfSafe(item.time.slice(0, 5)), M, y);
-          if (item.date !== date) {
-            doc.setFont('helvetica', 'normal');
-            doc.setFontSize(7);
-            doc.setTextColor(120, 100, 80);
-            doc.text(pdfSafe(item.date.slice(5)), M, y + 10);
-          }
-          doc.setTextColor(...(item.actionType === 'DEPART' ? [160, 100, 0] : color));
-          doc.setFont('helvetica', 'bold');
-          doc.setFontSize(11);
-          doc.text(pdfSafe(pdfEntryLabel(item)), textX, y);
-          doc.setTextColor(90, 80, 70);
-          doc.setFont('helvetica', 'normal');
-          doc.setFontSize(8.5);
-          if (detailLines.length) doc.text(detailLines, textX, y + 13);
-          y += blockH;
+          doc.text(pdfSafe(`Leg ${leg.tripNumber}: ${formatLegRoute(leg)}`), M, y);
+          doc.setTextColor(100, 90, 80);
+          doc.text(pdfSafe(`${leg.depart.time.slice(0, 5)} - ${leg.arrive ? leg.arrive.time.slice(0, 5) : 'en route'}${leg.miles !== null ? '   ' + leg.miles.toLocaleString() + ' mi' : ''}`), W - M, y, { align: 'right' });
+          y += 14;
         });
+        y += 6;
+      }
 
-        // Footer on every page
-        const pages = doc.getNumberOfPages();
-        for (let p = 1; p <= pages; p++) {
-          doc.setPage(p);
-          doc.setDrawColor(255, 181, 0);
-          doc.line(M, H - 34, W - M, H - 34);
-          doc.setFont('helvetica', 'normal');
-          doc.setFontSize(7.5);
-          doc.setTextColor(130, 115, 100);
-          doc.text(pdfSafe(`Feeder Daily Log ${APP_BUILD_FULL}  |  Generated ${getLocalDateStr()} ${getLocalTimeStr().slice(0, 5)}${totals.isLive ? '  |  Shift in progress' : ''}`), M, H - 22);
-          doc.text(`Page ${p} of ${pages}`, W - M, H - 22, { align: 'right' });
+      // Timeline
+      doc.setDrawColor(220, 205, 185);
+      doc.line(M, y, W - M, y);
+      y += 20;
+      doc.setTextColor(53, 28, 21);
+      doc.setFont('helvetica', 'bold');
+      doc.setFontSize(10);
+      doc.text('TIMELINE', M, y);
+      y += 20;
+
+      const events = dayLogs.filter(l => PDF_TIMELINE_TYPES.includes(l.actionType) ||
+        (l.actionType === 'NON_DRIVING' && l.tripId) ||   // a Break taken during a leg
+        getEntryCertRows(l).length > 0);                  // equipment certifications (Pre-Trip end)
+      const lineX = M + 62;
+      const textX = lineX + 16;
+      const textW = W - M - textX;
+      events.forEach((item, i) => {
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(8.5);
+        const detail = pdfSafe(pdfEntryDetails(item, dayLogs, legByDepartId));
+        const detailLines = detail ? doc.splitTextToSize(detail, textW) : [];
+        const blockH = 16 + detailLines.length * 11 + 12;
+        if (y + blockH > H - 50) {
+          doc.addPage();
+          header(false);
+          y = 70;
         }
+        const color = PDF_COLORS[item.actionType] || [120, 113, 108];
+        if (i < events.length - 1) {
+          doc.setDrawColor(215, 200, 180);
+          doc.setLineWidth(1.5);
+          doc.line(lineX, y + 2, lineX, y + blockH - 4);
+          doc.setLineWidth(1);
+        }
+        doc.setFillColor(...color);
+        doc.circle(lineX, y - 3.5, 5, 'F');
+        doc.setTextColor(35, 18, 13);
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(11);
+        doc.text(pdfSafe(item.time.slice(0, 5)), M, y);
+        if (item.date !== date) {
+          doc.setFont('helvetica', 'normal');
+          doc.setFontSize(7);
+          doc.setTextColor(120, 100, 80);
+          doc.text(pdfSafe(item.date.slice(5)), M, y + 10);
+        }
+        doc.setTextColor(...(item.actionType === 'DEPART' ? [160, 100, 0] : color));
+        doc.setFont('helvetica', 'bold');
+        doc.setFontSize(11);
+        doc.text(pdfSafe(pdfEntryLabel(item)), textX, y);
+        doc.setTextColor(90, 80, 70);
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(8.5);
+        if (detailLines.length) doc.text(detailLines, textX, y + 13);
+        y += blockH;
+      });
 
-        doc.save(`FeederDailyLog_${(dailyId || date).replace(/[^A-Za-z0-9_-]/g, '')}.pdf`);
+      // Footer on every timeline page. The log pages are added after it and have their own.
+      const pages = doc.getNumberOfPages();
+      const allPages = pages + logDays.length;
+      for (let p = 1; p <= pages; p++) {
+        doc.setPage(p);
+        doc.setDrawColor(255, 181, 0);
+        doc.line(M, H - 34, W - M, H - 34);
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(7.5);
+        doc.setTextColor(130, 115, 100);
+        doc.text(pdfSafe(`Feeder Daily Log ${APP_BUILD_FULL}  |  Generated ${getLocalDateStr()} ${getLocalTimeStr().slice(0, 5)}${totals.isLive ? '  |  Shift in progress' : ''}`), M, H - 22);
+        doc.text(`Page ${p} of ${allPages}`, W - M, H - 22, { align: 'right' });
+      }
+
+      logDays.forEach((day, i) => {
+        doc.addPage('letter', 'landscape');
+        dlDrawForm(dlPdfPen(doc), dlBuildModel(day));
+        doc.setFont('helvetica', 'normal');
+        doc.setFontSize(7);
+        doc.setTextColor('#555');
+        doc.text(`Page ${pages + i + 1} of ${allPages}`, 768, 595, { align: 'right' });
+      });
+
+      return { doc, fileName: `FeederDailyLog_${(dailyId || date).replace(/[^A-Za-z0-9_-]/g, '')}.pdf` };
+    }
+
+    async function exportDayPDF(date, logDays) {
+      const btn = document.getElementById('exportDayPdfBtn');
+      if (btn) { btn.disabled = true; btn.textContent = '⏳ Building PDF...'; }
+      try {
+        const { doc, fileName } = await buildDayPDF(date, { logDays });
+        doc.save(fileName);
         showToast(`PDF for ${date} downloaded!`, 'success');
       } catch (err) {
         console.warn('PDF export error:', err);
@@ -11975,32 +12029,182 @@
       put(`Feeder Daily Log ${APP_BUILD_FULL}  |  Generated ${getLocalDateStr()} ${getLocalTimeStr().slice(0, 5)}${m.rows.some(r => r.fromGps) ? '  |  City names from GPS: \u00a9 OpenStreetMap contributors' : ''}`, L, 595, 7, { color: GREY });
     }
 
+    async function buildDriverLogPDF(day) {
+      const JsPDF = await loadJsPdf();
+      await loadDirectoryBase();
+      const doc = new JsPDF({ unit: 'pt', format: 'letter', orientation: 'landscape' });
+      doc.setProperties({ title: `Driver's Daily Log ${day} (personal copy)` });
+      dlDrawForm(dlPdfPen(doc), dlBuildModel(day));
+      return { doc, fileName: `DriversDailyLog_${day}.pdf` };
+    }
+
     async function exportDriverLogPDF() {
       const btn = document.getElementById('dlPdfBtn');
+      const day = dlDate;
       btn.disabled = true;
       btn.textContent = 'Building PDF…';
       try {
-        let JsPDF;
-        try {
-          JsPDF = await loadJsPdf();
-        } catch (err) {
-          showToast('The PDF tool didn’t load. Check your connection and try again.', 'error');
-          return;
-        }
-        await loadDirectoryBase();
-        const m = dlBuildModel(dlDate);
-        const doc = new JsPDF({ unit: 'pt', format: 'letter', orientation: 'landscape' });
-        doc.setProperties({ title: `Driver's Daily Log ${m.day} (personal copy)` });
-        dlDrawForm(dlPdfPen(doc), m);
-        doc.save(`DriversDailyLog_${m.day}.pdf`);
-        showToast(`Driver’s Daily Log for ${m.day} downloaded!`, 'success');
+        const { doc, fileName } = await buildDriverLogPDF(day);
+        doc.save(fileName);
+        showToast(`Driver’s Daily Log for ${day} downloaded!`, 'success');
       } catch (err) {
         console.warn('Driver log PDF error:', err);
-        showToast('Something went wrong building the PDF.', 'error');
+        showToast('Unable to build the PDF. Check your connection and try again.', 'error');
       } finally {
         btn.disabled = false;
         btn.textContent = 'Download PDF';
       }
+    }
+
+    // ---------- Export or email: include the log? ----------
+    // The Timeline keeps an overnight shift whole; the log splits it at midnight. These are all
+    // the calendar days the shift touches, so no hours are left out.
+    function dlDaysForShift(date) {
+      const logs = getDayLogsSorted(date);
+      if (!logs.length) return [];
+      const today = getLocalDateStr();
+      const end = logs[logs.length - 1];
+      const start = getPayStartRef(logs) || logs[0];
+      const first = start.date < logs[0].date ? start.date : logs[0].date;
+      let last = isShiftLiveForDate(logs, date) && today > end.date ? today : end.date;
+      // Punched out at midnight exactly: nothing happened on the new day.
+      if (end.actionType === 'PUNCH_OUT_EW' && end.time.startsWith('00:00') && last > first) last = dlShiftDay(last, -1);
+      const days = [];
+      for (let d = first; d <= last; d = dlShiftDay(d, 1)) days.push(d);
+      return days;
+    }
+
+    function dlDayLabel(day) {
+      return new Date(`${day}T12:00:00`).toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' });
+    }
+
+    function dlLogState(m) {
+      const missing = m.rows.filter(r => r.needsPlace).length;
+      return (m.signed ? 'Signed' : m.outdated ? 'Changed since you signed' : !m.complete ? 'In progress, not signed' : 'Not signed')
+        + (missing ? `, ${missing} place${missing === 1 ? '' : 's'} missing` : '');
+    }
+
+    function dlLogStatesHTML(days) {
+      return days.map(d => `<dt>${escapeHtml(dlDayLabel(d))} log</dt><dd>${escapeHtml(dlLogState(dlBuildModel(d)))}</dd>`).join('');
+    }
+
+    // mode: 'download' or 'email'
+    function openDayPdfSheet(mode) {
+      const date = currentTimelineDate || getDefaultShiftDate();
+      const days = dlDaysForShift(date);
+      if (!days.length) {
+        showToast('No timeline events to export for this date.', 'error');
+        return;
+      }
+      dlOpenSheet({ kind: 'dayPdf', mode, date, days }, mode === 'email' ? 'Email PDF' : 'Export Day as PDF', `
+        <p><strong>Include the Driver’s Daily Log?</strong></p>
+        <dl class="dl-facts">${dlLogStatesHTML(days)}</dl>
+        ${days.length > 1 ? `<p class="dir-hint">This shift covers ${days.length} calendar days, so the log adds ${days.length} pages.</p>` : ''}
+        <p id="dlError" class="dir-error hidden" role="alert"></p>
+        <button type="submit" class="v3-btn-yellow">Yes, Include the Log</button>
+        <button type="button" class="v3-btn-outline" data-dlact="timelineOnly">No, Timeline Only</button>`);
+    }
+
+    function dlChooseDayPdf(includeLog) {
+      const { mode, date, days } = dlSheet;
+      const logDays = includeLog ? days : [];
+      if (mode === 'email') {
+        dlPrepareEmail(() => buildDayPDF(date, { logDays, includePay: false }), { date, logDays, timeline: true });
+      } else {
+        dlCloseSheet();
+        exportDayPDF(date, logDays);
+      }
+    }
+
+    function dlEmailLog() {
+      dlOpenSheet({ kind: 'emailLog' }, 'Email PDF', '<p id="dlError" class="dir-error hidden" role="alert"></p>');
+      dlPrepareEmail(() => buildDriverLogPDF(dlDate), { date: dlDate, logDays: [dlDate], timeline: false });
+    }
+
+    // Builds the file first, then waits for a second tap: browsers only open the share menu
+    // straight after a tap, and building can take too long.
+    async function dlPrepareEmail(build, { date, logDays, timeline }) {
+      const sheet = dlSheet;
+      const form = document.getElementById('dlForm');
+      const buttons = [...form.querySelectorAll('button')];
+      buttons.forEach(b => { b.disabled = true; });
+      document.getElementById('dlSheetTitle').textContent = 'Building PDF…';
+      let file, profiles;
+      try {
+        const { doc, fileName } = await build();
+        file = new File([doc.output('blob')], fileName, { type: 'application/pdf' });
+        profiles = logDays.map(d => { const m = dlBuildModel(d); return { ...m.profile, signed: Boolean(m.signed) }; });
+      } catch (err) {
+        console.warn('Email PDF error:', err);
+        if (dlSheet !== sheet) return;
+        document.getElementById('dlSheetTitle').textContent = 'Email PDF';
+        buttons.forEach(b => { b.disabled = false; });
+        dlSheetError('Unable to build the PDF. Check your connection and try again.');
+        return;
+      }
+      if (dlSheet !== sheet) return;           // closed while building
+
+      let canShare = false;
+      try { canShare = Boolean(navigator.share && navigator.canShare && navigator.canShare({ files: [file] })); } catch (err) {}
+      const personal = [
+        profiles.some(p => p.firstName || p.lastName) && 'name',
+        profiles.some(p => p.employeeNumber) && 'employee number',
+        profiles.some(p => p.signed) && 'signature'
+      ].filter(Boolean).join(', ');
+      Object.assign(sheet, { kind: 'send', file, canShare, subject: `${timeline ? 'Feeder Daily Log' : 'Driver’s Daily Log'} ${date}` });
+      document.getElementById('dlSheetTitle').textContent = 'PDF Ready to Email';
+      form.innerHTML = `
+        <dl class="dl-facts">
+          <dt>File</dt><dd>${escapeHtml(file.name)}</dd>
+          ${timeline ? `<dt>Timeline</dt><dd>${escapeHtml(dlDayLabel(date))}</dd>` : ''}
+          ${logDays.length ? dlLogStatesHTML(logDays) : '<dt>Driver’s Daily Log</dt><dd>Not included</dd>'}
+          ${personal ? `<dt>Your details</dt><dd>Shows your ${escapeHtml(personal)}</dd>` : ''}
+          ${timeline ? '<dt>Daily Pay</dt><dd>Not included</dd>' : ''}
+        </dl>
+        <p id="dlError" class="dir-error hidden" role="alert"></p>
+        ${canShare ? `
+        <button type="submit" class="v3-btn-yellow">Choose Email App</button>
+        <p class="dir-hint">Pick your email app from the menu, then enter the address and send.</p>
+        <button type="button" class="dir-btn" data-dlact="emailDraft">Download and Attach It Myself</button>` : `
+        <button type="submit" class="v3-btn-yellow">Download and Open Email</button>
+        <p class="dir-hint">This browser can’t attach the PDF for you. It downloads first, then a new email opens. Attach ${escapeHtml(file.name)} before you send.</p>`}`;
+      document.getElementById('dlSheetTitle').focus({ preventScroll: true });
+    }
+
+    async function dlSendEmail() {
+      const sheet = dlSheet;
+      if (!sheet.canShare) { dlEmailDraft(); return; }
+      if (sheet.sharing) return;
+      sheet.sharing = true;
+      try {
+        await navigator.share({ files: [sheet.file], title: sheet.subject });
+        if (dlSheet === sheet) dlCloseSheet();
+        showToast('PDF handed to the app you picked. Check there that it was sent.', 'success');
+      } catch (err) {
+        if (err && err.name === 'AbortError') return;      // menu closed without picking an app
+        console.warn('Share failed:', err);
+        if (dlSheet === sheet) dlSheetError('The share menu didn’t open. Try again, or download the PDF and attach it yourself.');
+      } finally {
+        sheet.sharing = false;
+      }
+    }
+
+    // No way to attach a file from a link, so the driver attaches the download.
+    function dlEmailDraft() {
+      const { file, subject } = dlSheet;
+      const tap = (href, name) => {
+        const a = document.createElement('a');
+        a.href = href;
+        if (name) a.download = name;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+      };
+      const url = URL.createObjectURL(file);
+      tap(url, file.name);
+      setTimeout(() => URL.revokeObjectURL(url), 60000);
+      setTimeout(() => tap(`mailto:?subject=${encodeURIComponent(subject)}`), 800);      // let the download start first
+      showToast(`${file.name} downloaded. Attach it to your email.`, 'success');
     }
 
     // ---------- Page ----------
@@ -12340,6 +12544,9 @@
       else if (act === 'profile') dlOpenProfile();
       else if (act === 'sign') dlOpenSign();
       else if (act === 'pdf') exportDriverLogPDF();
+      else if (act === 'emailLog') dlEmailLog();
+      else if (act === 'timelineOnly') dlChooseDayPdf(false);
+      else if (act === 'emailDraft') dlEmailDraft();
       else if (act === 'close') dlCloseSheet();
       else if (act === 'gpsPlace') dlUseGpsPlace();
       else if (act === 'clearPad') { dlSheet.strokes.length = 0; dlDrawPad(); }
@@ -12396,7 +12603,9 @@
       if (!dlSheet) return;
       if (dlSheet.kind === 'row') dlSaveRow();
       else if (dlSheet.kind === 'profile') dlSaveProfile();
-      else dlSaveSignature();
+      else if (dlSheet.kind === 'sign') dlSaveSignature();
+      else if (dlSheet.kind === 'dayPdf') dlChooseDayPdf(true);
+      else if (dlSheet.kind === 'send') dlSendEmail();
     });
     document.getElementById('dlSheet').addEventListener('keydown', e => { if (e.key === 'Escape') dlCloseSheet(); });
 
