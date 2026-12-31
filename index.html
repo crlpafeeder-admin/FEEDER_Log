@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <!--
   =============================================================================
-  Feeder Daily Log — Version 3.98 (build 3.98.0+20261231.30)
+  Feeder Daily Log — Version 3.985 (build 3.985.0+20261231.31)
   Copyright 2026 Michael Pyles crlpa.feeder@gmail.com All Rights Reserved
 
   This software and its source code (HTML, CSS and JavaScript) are proprietary.
@@ -15,7 +15,7 @@
   <meta name="author" content="Michael Pyles" />
   <meta name="copyright" content="Copyright 2026 Michael Pyles crlpa.feeder@gmail.com All Rights Reserved" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Feeder Daily Log Version 3.98</title>
+  <title>Feeder Daily Log Version 3.985</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600;700;800&display=swap" rel="stylesheet">
   <script>
@@ -46,7 +46,7 @@
     };
   </script>
   <style>
-    /* Feeder Daily Log — Version 3.98 | Copyright 2026 Michael Pyles crlpa.feeder@gmail.com All Rights Reserved */
+    /* Feeder Daily Log — Version 3.985 | Copyright 2026 Michael Pyles crlpa.feeder@gmail.com All Rights Reserved */
     body {
       -webkit-tap-highlight-color: transparent;
       min-height: 100vh;
@@ -178,6 +178,9 @@
     .v3-tractor { font-size: clamp(20px, 6.2vw, 26px); line-height: 1.1; font-weight: 900; color: #fff; white-space: nowrap; }
     .v3-tractor-dim { font-size: 20px; font-weight: 800; color: rgba(255,255,255,0.55); }
     .v3-line3 { min-width: 0; flex: 1 1 auto; font-size: 15px; font-weight: 600; color: #fff; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    /* Narrow phones: the long Central Sort Today timer drops to its own line instead of cutting off the start time. */
+    .v3-strip-row3:has([data-v3t="Central Sort Today"]) { flex-wrap: wrap; height: auto; min-height: 24px; row-gap: 2px; }
+    .v3-strip-row3 .v3-timer:has([data-v3t="Central Sort Today"]) { margin-left: auto; }
     .v3-line4 { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .v3-timer { display: inline-flex; align-items: baseline; gap: 5px; flex: 0 0 auto; white-space: nowrap; font-family: 'JetBrains Mono', monospace; font-variant-numeric: tabular-nums; }
     .v3-timer-label { font-family: 'Inter', sans-serif; font-size: 11px; font-weight: 900; letter-spacing: 0.08em; color: rgba(61,220,132,0.85); }
@@ -494,7 +497,7 @@
           FEEDER DAILY LOG
         </h1>
         <div class="text-sm font-mono font-extrabold tracking-[0.25em] text-feeder-gold">
-          VERSION <span data-app-version>3.98</span> · BUILD <span data-app-build-number>30</span>
+          VERSION <span data-app-version>3.985</span> · BUILD <span data-app-build-number>31</span>
         </div>
       </div>
 
@@ -638,8 +641,8 @@
             <path d="M100 6c30 20 60 28 92 30v76c0 56-40 92-92 112C48 204 8 168 8 112V36c32-2 62-10 92-30z" fill="#FFB400"/>
             <path d="M70 62h74l-8 26H98v20h32l-7 24H98v44H70z" fill="#FFFFFF"/>
           </svg>
-          <div class="v3-wm-version">FEEDER DAILY LOG · VERSION <span data-app-version>3.98</span></div>
-          <div class="v3-wm-build" data-app-build>3.98.0+20261231.30</div>
+          <div class="v3-wm-version">FEEDER DAILY LOG · VERSION <span data-app-version>3.985</span></div>
+          <div class="v3-wm-build" data-app-build>3.985.0+20261231.31</div>
         </div>
         <div id="v3UndoSlot" class="v3-undo-slot" aria-live="polite"></div>
       </div>
@@ -1220,7 +1223,7 @@
     <section id="manualView" class="hidden v3-manual" aria-label="Driver Manual">
       <div class="v3-man-card v3-man-cover">
         <h2 id="manTop" class="v3-man-title" tabindex="-1">Driver Manual</h2>
-        <p class="v3-man-ver">Version <span data-app-version>3.98</span> · Build <span data-app-build>3.98.0+20261231.30</span></p>
+        <p class="v3-man-ver">Version <span data-app-version>3.985</span> · Build <span data-app-build>3.985.0+20261231.31</span></p>
         <p>Quick field reference for feeder drivers.</p>
         <p class="v3-man-flow">Log In → Pre-Trip → Depart → Arrive → Punch Out</p>
       </div>
@@ -1248,6 +1251,10 @@
       <!-- Add each release here, newest first -->
       <article class="v3-man-card">
         <h3 id="manNew" tabindex="-1">What’s New</h3>
+        <h4>Version 3.985</h4>
+        <ul>
+          <li><strong>Central Sort Today</strong> — The daily total timer on the Home screen now shows its full name.</li>
+        </ul>
         <h4>Version 3.98</h4>
         <ul>
           <li><strong>Training and Central Sort</strong> — Two new choices under Non-Driving Activity. Both are paid and timed.</li>
@@ -1356,7 +1363,7 @@
             <tr><th scope="row">LEG</th><td>From Depart until Arrive</td></tr>
             <tr><th scope="row">TASK</th><td>Pre-Trip, Delay, Pit Stop, Non-Driving, or Unpaid Meal</td></tr>
             <tr><th scope="row">ON PROP</th><td>On-property time (live while open)</td></tr>
-            <tr><th scope="row">SORT TODAY</th><td>All Central Sort time this workday. Shows while Central Sort is running and starts over at your next Login. The total is also in Shift Details and the Timeline.</td></tr>
+            <tr><th scope="row">Central Sort Today</th><td>All Central Sort time this workday. Shows while Central Sort is running and starts over at your next Login. The total is also in Shift Details and the Timeline.</td></tr>
           </tbody>
         </table>
       </article>
@@ -1474,7 +1481,7 @@
           <li><strong>Check for Update</strong> — Looks for a newer version. If there is one, tap <strong>Update Now</strong> to reload the app. If you use a linked backup file, link it again afterwards with Sync File.</li>
           <li><strong>Email and support</strong> — Send a message, or buy the developer a cup of coffee with PayPal or Venmo.</li>
         </ul>
-        <p><strong>Feeder Daily Log Version <span data-app-version>3.98</span></strong><br>Build <span class="v3-man-mono" data-app-build>3.98.0+20261231.30</span><br>&copy; 2026 Michael Pyles · <a href="mailto:crlpa.feeder@gmail.com">crlpa.feeder@gmail.com</a> · All Rights Reserved</p>
+        <p><strong>Feeder Daily Log Version <span data-app-version>3.985</span></strong><br>Build <span class="v3-man-mono" data-app-build>3.985.0+20261231.31</span><br>&copy; 2026 Michael Pyles · <a href="mailto:crlpa.feeder@gmail.com">crlpa.feeder@gmail.com</a> · All Rights Reserved</p>
       </article>
 
       <p class="v3-man-tip">This manual covers normal day-to-day use. The app enforces the correct sequence so you cannot log out-of-order actions, which keeps your records clean for payroll and audits.</p>
@@ -1576,7 +1583,7 @@
       <button type="button" class="v3-drawer-item" onclick="openAboutCard()">
         <span class="v3-di-icon" aria-hidden="true"><svg class="w-5 h-5 mx-auto" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.5v.01"/></svg></span><span class="v3-di-label">About &amp; Support</span>
       </button>
-      <div class="v3-drawer-about">Version <span data-app-version>3.98</span> · Build <span data-app-build-number>30</span></div>
+      <div class="v3-drawer-about">Version <span data-app-version>3.985</span> · Build <span data-app-build-number>31</span></div>
     </div>
   </nav>
 
@@ -1586,8 +1593,8 @@
     <div class="v3-modal-card about-card">
       <div class="text-center">
         <h3 id="aboutTitle" tabindex="-1" class="text-xl font-black text-[#FFB400]">About &amp; Support</h3>
-        <div class="text-[15px] font-bold text-white mt-1">Feeder Daily Log · Version <span data-app-version>3.98</span></div>
-        <button type="button" onclick="copyAppBuild()" title="Tap to copy the build number" class="min-h-[36px] px-2 font-mono text-[12px] text-white/65 hover:text-[#FFB400]">Build <span data-app-build>3.98.0+20261231.30</span> ⧉</button>
+        <div class="text-[15px] font-bold text-white mt-1">Feeder Daily Log · Version <span data-app-version>3.985</span></div>
+        <button type="button" onclick="copyAppBuild()" title="Tap to copy the build number" class="min-h-[36px] px-2 font-mono text-[12px] text-white/65 hover:text-[#FFB400]">Build <span data-app-build>3.985.0+20261231.31</span> ⧉</button>
       </div>
 
       <dl class="about-times">
@@ -1863,18 +1870,18 @@
 
   <script>
     // =========================================================================
-    // Feeder Daily Log — Version 3.98
+    // Feeder Daily Log — Version 3.985
     // Copyright 2026 Michael Pyles crlpa.feeder@gmail.com All Rights Reserved
     // =========================================================================
 
     // ---------- App version & build number (bump these two lines each release) ----------
     // CACHE_NAME in sw.js must end with the same APP_VERSION: Check for Update compares the two.
     // Build = release date (YYYYMMDD) + production release count. 3.0 was release 13.
-    const APP_VERSION = '3.98.0';
-    const APP_BUILD = '20261231.30';
-    const APP_VERSION_SHORT = APP_VERSION.split('.').slice(0, 2).join('.');   // "3.98"
-    const APP_BUILD_FULL = `${APP_VERSION}+${APP_BUILD}`;                     // "3.98.0+20261231.30"
-    const APP_BUILD_NUMBER = APP_BUILD.split('.').pop();                       // "30"
+    const APP_VERSION = '3.985.0';
+    const APP_BUILD = '20261231.31';
+    const APP_VERSION_SHORT = APP_VERSION.split('.').slice(0, 2).join('.');   // "3.985"
+    const APP_BUILD_FULL = `${APP_VERSION}+${APP_BUILD}`;                     // "3.985.0+20261231.31"
+    const APP_BUILD_NUMBER = APP_BUILD.split('.').pop();                       // "31"
 
     // Fills every on-screen version label (watermark, side menu, About & Support, intro splash, tab title).
     function applyAppVersionLabels() {
@@ -10228,7 +10235,7 @@
       return { state, allowed, primary, secondary };
     }
 
-    // ---------- Timers (SHIFT / LEG / TASK / ON PROP / SORT TODAY) ----------
+    // ---------- Timers (SHIFT / LEG / TASK / ON PROP / Central Sort Today) ----------
     function v3ShiftStartMs() {
       const s = appState.session;
       if (!s || !s.active) return NaN;
@@ -10258,7 +10265,7 @@
         const op = getLiveOnProperty();
         return op && op.isOpen ? op.currentSec : null;
       }
-      if (kind === 'SORT TODAY') {
+      if (kind === 'Central Sort Today') {
         const sort = getLiveCentralSort();
         return sort && sort.sessions ? sort.totalSec : null;
       }
@@ -10276,7 +10283,7 @@
         case 'ARRIVED': return ['ON PROP', 'SHIFT'];
         case 'ACTIVE_TASK':
           if (getActiveTrip()) return ['TASK', 'LEG'];
-          if (appState.activeTask.actionType === 'NON_DRIVING' && stripTaskPhase(appState.activeTask.reason) === 'Central Sort') return ['TASK', 'SORT TODAY'];
+          if (appState.activeTask.actionType === 'NON_DRIVING' && stripTaskPhase(appState.activeTask.reason) === 'Central Sort') return ['TASK', 'Central Sort Today'];
           return legsStarted ? ['TASK', 'ON PROP'] : ['TASK', 'SHIFT'];
         default: return [];
       }
@@ -10317,7 +10324,7 @@
       if (state === 'LOGGED_OUT') return '<span class="v3-badge v3-badge-off">Off Duty</span>';
       if (state === 'ACTIVE_TASK') {
         const isBreak = task && task.actionType === 'NON_DRIVING' && /^Break\b/.test(task.reason || '');
-        // Named in the badge so the long SORT TODAY timer has room on the line below.
+        // Named in the badge so the long Central Sort Today timer has room on the line below.
         const isSort = task && task.actionType === 'NON_DRIVING' && stripTaskPhase(task.reason) === 'Central Sort';
         const name = isBreak ? 'BREAK' : isSort ? 'CENTRAL SORT' : (V3_TASK_BADGE[task && task.actionType] || 'TASK');
         return `<span class="v3-badge v3-badge-task">${escapeHtml(name)}${trip ? ' · Leg ' + escapeHtml(trip.tripNumber) : ''}</span>`;
@@ -10402,7 +10409,7 @@
           const last = v3LastClosedTrip();
           line3 = last ? `At ${escapeHtml(last.arrivalSlic || last.destSlic || '—')} · Arr ${escapeHtml(v3HM(last.arriveTime))}` : 'Arrived';
         } else if (state === 'ACTIVE_TASK') {
-          line3 = `Started ${escapeHtml(v3HM(task && task.startTime))}${task && task.reason && timers[1] !== 'SORT TODAY' ? ' · ' + escapeHtml(String(task.reason).replace(/\s*\(Start\)\s*$/, '')) : ''}`;
+          line3 = `Started ${escapeHtml(v3HM(task && task.startTime))}${task && task.reason && timers[1] !== 'Central Sort Today' ? ' · ' + escapeHtml(String(task.reason).replace(/\s*\(Start\)\s*$/, '')) : ''}`;
         } else if (state === 'PRE_TRIP_DONE') {
           const held = getUnclearedUnits(eq);
           line3 = held.length
